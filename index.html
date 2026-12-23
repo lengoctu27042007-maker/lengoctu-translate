@@ -82,6 +82,7 @@
 
             <nav class="hidden md:flex items-center gap-5 text-xs font-medium text-slate-300">
                 <a href="#translator" class="hover:text-cyan-300 transition">Dịch Thuật</a>
+                <a href="#ai-tutor" class="hover:text-emerald-300 transition">Hỏi Đáp AI</a>
                 <a href="#pricing" class="hover:text-cyan-300 transition">8 Gói Cước</a>
                 <a href="#register" class="hover:text-cyan-300 transition">Thanh Toán QR</a>
                 <a href="#admin" class="hover:text-amber-300 transition">🔒 Admin</a>
@@ -162,6 +163,84 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- AI Language Tutor & Q&A Chatbot Section (199k+ Unlocked + Free Quick Preview) -->
+        <section id="ai-tutor" class="mb-14">
+            <div class="glass rounded-3xl p-5 sm:p-7 space-y-5 border border-emerald-400/20">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="font-display text-xl font-bold text-white flex items-center gap-2">
+                            🤖 Trợ Lý AI Hỏi Đáp Ngôn Ngữ &amp; Ngữ Pháp
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold border border-emerald-400/30">Mở khóa từ 199k+</span>
+                        </h2>
+                        <p class="text-xs text-slate-400">Hỏi đáp tự động về ngữ pháp, từ vựng và kiến thức chuyên ngành (đặc biệt Tiếng Anh) cho mọi cấp bậc.</p>
+                    </div>
+                    <span id="tutor-access-badge" class="px-3 py-1 rounded-full bg-slate-800 border border-white/10 text-slate-300 text-xs font-semibold">Xem thử miễn phí</span>
+                </div>
+
+                <!-- Level & Topic Selectors -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                    <div class="space-y-1">
+                        <label class="text-slate-400 text-[11px]">Cấp bậc học tập</label>
+                        <select id="tutor-level" class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-400">
+                            <option value="lop1_5">Tiểu học (Lớp 1 – 5)</option>
+                            <option value="lop6_9">THCS (Lớp 6 – 9)</option>
+                            <option value="lop10_12" selected>THPT (Lớp 10 – 12 / Ôn thi)</option>
+                            <option value="daihoc">Đại học / Cao đẳng (IELTS, Học thuật)</option>
+                            <option value="dilam">Người đi làm &amp; Chuyên ngành</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-slate-400 text-[11px]">Chủ đề chuyên sâu</label>
+                        <select id="tutor-topic" class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-400">
+                            <option value="grammar">Cấu trúc ngữ pháp</option>
+                            <option value="vocab">Từ vựng &amp; Cụm từ</option>
+                            <option value="major">Kiến thức chuyên ngành (CNTT, Kinh tế, Y tế...)</option>
+                            <option value="speaking">Giao tiếp &amp; Phản xạ</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-slate-400 text-[11px]">Ngôn ngữ trọng tâm</label>
+                        <select id="tutor-lang" class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-400">
+                            <option value="en">Tiếng Anh (Chính)</option>
+                            <option value="zh">Tiếng Trung</option>
+                            <option value="ja">Tiếng Nhật</option>
+                            <option value="ko">Tiếng Hàn</option>
+                            <option value="fr">Tiếng Pháp</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Quick Free Prompts -->
+                <div class="flex flex-wrap gap-2 text-[11px]">
+                    <button type="button" data-q="Giải thích 12 thì tiếng Anh dễ nhớ nhất" class="tutor-quick-btn px-3 py-1.5 rounded-full bg-white/10 hover:bg-emerald-500/20 hover:text-emerald-200 border border-white/10 text-slate-200 transition">✨ 12 thì tiếng Anh</button>
+                    <button type="button" data-q="Cấu trúc câu điều kiện loại 1, 2, 3" class="tutor-quick-btn px-3 py-1.5 rounded-full bg-white/10 hover:bg-emerald-500/20 hover:text-emerald-200 border border-white/10 text-slate-200 transition">📘 Câu điều kiện 1-2-3</button>
+                    <button type="button" data-q="Từ vựng chuyên ngành CNTT & An ninh mạng" class="tutor-quick-btn px-3 py-1.5 rounded-full bg-white/10 hover:bg-emerald-500/20 hover:text-emerald-200 border border-white/10 text-slate-200 transition">🔐 Từ vựng CNTT &amp; ANM</button>
+                    <button type="button" data-q="Mẫu câu tiếng Anh giao tiếp cho người đi làm" class="tutor-quick-btn px-3 py-1.5 rounded-full bg-white/10 hover:bg-emerald-500/20 hover:text-emerald-200 border border-white/10 text-slate-200 transition">💼 Tiếng Anh đi làm</button>
+                    <button type="button" data-q="Mẹo học từ vựng tiếng Anh cho học sinh lớp 1-5" class="tutor-quick-btn px-3 py-1.5 rounded-full bg-white/10 hover:bg-emerald-500/20 hover:text-emerald-200 border border-white/10 text-slate-200 transition">🎒 Học sinh lớp 1-5</button>
+                </div>
+
+                <!-- Chat Messages Area -->
+                <div id="tutor-chat-box" class="rounded-2xl bg-slate-950/80 border border-white/10 p-4 h-72 overflow-y-auto space-y-3 text-xs">
+                    <div class="flex gap-2.5 items-start">
+                        <div class="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center shrink-0">🤖</div>
+                        <div class="bg-slate-900/90 border border-white/10 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-slate-200 leading-relaxed max-w-[88%]">
+                            Xin chào! Mình là <strong>Trợ lý AI LETUCHIENGION PRO</strong>. Mình có thể giải đáp cấu trúc ngữ pháp, từ vựng và kiến thức chuyên ngành (đặc biệt <strong>Tiếng Anh</strong>) từ <strong>Lớp 1–12, Đại học/Cao đẳng đến Người đi làm</strong>.<br />
+                            <span class="text-emerald-300">💡 Bạn có thể bấm các nút câu hỏi mẫu miễn phí phía trên, hoặc đăng ký gói từ <strong>199.000đ/tháng</strong> để chat tự do không giới hạn!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Input Form -->
+                <form id="tutor-chat-form" class="flex flex-col sm:flex-row gap-2">
+                    <input id="tutor-input" type="text" placeholder="Nhập câu hỏi về ngữ pháp, từ vựng, chuyên ngành..." class="flex-1 rounded-xl bg-slate-900/90 border border-white/10 px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+                    <div class="flex gap-2">
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-bold text-xs transition whitespace-nowrap">Gửi câu hỏi</button>
+                        <button id="tutor-upgrade-btn" type="button" class="px-4 py-2.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 text-amber-300 border border-amber-400/30 font-semibold text-xs transition whitespace-nowrap">Nâng cấp 199k+</button>
+                    </div>
+                </form>
             </div>
         </section>
 
@@ -433,9 +512,9 @@
             { id: '39k', name: 'Sinh Viên', price: 39000, quota: '100.000 ký tự/tháng', badge: 'Phổ biến' },
             { id: '59k', name: 'Tiêu Chuẩn', price: 59000, quota: '200.000 ký tự/tháng', badge: 'Đề xuất' },
             { id: '99k', name: 'Chuyên Nghiệp', price: 99000, quota: '500.000 ký tự/tháng', badge: 'Hot' },
-            { id: '199k', name: 'Doanh Nghiệp', price: 199000, quota: '1.500.000 ký tự/tháng', badge: 'Team' },
-            { id: '299k', name: 'Cao Cấp', price: 299000, quota: '3.000.000 ký tự/tháng', badge: 'Pro' },
-            { id: '499k', name: 'VIP Không Giới Hạn', price: 499000, quota: 'Không giới hạn + API', badge: 'VIP' }
+            { id: '199k', name: 'Doanh Nghiệp', price: 199000, quota: '1.500.000 ký tự/tháng + Hỏi đáp AI', badge: 'Team' },
+            { id: '299k', name: 'Cao Cấp', price: 299000, quota: '3.000.000 ký tự/tháng + Hỏi đáp AI', badge: 'Pro' },
+            { id: '499k', name: 'VIP Không Giới Hạn', price: 499000, quota: 'Không giới hạn + API + Hỏi đáp AI', badge: 'VIP' }
         ];
 
         const LANGS = [
@@ -991,6 +1070,7 @@
                 badge.textContent = 'Chế độ khách (dùng thử ≤150 ký tự)';
                 badge.className = 'px-2.5 py-1 rounded-full bg-slate-800 border border-white/10 text-slate-300 font-semibold';
             }
+            if (typeof syncTutorAccess === 'function') syncTutorAccess();
         }
 
         const authModal = document.getElementById('auth-modal');
@@ -1370,12 +1450,118 @@
             a.click();
         });
 
+        // ============================================================
+        // 7. TRỢ LÝ AI HỎI ĐÁP NGÔN NGỮ & NGỮ PHÁP (GÓI TỪ 199K+)
+        // ============================================================
+        function hasTutorAccess() {
+            const active = getActiveOrderForUser(getCurrentUser());
+            return Boolean(active && Number(active.price || 0) >= 199000);
+        }
+
+        function syncTutorAccess() {
+            const badge = document.getElementById('tutor-access-badge');
+            const upBtn = document.getElementById('tutor-upgrade-btn');
+            if (!badge) return;
+            const active = getActiveOrderForUser(getCurrentUser());
+            if (active && Number(active.price || 0) >= 199000) {
+                badge.textContent = `✅ Đã mở khóa AI (${active.planName})`;
+                badge.className = 'px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-semibold';
+                if (upBtn) upBtn.classList.add('hidden');
+            } else {
+                badge.textContent = '🔒 Chat tự do yêu cầu gói 199k+';
+                badge.className = 'px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold';
+                if (upBtn) upBtn.classList.remove('hidden');
+            }
+        }
+
+        function appendTutorMsg(text, sender = 'bot') {
+            const box = document.getElementById('tutor-chat-box');
+            if (!box) return;
+            const wrap = document.createElement('div');
+            wrap.className = sender === 'user' ? 'flex gap-2.5 items-start justify-end' : 'flex gap-2.5 items-start';
+            if (sender === 'user') {
+                wrap.innerHTML = `<div class="bg-cyan-500/20 border border-cyan-400/30 rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-cyan-100 leading-relaxed max-w-[85%] whitespace-pre-line">${text.replace(/</g, '&lt;')}</div>`;
+            } else {
+                wrap.innerHTML = `<div class="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center shrink-0">🤖</div>
+                <div class="bg-slate-900/90 border border-white/10 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-slate-200 leading-relaxed max-w-[88%] whitespace-pre-line">${text}</div>`;
+            }
+            box.appendChild(wrap);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function generateTutorAnswer(question, level, topic, lang) {
+            const q = (question || '').toLowerCase();
+            const levelLabels = {
+                lop1_5: 'Tiểu học (Lớp 1–5)',
+                lop6_9: 'THCS (Lớp 6–9)',
+                lop10_12: 'THPT (Lớp 10–12)',
+                daihoc: 'Đại học / Cao đẳng',
+                dilam: 'Người đi làm'
+            };
+            const lv = levelLabels[level] || 'Mọi cấp bậc';
+
+            if (q.includes('12 thì') || q.includes('tenses') || q.includes('thì tiếng anh')) {
+                return `📘 **Tóm tắt 12 thì Tiếng Anh (${lv}):**\n\n1. **Hiện tại đơn:** S + V(s/es) — thói quen, sự thật.\n2. **Hiện tại tiếp diễn:** S + am/is/are + V-ing — đang xảy ra.\n3. **Hiện tại hoàn thành:** S + have/has + V3/ed — vừa xảy ra / kéo dài đến hiện tại.\n4. **Quá khứ đơn:** S + V2/ed — đã kết thúc trong quá khứ.\n5. **Tương lai đơn:** S + will + V — quyết định tức thời.\n6. **Tương lai gần:** S + be going to + V — có kế hoạch.\n*(Mẹo: Nhóm Tiếp diễn luôn có V-ing, Hoàn thành luôn có have/has/had + V3/ed!)*`;
+            }
+            if (q.includes('điều kiện') || q.includes('conditional')) {
+                return `📘 **Câu điều kiện (If) trong Tiếng Anh (${lv}):**\n\n• **Loại 1 (Có thể xảy ra):** If + S + V(hiện tại), S + will + V.\n  VD: If it rains, I will stay home.\n• **Loại 2 (Không có thật ở hiện tại):** If + S + V2/ed (were), S + would + V.\n  VD: If I were you, I would study cybersecurity.\n• **Loại 3 (Không có thật ở quá khứ):** If + S + had + V3/ed, S + would have + V3/ed.`;
+            }
+            if (q.includes('cntt') || q.includes('an ninh mạng') || q.includes('chuyên ngành') || topic === 'major') {
+                return `🔐 **Từ vựng chuyên ngành CNTT & An ninh mạng (${lv}):**\n\n• **Encryption** /ɪnˈkrɪpʃən/: Mã hóa dữ liệu\n• **Vulnerability** /ˌvʌlnərəˈbɪləti/: Lỗ hổng bảo mật\n• **Authentication** /ɔːˌθentɪˈkeɪʃən/: Xác thực danh tính\n• **Database** /ˈdeɪtəbeɪs/: Cơ sở dữ liệu\n• **Algorithm** /ˈælɡərɪðəm/: Thuật toán\n• **Bandwidth** /ˈbændwɪdθ/: Băng thông\n\n*Gợi ý:* Hãy dán đoạn tài liệu tiếng Anh vào Studio Dịch Thuật phía trên để dịch & nghe phát âm chuẩn!`;
+            }
+            if (q.includes('đi làm') || q.includes('công sở') || q.includes('giao tiếp') || topic === 'speaking') {
+                return `💼 **Mẫu câu Tiếng Anh giao tiếp công sở (${lv}):**\n\n• *Could you please clarify this point?* — Bạn có thể làm rõ ý này giúp tôi không?\n• *I will follow up with you via email.* — Tôi sẽ trao đổi tiếp với bạn qua email.\n• *Let's schedule a quick meeting.* — Chúng ta hãy hẹn một buổi họp nhanh nhé.\n• *Thank you for your prompt response.* — Cảm ơn bạn đã phản hồi nhanh chóng.`;
+            }
+            if (q.includes('lớp 1') || q.includes('tiểu học') || q.includes('trẻ em')) {
+                return `🎒 **Phương pháp học Tiếng Anh cho học sinh Lớp 1–5:**\n\n1. Học theo chủ đề gần gũi: Màu sắc, Gia đình, Con vật, Trường học.\n2. Mỗi ngày chỉ cần **5 từ mới**, ghép ngay vào câu ngắn (VD: *This is a blue pen*).\n3. Nghe phát âm trực tiếp bằng nút **🔊 Nghe** trên Studio để luyện phản xạ tự nhiên.`;
+            }
+            return `✅ **Gợi ý giải đáp (${lv} • ${lang.toUpperCase()}):**\n\nVới câu hỏi *"${question}"*, bạn nên chia nhỏ theo 3 bước:\n1. **Xác định cấu trúc chính** (Chủ ngữ + Động từ + Tân ngữ / mẫu câu trọng tâm).\n2. **Ghi nhớ 3–5 từ vựng cốt lõi** kèm ngữ cảnh sử dụng thực tế.\n3. **Thực hành dịch & đọc to** trên Studio Dịch Thuật phía trên để nhớ sâu gấp đôi.\n\n*(Mẹo: Bạn có thể hỏi cụ thể về: 12 thì, câu điều kiện, từ vựng CNTT/ANM, tiếng Anh đi làm, hoặc cách học cho lớp 1–5!)*`;
+        }
+
+        document.getElementById('tutor-chat-form')?.addEventListener('submit', e => {
+            e.preventDefault();
+            const input = document.getElementById('tutor-input');
+            const q = (input?.value || '').trim();
+            if (!q) return;
+            if (!hasTutorAccess()) {
+                showToast('Chat AI tự do dành cho gói từ 199.000đ/tháng trở lên! Bạn có thể bấm câu hỏi mẫu miễn phí phía trên.', 'info');
+                appendTutorMsg(q, 'user');
+                appendTutorMsg('🔒 Tính năng chat tự do chuyên sâu dành cho thành viên **Gói Doanh Nghiệp (199k), Cao Cấp (299k) hoặc VIP (499k)**.\nBạn hãy bấm **Nâng cấp 199k+** hoặc chọn các câu hỏi mẫu miễn phí phía trên nhé!', 'bot');
+                input.value = '';
+                return;
+            }
+            appendTutorMsg(q, 'user');
+            input.value = '';
+            const level = document.getElementById('tutor-level')?.value || 'lop10_12';
+            const topic = document.getElementById('tutor-topic')?.value || 'grammar';
+            const lang = document.getElementById('tutor-lang')?.value || 'en';
+            setTimeout(() => appendTutorMsg(generateTutorAnswer(q, level, topic, lang), 'bot'), 250);
+        });
+
+        document.querySelectorAll('.tutor-quick-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const q = btn.dataset.q || btn.textContent;
+                appendTutorMsg(q, 'user');
+                const level = document.getElementById('tutor-level')?.value || 'lop10_12';
+                const topic = document.getElementById('tutor-topic')?.value || 'grammar';
+                const lang = document.getElementById('tutor-lang')?.value || 'en';
+                setTimeout(() => appendTutorMsg(generateTutorAnswer(q, level, topic, lang), 'bot'), 200);
+            });
+        });
+
+        document.getElementById('tutor-upgrade-btn')?.addEventListener('click', () => {
+            const sel = document.getElementById('reg-plan');
+            if (sel) { sel.value = '199k'; updatePaymentMemo(); }
+            document.getElementById('register')?.scrollIntoView({ behavior: 'smooth' });
+        });
+
         // Khởi chạy
         renderPlans();
         updatePaymentMemo();
         syncCustomerUI();
         syncPaymentVerifyBox();
         syncAdminVisibility();
+        syncTutorAccess();
     </script>
 </body>
 </html>
