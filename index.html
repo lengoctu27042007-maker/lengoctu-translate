@@ -1723,15 +1723,15 @@
         import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // Cấu hình Firebase mặc định của project letuchiengion-pro-translate (tự động kết nối trên mọi thiết bị)
+        // Cấu hình Firebase Firestore chính thức của dự án letuchiengion-pro-translate
         const DEFAULT_FIREBASE_CONFIG = {
-            apiKey: "AIzaSyABpNOp91f14dsRFSqPrhuZSu_d6736ZL4",
+            apiKey: "AIzaSyABpNOp91f14dsRFSqPrhu2Su_d6736ZL4",
             authDomain: "letuchiengion-pro-translate.firebaseapp.com",
             projectId: "letuchiengion-pro-translate",
             storageBucket: "letuchiengion-pro-translate.firebasestorage.app",
             messagingSenderId: "265664826489",
             appId: "1:265664826489:web:57996df21975371a6a18a8",
-            measurementId: "G-PCJTEJ538N"
+            measurementId: "G-PCJTEJ53BN"
         };
 
         const badge = document.getElementById('fb-status-badge');
@@ -1786,8 +1786,12 @@
                     syncPaymentVerifyBox();
                 }, () => {});
             } catch (err) {
+                console.error('Firebase init error:', err);
+                const errCode = err?.code || err?.message || 'Lỗi không xác định';
                 if (badge) {
-                    badge.textContent = '❌ Lỗi kết nối Firebase';
+                    badge.textContent = errCode.includes('api-key-not-valid')
+                        ? '⚠️ Sai apiKey — Vui lòng dán JSON thật vào ô dưới'
+                        : `❌ Lỗi Firebase: ${errCode}`;
                     badge.className = 'px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-[10px] font-bold';
                 }
             }
