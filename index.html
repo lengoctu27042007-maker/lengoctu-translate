@@ -1750,20 +1750,39 @@
                 const usersCol = collection(db, 'artifacts', appId, 'public', 'data', 'users');
                 const ordersCol = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
 
-                cloudSyncAPI = {
+                const syncAPI = {
                     async syncUsers(list) {
-                        for (const u of list) {
+                        for (const u of (list || [])) {
                             if (!u || !u.uid) continue;
-                            await setDoc(doc(usersCol, u.uid), u, { merge: true });
+                            try {
+                                await setDoc(doc(usersCol, u.uid), u, { merge: true });
+                            } catch (e) {
+                                console.error('Lỗi ghi user lên Firestore:', e);
+                                showToast('Lỗi đồng bộ TK lên Cloud: ' + (e?.code || e?.message), 'error');
+                            }
                         }
                     },
                     async syncOrders(list) {
-                        for (const o of list) {
+                        for (const o of (list || [])) {
                             if (!o || !o.id) continue;
-                            await setDoc(doc(ordersCol, o.id), o, { merge: true });
+                            try {
+                                await setDoc(doc(ordersCol, o.id), o, { merge: true });
+                            } catch (e) {
+                                console.error('Lỗi ghi đơn lên Firestore:', e);
+                                showToast('Lỗi đồng bộ đơn lên Cloud: ' + (e?.code || e?.message), 'error');
+                            }
                         }
                     }
                 };
+                cloudSyncAPI = syncAPI;
+                window.cloudSyncAPI = syncAPI;
+                isCloudReady = true;
+
+                // Tự động đẩy dữ liệu cục bộ sẵn có (nếu có) lên Cloud khi kết nối thành công
+                const localUsers = (() => { try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch { return []; } })();
+                const localOrders = (() => { try { return JSON.parse(localStorage.getItem(DB_KEY) || '[]'); } catch { return []; } })();
+                if (localUsers.length) syncAPI.syncUsers(localUsers);
+                if (localOrders.length) syncAPI.syncOrders(localOrders);
 
                 onSnapshot(usersCol, snap => {
                     cloudUsersCache = snap.docs.map(d => d.data());
@@ -1775,7 +1794,9 @@
                     }
                     if (isAdminUnlocked()) { updateAdminTabCounts(); renderAdminUsersTable(); }
                     syncCustomerUI();
-                }, () => {});
+                }, err => {
+                    console.error('Snapshot users error:', err);
+                });
 
                 onSnapshot(ordersCol, snap => {
                     cloudOrdersCache = snap.docs.map(d => d.data()).sort((a, b) => (b.id || '').localeCompare(a.id || ''));
@@ -1784,7 +1805,9 @@
                     if (isAdminUnlocked()) { updateAdminTabCounts(); renderAdminTable(); }
                     syncCustomerUI();
                     syncPaymentVerifyBox();
-                }, () => {});
+                }, err => {
+                    console.error('Snapshot orders error:', err);
+                });
             } catch (err) {
                 console.error('Firebase init error:', err);
                 const errCode = err?.code || err?.message || 'Lỗi không xác định';
