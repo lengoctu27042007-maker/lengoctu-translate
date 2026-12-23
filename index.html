@@ -373,13 +373,16 @@
             <div id="admin-panel" class="hidden glass rounded-3xl p-6 space-y-5 border border-emerald-400/25">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                        <h2 class="font-display text-xl font-bold text-white">📊 Database Khách Hàng &amp; Duyệt Đơn</h2>
+                        <h2 class="font-display text-xl font-bold text-white flex flex-wrap items-center gap-2">
+                            📊 Database Khách Hàng &amp; Duyệt Đơn
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-semibold animate-pulse">🟢 Real-time</span>
+                        </h2>
                         <p id="admin-stats" class="text-xs text-emerald-300">0 đơn hàng • 0đ/tháng</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
                         <input id="admin-search" type="text" placeholder="Tìm tên / SĐT / mã đơn..." class="rounded-xl bg-slate-900/90 border border-white/10 px-3 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-400" />
-                        <button id="admin-tab-orders-btn" type="button" class="px-3 py-1.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-xs transition">Đơn hàng</button>
-                        <button id="admin-tab-users-btn" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs transition">Tài khoản DB</button>
+                        <button id="admin-tab-orders-btn" type="button" class="px-3 py-1.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-xs transition">Đơn hàng <span id="admin-orders-count" class="ml-1 px-1.5 py-0.5 rounded-full bg-slate-950/20 text-[10px]">0</span></button>
+                        <button id="admin-tab-users-btn" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs transition">Tài khoản DB <span id="admin-users-count" class="ml-1 px-1.5 py-0.5 rounded-full bg-white/10 text-[10px]">0</span></button>
                         <button id="admin-approve-all-btn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">Duyệt tất cả</button>
                         <button id="admin-export-csv-btn" type="button" class="px-3 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 font-semibold text-xs transition">Xuất CSV</button>
                         <button id="admin-logout-btn" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs transition">Khóa lại</button>
@@ -1185,7 +1188,10 @@
             e.target.reset();
             syncCustomerUI();
             syncPaymentVerifyBox();
-            if (isAdminUnlocked()) renderAdminUsersTable();
+            if (isAdminUnlocked()) {
+                renderAdminTable();
+                renderAdminUsersTable();
+            }
             authModal.classList.add('hidden');
             showToast(`Đã lưu tài khoản ${newUser.uid} vào Database!`);
             sendAutoEmail({
@@ -1250,7 +1256,10 @@
             saveDB(list);
             syncCustomerUI();
             syncPaymentVerifyBox();
-            if (isAdminUnlocked()) renderAdminTable();
+            if (isAdminUnlocked()) {
+                setAdminTab('orders');
+                renderAdminUsersTable();
+            }
             showToast('Đã tạo đơn hàng! Vui lòng chuyển khoản để hệ thống tự động duyệt.', 'info');
             sendAutoEmail({
                 toEmail: record.email, toName: record.name, type: 'ORDER',
@@ -1323,32 +1332,33 @@
                 syncCustomerUI();
                 syncPaymentVerifyBox();
                 if (isAdminUnlocked()) renderAdminTable();
-                showToast(`⏳ Đã gửi báo chuyển khoản đơn ${order.id}. Đợi Admin xác nhận nhận tiền mới duyệt!`, 'info');
-                sendAutoEmail({
-                    toEmail: order.email, toName: order.name, type: 'REPORTED',
-                    subject: `[LETUCHIENGION PRO] Đã nhận thông báo CK đơn ${order.id} (Chờ xác nhận tiền về)`,
-                    body: `Xin chào ${order.name},\n\nHệ thống đã ghi nhận bạn báo chuyển khoản cho đơn ${order.id} (${order.planName} - ${Number(order.price).toLocaleString('vi-VN')}đ).\n• Trạng thái hiện tại: CHỜ ADMIN XÁC NHẬN ĐÃ NHẬN TIỀN\n• Lưu ý: Gói chỉ được kích hoạt sau khi Admin xác nhận tiền đã vào tài khoản BIDV 8828255483 (LE NGOC TU).\n\nTrân trọng,\nLê Ngọc Tú — LETUCHIENGION PRO`
-                });
+                showToast('Đã báo chuyển khoản! Vui lòng chờ Admin kiểm tra tiền về & duyệt đơn.', 'info');
             } else {
                 order.status = 'CK chưa thành công';
                 saveDB(list);
                 syncCustomerUI();
                 syncPaymentVerifyBox();
                 if (isAdminUnlocked()) renderAdminTable();
-                showToast(`❌ Đơn ${order.id} chưa nhận tiền nên chưa được duyệt.`, 'error');
-                sendAutoEmail({
-                    toEmail: order.email, toName: order.name, type: 'FAILED',
-                    subject: `[LETUCHIENGION PRO] Đơn hàng ${order.id} chưa nhận được chuyển khoản`,
-                    body: `Xin chào ${order.name},\n\nĐơn hàng ${order.id} (${order.planName}) hiện CHƯA ghi nhận chuyển khoản thành công nên CHƯA được duyệt.\nVui lòng kiểm tra lại và chuyển đúng nội dung: ${order.transferCode}\nSTK BIDV: 8828255483 — Chủ TK: LE NGOC TU.\n\nTrân trọng,\nLê Ngọc Tú — LETUCHIENGION PRO`
-                });
+                showToast('Đã cập nhật trạng thái: Chưa nhận tiền / Lỗi CK.', 'error');
             }
         }
 
         document.getElementById('btn-report-paid')?.addEventListener('click', () => handleCustomerPaymentReport('REPORTED'));
         document.getElementById('btn-confirm-failed')?.addEventListener('click', () => handleCustomerPaymentReport('FAILED'));
-        // ============================================================
+
         let adminActiveTab = 'orders';
-        function isAdminUnlocked() { return sessionStorage.getItem(ADMIN_SESSION_KEY) === '1'; }
+        function isAdminUnlocked() {
+            return sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
+        }
+
+        function updateAdminTabCounts() {
+            const orders = loadDB();
+            const users = loadUsers();
+            const ordersCountEl = document.getElementById('admin-orders-count');
+            const usersCountEl = document.getElementById('admin-users-count');
+            if (ordersCountEl) ordersCountEl.textContent = orders.length;
+            if (usersCountEl) usersCountEl.textContent = users.length;
+        }
         function setAdminTab(tab) {
             adminActiveTab = tab;
             const isOrders = tab === 'orders';
@@ -1360,6 +1370,7 @@
             document.getElementById('admin-tab-users-btn').className = !isOrders
                 ? 'px-3 py-1.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-xs transition'
                 : 'px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs transition';
+            updateAdminTabCounts();
             if (isOrders) renderAdminTable(); else renderAdminUsersTable();
         }
         function syncAdminVisibility() {
@@ -1368,10 +1379,28 @@
             document.getElementById('admin-panel').classList.toggle('hidden', !ok);
             if (ok) {
                 syncEmailJSUI();
+                updateAdminTabCounts();
                 setAdminTab(adminActiveTab);
             }
         }
         function renderAdminUsersTable() {
+            updateAdminTabCounts();
+            const q = (document.getElementById('admin-search').value || '').toLowerCase();
+            const users = loadUsers().filter(u => `${u.uid} ${u.name} ${u.phone} ${u.email}`.toLowerCase().includes(q));
+            const tbody = document.getElementById('admin-users-tbody');
+            tbody.innerHTML = users.length ? users.map(u => `
+                <tr>
+                    <td class="py-2.5 pr-3 font-mono text-cyan-300">${u.uid}</td>
+                    <td class="py-2.5 pr-3 text-white font-medium">${u.name}</td>
+                    <td class="py-2.5 pr-3 text-slate-300">${u.phone || '-'}</td>
+                    <td class="py-2.5 pr-3 text-cyan-200">${u.email}</td>
+                    <td class="py-2.5 pr-3 text-slate-400">${u.createdAt || '-'}</td>
+                    <td class="py-2.5 text-right"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300">${u.status}</span></td>
+                </tr>
+            `).join('') : `<tr><td colspan="6" class="py-6 text-center text-slate-400">Chưa có tài khoản khách hàng nào trong Database.</td></tr>`;
+        }
+        function renderAdminTable() {
+            updateAdminTabCounts();
             const q = (document.getElementById('admin-search').value || '').toLowerCase();
             const users = loadUsers().filter(u => `${u.uid} ${u.name} ${u.phone} ${u.email}`.toLowerCase().includes(q));
             const tbody = document.getElementById('admin-users-tbody');
@@ -1589,6 +1618,27 @@
         syncPaymentVerifyBox();
         syncAdminVisibility();
         syncTutorAccess();
+
+        // Theo dõi thời gian thực (Real-time) cho Admin khi có khách đăng ký / tạo đơn / báo chuyển khoản
+        window.addEventListener('storage', e => {
+            if ([DB_KEY, USERS_KEY].includes(e.key)) {
+                if (isAdminUnlocked()) {
+                    updateAdminTabCounts();
+                    renderAdminTable();
+                    renderAdminUsersTable();
+                    showToast('🔄 Dữ liệu khách hàng vừa cập nhật theo thời gian thực!', 'info');
+                }
+                syncCustomerUI();
+                syncPaymentVerifyBox();
+            }
+        });
+        setInterval(() => {
+            if (isAdminUnlocked()) {
+                updateAdminTabCounts();
+                if (adminActiveTab === 'orders') renderAdminTable();
+                else renderAdminUsersTable();
+            }
+        }, 3000);
     </script>
 </body>
 </html>
