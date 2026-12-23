@@ -409,6 +409,23 @@
                     </div>
                 </div>
 
+                <!-- Cloud Database (Firebase Firestore) Real-time Sync Panel -->
+                <div class="rounded-2xl bg-slate-950/70 border border-emerald-400/25 p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-xs font-bold text-emerald-300">☁️ Đồng bộ Database đám mây Real-time (Firebase Firestore)</h3>
+                            <p class="text-[11px] text-slate-400">Dán JSON <code class="text-cyan-300">firebaseConfig</code> từ <strong>console.firebase.google.com</strong> để khách đăng ký trên điện thoại / máy khác là Admin thấy ngay!</p>
+                        </div>
+                        <span id="fb-status-badge" class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold">Chế độ cục bộ (localStorage)</span>
+                    </div>
+                    <textarea id="fb-config-input" rows="3" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}' class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3 py-2 text-[11px] font-mono text-white focus:outline-none focus:border-emerald-400"></textarea>
+                    <div class="flex flex-wrap gap-2">
+                        <button id="fb-save-btn" type="button" class="px-4 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">☁️ Lưu &amp; Bật Đồng Bộ Real-time</button>
+                        <button id="fb-push-btn" type="button" class="px-4 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 font-semibold text-xs transition">⬆️ Đẩy dữ liệu hiện tại lên Cloud</button>
+                        <button id="fb-clear-btn" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 text-xs transition">Tắt Cloud</button>
+                    </div>
+                </div>
+
                 <div id="admin-orders-wrap" class="overflow-x-auto">
                     <table class="w-full text-left text-xs border-collapse">
                         <thead>
@@ -525,6 +542,14 @@
         const EMAIL_LOG_KEY = 'lvp_sent_emails_log';
         const ADMIN_SESSION_KEY = 'lvp_admin_unlocked';
         const EMAILJS_STORAGE_KEY = 'lvp_emailjs_config';
+        const FB_CONFIG_KEY = 'lvp_firebase_config';
+
+        function getSavedFirebaseConfig() {
+            try {
+                const raw = localStorage.getItem(FB_CONFIG_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch { return null; }
+        }
 
         function getEmailJSConfig() {
             try {
@@ -1018,6 +1043,11 @@
         // ============================================================
         // 6. TÀI KHOẢN KHÁCH HÀNG & DATABASE ĐƠN HÀNG
         // ============================================================
+        let cloudUsersCache = [];
+        let cloudOrdersCache = [];
+        let isCloudReady = false;
+        let cloudSyncAPI = null;
+
         function normalizePhone(phone = '') {
             return String(phone).replace(/\D/g, '');
         }
@@ -1032,8 +1062,8 @@
         }
         function loadUsers() {
             try {
-                const raw = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
-                return Array.isArray(raw) ? raw.map((u, idx) => ({
+                const source = (isCloudReady && cloudUsersCache.length) ? cloudUsersCache : JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+                return Array.isArray(source) ? source.map((u, idx) => ({
                     uid: u.uid || `USR-${1000 + idx}`,
                     name: (u.name || '').trim(),
                     phone: normalizePhone(u.phone || ''),
@@ -1044,9 +1074,19 @@
                 })) : [];
             } catch { return []; }
         }
-        function saveUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
-        function loadDB() { try { return JSON.parse(localStorage.getItem(DB_KEY) || '[]'); } catch { return []; } }
-        function saveDB(l) { localStorage.setItem(DB_KEY, JSON.stringify(l)); }
+        function saveUsers(u) {
+            localStorage.setItem(USERS_KEY, JSON.stringify(u));
+            if (isCloudReady && cloudSyncAPI) cloudSyncAPI.syncUsers(u);
+        }
+        function loadDB() {
+            try {
+                return (isCloudReady && cloudOrdersCache.length) ? cloudOrdersCache : JSON.parse(localStorage.getItem(DB_KEY) || '[]');
+            } catch { return []; }
+        }
+        function saveDB(l) {
+            localStorage.setItem(DB_KEY, JSON.stringify(l));
+            if (isCloudReady && cloudSyncAPI) cloudSyncAPI.syncOrders(l);
+        }
 
         // Dùng sessionStorage để mỗi tab / phiên truy cập mới đều phải tự đăng nhập riêng
         function getCurrentUser() {
@@ -1386,10 +1426,40 @@
             document.getElementById('admin-panel').classList.toggle('hidden', !ok);
             if (ok) {
                 syncEmailJSUI();
+                const fbCfg = getSavedFirebaseConfig();
+                const fbInput = document.getElementById('fb-config-input');
+                if (fbInput && fbCfg) fbInput.value = JSON.stringify(fbCfg);
                 updateAdminTabCounts();
                 setAdminTab(adminActiveTab);
             }
         }
+
+        // Lưu & quản lý cấu hình Firebase Cloud ngay trong Admin
+        document.getElementById('fb-save-btn')?.addEventListener('click', () => {
+            const raw = (document.getElementById('fb-config-input')?.value || '').trim();
+            try {
+                const parsed = JSON.parse(raw);
+                if (!parsed.apiKey || !parsed.projectId) {
+                    return showToast('JSON thiếu apiKey hoặc projectId!', 'error');
+                }
+                localStorage.setItem(FB_CONFIG_KEY, JSON.stringify(parsed));
+                showToast('✅ Đã lưu cấu hình Firebase! Đang tải lại để kết nối Real-time...');
+                setTimeout(() => location.reload(), 900);
+            } catch {
+                showToast('Cấu hình phải là JSON hợp lệ (có dấu ngoặc kép "")!', 'error');
+            }
+        });
+        document.getElementById('fb-push-btn')?.addEventListener('click', async () => {
+            if (!isCloudReady || !cloudSyncAPI) return showToast('Vui lòng kết nối Firebase trước!', 'error');
+            await cloudSyncAPI.syncUsers(JSON.parse(localStorage.getItem(USERS_KEY) || '[]'));
+            await cloudSyncAPI.syncOrders(JSON.parse(localStorage.getItem(DB_KEY) || '[]'));
+            showToast('⬆️ Đã đẩy toàn bộ tài khoản & đơn hàng lên Cloud!');
+        });
+        document.getElementById('fb-clear-btn')?.addEventListener('click', () => {
+            localStorage.removeItem(FB_CONFIG_KEY);
+            showToast('Đã tắt chế độ Cloud, quay về localStorage.', 'info');
+            setTimeout(() => location.reload(), 700);
+        });
         function renderAdminUsersTable() {
             updateAdminTabCounts();
             const q = (document.getElementById('admin-search').value || '').toLowerCase();
@@ -1645,6 +1715,72 @@
                 else renderAdminUsersTable();
             }
         }, 3000);
+    </script>
+
+    <!-- Firebase Firestore Real-time Sync Module -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const badge = document.getElementById('fb-status-badge');
+        const savedCfg = (() => {
+            try { return JSON.parse(localStorage.getItem('lvp_firebase_config') || 'null'); } catch { return null; }
+        })();
+
+        if (savedCfg && savedCfg.apiKey && savedCfg.projectId) {
+            try {
+                const app = initializeApp(savedCfg);
+                const auth = getAuth(app);
+                const db = getFirestore(app);
+                await signInAnonymously(auth);
+
+                const appId = 'letuchiengion-pro';
+                const usersCol = collection(db, 'artifacts', appId, 'public', 'data', 'users');
+                const ordersCol = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
+
+                cloudSyncAPI = {
+                    async syncUsers(list) {
+                        for (const u of list) {
+                            if (!u || !u.uid) continue;
+                            await setDoc(doc(usersCol, u.uid), u, { merge: true });
+                        }
+                    },
+                    async syncOrders(list) {
+                        for (const o of list) {
+                            if (!o || !o.id) continue;
+                            await setDoc(doc(ordersCol, o.id), o, { merge: true });
+                        }
+                    }
+                };
+
+                onSnapshot(usersCol, snap => {
+                    cloudUsersCache = snap.docs.map(d => d.data());
+                    localStorage.setItem(USERS_KEY, JSON.stringify(cloudUsersCache));
+                    isCloudReady = true;
+                    if (badge) {
+                        badge.textContent = `🟢 Cloud Real-time (${cloudUsersCache.length} TK)`;
+                        badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold';
+                    }
+                    if (isAdminUnlocked()) { updateAdminTabCounts(); renderAdminUsersTable(); }
+                    syncCustomerUI();
+                }, () => {});
+
+                onSnapshot(ordersCol, snap => {
+                    cloudOrdersCache = snap.docs.map(d => d.data()).sort((a, b) => (b.id || '').localeCompare(a.id || ''));
+                    localStorage.setItem(DB_KEY, JSON.stringify(cloudOrdersCache));
+                    isCloudReady = true;
+                    if (isAdminUnlocked()) { updateAdminTabCounts(); renderAdminTable(); }
+                    syncCustomerUI();
+                    syncPaymentVerifyBox();
+                }, () => {});
+            } catch (err) {
+                if (badge) {
+                    badge.textContent = '❌ Lỗi kết nối Firebase';
+                    badge.className = 'px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-[10px] font-bold';
+                }
+            }
+        }
     </script>
 </body>
 </html>
