@@ -89,13 +89,22 @@
             </nav>
 
             <div class="flex items-center gap-2">
-                <button id="open-auth-btn" type="button" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-semibold transition whitespace-nowrap">
-                    👤 Tài Khoản
+                <button id="open-auth-btn" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 text-xs font-extrabold shadow-lg shadow-emerald-500/25 ring-2 ring-emerald-400/40 transition whitespace-nowrap">
+                    ✨ Tạo TK / Đăng Nhập
                 </button>
-                <a href="#register" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white text-xs font-bold shadow-lg shadow-cyan-500/20 transition whitespace-nowrap">
-                    Đăng Ký Ngay
+                <a href="#register" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold transition whitespace-nowrap">
+                    Đăng Ký Gói
                 </a>
             </div>
+
+            <!-- Mobile Quick Nav -->
+            <nav class="flex md:hidden w-full items-center gap-2 overflow-x-auto pt-2 border-t border-white/10 text-[11px] font-medium text-slate-300">
+                <a href="#translator" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 whitespace-nowrap">Dịch Thuật</a>
+                <a href="#ai-tutor" class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 whitespace-nowrap">🤖 Hỏi Đáp AI</a>
+                <a href="#pricing" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 whitespace-nowrap">8 Gói Cước</a>
+                <a href="#register" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 whitespace-nowrap">Thanh Toán QR</a>
+                <a href="#admin" class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 whitespace-nowrap">🔒 Admin</a>
+            </nav>
         </header>
 
         <!-- Hero Section -->
@@ -110,6 +119,24 @@
             <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
                 Dịch nhanh 15+ ngôn ngữ toàn cầu, tự động hóa đăng ký gói hằng tháng từ 9.000đ, thanh toán VietQR động BIDV và thông báo email tự động.
             </p>
+
+            <!-- Prominent Top Account Onboarding Card -->
+            <div class="max-w-2xl mx-auto pt-2">
+                <div class="glass rounded-2xl p-4 border border-emerald-400/40 shadow-xl shadow-emerald-500/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
+                    <div class="space-y-0.5 text-center sm:text-left">
+                        <div class="text-xs font-extrabold text-emerald-300">🚀 Bước 1: Tạo Tài Khoản Khách Hàng (Miễn phí)</div>
+                        <p class="text-[11px] text-slate-300">Lưu hồ sơ trên Database, đồng bộ gói dịch vụ và nhận thông báo Email tự động.</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="openAuthModal('register')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-extrabold text-xs shadow-lg shadow-emerald-500/25 transition whitespace-nowrap">
+                            ✨ Tạo Tài Khoản Ngay
+                        </button>
+                        <button type="button" onclick="openAuthModal('login')" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-xs transition whitespace-nowrap">
+                            Đăng Nhập
+                        </button>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- Translator Studio -->
