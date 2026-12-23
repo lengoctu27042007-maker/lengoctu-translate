@@ -543,19 +543,66 @@
         dstLangEl.value = 'en';
 
         let transTimer;
+        function getPlanQuotaLimit(planName) {
+            const limits = {
+                'Khởi Đầu': 15000,
+                'Cơ Bản': 40000,
+                'Sinh Viên': 100000,
+                'Tiêu Chuẩn': 200000,
+                'Chuyên Nghiệp': 500000,
+                'Doanh Nghiệp': 1500000,
+                'Cao Cấp': 3000000,
+                'VIP Không Giới Hạn': Infinity
+            };
+            return limits[planName] ?? 15000;
+        }
+        function addUsedCharsToOrder(orderId, count) {
+            if (!orderId || !count) return;
+            const list = loadDB().map(r => r.id === orderId ? { ...r, usedChars: Number(r.usedChars || 0) + count } : r);
+            saveDB(list);
+        }
         async function doTranslate() {
             const text = srcTextEl.value.trim();
             if (!text) { dstTextEl.value = ''; statusEl.textContent = 'Sẵn sàng'; return; }
-            statusEl.textContent = 'Đang dịch...';
+
+            const user = getCurrentUser();
+            const active = getActiveOrderForUser(user);
+
+            // Chưa có gói kích hoạt -> chỉ cho dịch thử tối đa 150 ký tự
+            if (!active) {
+                if (text.length > 150) {
+                    statusEl.textContent = '⚠️ Vượt quá 150 ký tự dùng thử';
+                    dstTextEl.value = 'Bạn đang ở chế độ dùng thử (tối đa 150 ký tự).\nVui lòng đăng ký & chờ Admin duyệt gói để dịch đầy đủ!';
+                    return showToast('Vui lòng đăng ký gói & được Admin duyệt để dịch hơn 150 ký tự!', 'error');
+                }
+            } else {
+                const limit = getPlanQuotaLimit(active.planName);
+                const used = Number(active.usedChars || 0);
+                if (limit !== Infinity && used + text.length > limit) {
+                    statusEl.textContent = '⚠️ Hết hạn mức ký tự gói';
+                    return showToast(`Gói ${active.planName} đã hết hạn mức ký tự tháng này!`, 'error');
+                }
+            }
+
+            statusEl.textContent = active ? `Đang dịch (${active.planName})...` : 'Đang dịch thử...';
             try {
                 const pair = `${srcLangEl.value}|${dstLangEl.value}`;
                 const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(pair)}`);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
                 const data = await res.json();
-                dstTextEl.value = data?.responseData?.translatedText || text;
-                statusEl.textContent = 'Đã dịch xong';
+                const translated = data?.responseData?.translatedText;
+                if (!translated) throw new Error('No translation');
+                dstTextEl.value = translated;
+                if (active) {
+                    addUsedCharsToOrder(active.id, text.length);
+                    syncStudioAccess();
+                    statusEl.textContent = `✅ Đã dịch bằng gói ${active.planName}`;
+                } else {
+                    statusEl.textContent = 'Đã dịch thử xong (tối đa 150 ký tự)';
+                }
             } catch {
                 dstTextEl.value = `[Bản dịch mẫu] ${text}`;
-                statusEl.textContent = 'Chế độ ngoại tuyến';
+                statusEl.textContent = active ? `Chế độ ngoại tuyến (${active.planName})` : 'Chế độ ngoại tuyến';
             }
         }
 
@@ -867,18 +914,22 @@
             const user = getCurrentUser();
             const active = getActiveOrderForUser(user);
             if (active) {
-                const quotaText = getPlanQuotaText(active.planName);
-                badge.textContent = `✅ Đang dùng gói: ${active.planName} (${quotaText} • HSD: ${active.nextBilling})`;
+                const limit = getPlanQuotaLimit(active.planName);
+                const used = Number(active.usedChars || 0);
+                const usageText = limit === Infinity
+                    ? `Đã dùng ${used.toLocaleString('vi-VN')} ký tự • Không giới hạn`
+                    : `Đã dùng ${used.toLocaleString('vi-VN')}/${limit.toLocaleString('vi-VN')} ký tự`;
+                badge.textContent = `✅ Đang dùng gói: ${active.planName} (${usageText} • HSD: ${active.nextBilling})`;
                 badge.className = 'px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-semibold';
                 if (status && (status.textContent === 'Sẵn sàng' || status.textContent.startsWith('Sẵn sàng •'))) {
                     status.textContent = `Sẵn sàng • Đã mở khóa ${active.planName}`;
                 }
             } else if (user) {
                 const latest = getLatestOrderForUser(user.email);
-                badge.textContent = latest ? `⏳ Gói ${latest.planName}: ${latest.status} (chưa kích hoạt)` : 'Chưa đăng ký gói';
+                badge.textContent = latest ? `⏳ Gói ${latest.planName}: ${latest.status} (dùng thử ≤150 ký tự)` : 'Chưa đăng ký gói (dùng thử ≤150 ký tự)';
                 badge.className = 'px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 font-semibold';
             } else {
-                badge.textContent = 'Chế độ khách (chưa đăng nhập)';
+                badge.textContent = 'Chế độ khách (dùng thử ≤150 ký tự)';
                 badge.className = 'px-2.5 py-1 rounded-full bg-slate-800 border border-white/10 text-slate-300 font-semibold';
             }
         }
