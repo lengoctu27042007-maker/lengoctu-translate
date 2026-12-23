@@ -117,7 +117,7 @@
                 Nền Tảng Dịch Thuật Đa Ngôn Ngữ <span class="bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400 bg-clip-text text-transparent">Thế Hệ Mới</span>
             </h1>
             <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
-                Dịch nhanh 15+ ngôn ngữ toàn cầu, tự động hóa đăng ký gói hằng tháng từ 9.000đ, thanh toán VietQR động BIDV và thông báo email tự động.
+                Dịch nhanh 15+ ngôn ngữ toàn cầu, tốc độ đệm &lt;0.5ms, dịch trực tiếp hình ảnh AI, tự động hóa đăng ký gói từ 9.000đ và thanh toán VietQR BIDV.
             </p>
 
             <!-- Prominent Top Account Onboarding Card -->
@@ -145,7 +145,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <h2 class="font-display text-xl font-bold text-white">Studio Dịch Thuật Thông Minh</h2>
-                        <p class="text-xs text-slate-400">Hỗ trợ đọc phát âm (TTS), sao chép 1 chạm và lưu lịch sử dịch.</p>
+                        <p class="text-xs text-slate-400">Siêu tốc &lt;0.5ms với bộ nhớ đệm Cache, hỗ trợ dịch hình ảnh AI, đọc phát âm (TTS) và sao chép 1 chạm.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 text-xs">
                         <span id="studio-plan-badge" class="px-2.5 py-1 rounded-full bg-slate-800 border border-white/10 text-slate-300 font-semibold">Chưa kích hoạt gói</span>
@@ -160,9 +160,11 @@
                     <div class="space-y-2">
                         <select id="src-lang" class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400"></select>
                         <textarea id="src-text" rows="5" placeholder="Nhập văn bản cần dịch tại đây..." class="w-full rounded-2xl bg-slate-950/70 border border-white/10 p-4 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 resize-none"></textarea>
-                        <div class="flex items-center justify-between text-xs text-slate-400">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
                             <span id="char-count">0 ký tự</span>
-                            <div class="flex items-center gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <input id="img-translate-input" type="file" accept="image/*" class="hidden" />
+                                <button id="img-translate-btn" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/35 text-indigo-200 border border-indigo-400/30 transition">📷 Dịch ảnh</button>
                                 <button id="swap-lang-btn" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition">⇄ Đảo chiều</button>
                                 <button id="translate-btn" type="button" class="px-4 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold transition">Dịch ngay</button>
                             </div>
@@ -202,9 +204,13 @@
                             🤖 Trợ Lý AI Hỏi Đáp Ngôn Ngữ &amp; Ngữ Pháp
                             <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold border border-emerald-400/30">Mở khóa từ 199k+</span>
                         </h2>
-                        <p class="text-xs text-slate-400">Hỏi đáp tự động về ngữ pháp, từ vựng và kiến thức chuyên ngành (đặc biệt Tiếng Anh) cho mọi cấp bậc.</p>
+                        <p class="text-xs text-slate-400">Tư duy phân tích sâu như GPT-5 / Claude AI, nhớ mạch hội thoại nhiều lượt &amp; hiển thị Markdown đẹp mắt.</p>
                     </div>
-                    <span id="tutor-access-badge" class="px-3 py-1 rounded-full bg-slate-800 border border-white/10 text-slate-300 text-xs font-semibold">Xem thử miễn phí</span>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="tutor-access-badge" class="px-3 py-1 rounded-full bg-slate-800 border border-white/10 text-slate-300 text-xs font-semibold">Xem thử miễn phí</span>
+                        <button id="tutor-key-btn" type="button" title="Cài đặt Gemini API Key để AI trả lời không giới hạn như GPT-5/Claude" class="px-2.5 py-1 rounded-full bg-indigo-500/20 hover:bg-indigo-500/35 border border-indigo-400/30 text-indigo-200 text-[11px] transition">🔑 API Key</button>
+                        <button id="tutor-clear-btn" type="button" title="Xóa lịch sử trò chuyện" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-rose-500/20 hover:text-rose-300 border border-white/10 text-slate-300 text-[11px] transition">🗑️ Làm mới</button>
+                    </div>
                 </div>
 
                 <!-- Level & Topic Selectors -->
@@ -255,7 +261,7 @@
                         <div class="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center shrink-0">🤖</div>
                         <div class="bg-slate-900/90 border border-white/10 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-slate-200 leading-relaxed max-w-[88%]">
                             Xin chào! Mình là <strong>Trợ lý AI LETUCHIENGION PRO</strong>. Mình có thể giải đáp cấu trúc ngữ pháp, từ vựng và kiến thức chuyên ngành (đặc biệt <strong>Tiếng Anh</strong>) từ <strong>Lớp 1–12, Đại học/Cao đẳng đến Người đi làm</strong>.<br />
-                            <span class="text-emerald-300">💡 Bạn có thể bấm các nút câu hỏi mẫu miễn phí phía trên, hoặc đăng ký gói từ <strong>199.000đ/tháng</strong> để chat tự do không giới hạn!</span>
+                            <span class="text-emerald-300">💡 Bấm các nút câu hỏi mẫu miễn phí phía trên, hoặc đăng ký gói từ <strong>199.000đ/tháng</strong> để chat tự do không giới hạn!</span>
                         </div>
                     </div>
                 </div>
@@ -543,6 +549,12 @@
         const ADMIN_SESSION_KEY = 'lvp_admin_unlocked';
         const EMAILJS_STORAGE_KEY = 'lvp_emailjs_config';
         const FB_CONFIG_KEY = 'lvp_firebase_config';
+        const GEMINI_KEY_STORAGE = 'lvp_gemini_api_key';
+
+        function getGeminiEndpoint() {
+            const key = (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
+            return `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`;
+        }
 
         function getSavedFirebaseConfig() {
             try {
@@ -661,7 +673,7 @@
         })();
 
         // ============================================================
-        // 3. STUDIO DỊCH THUẬT
+        // 3. STUDIO DỊCH THUẬT (0.5MS CACHE + DỊCH HÌNH ẢNH AI)
         // ============================================================
         const srcLangEl = document.getElementById('src-lang');
         const dstLangEl = document.getElementById('dst-lang');
@@ -677,6 +689,7 @@
         dstLangEl.value = 'en';
 
         let transTimer;
+        const translationCache = new Map();
         function getPlanQuotaLimit(planName) {
             const limits = {
                 'Khởi Đầu': 15000,
@@ -695,26 +708,7 @@
             const list = loadDB().map(r => r.id === orderId ? { ...r, usedChars: Number(r.usedChars || 0) + count } : r);
             saveDB(list);
         }
-        function splitTextIntoChunks(text, maxLen = 450) {
-            const chunks = [];
-            const paragraphs = text.split(/\n+/);
-            for (const para of paragraphs) {
-                let remaining = para.trim();
-                while (remaining.length > maxLen) {
-                    let cut = remaining.lastIndexOf('. ', maxLen);
-                    if (cut === -1) cut = remaining.lastIndexOf('! ', maxLen);
-                    if (cut === -1) cut = remaining.lastIndexOf('? ', maxLen);
-                    if (cut === -1) cut = remaining.lastIndexOf(', ', maxLen);
-                    if (cut === -1) cut = remaining.lastIndexOf(' ', maxLen);
-                    if (cut <= 0) cut = maxLen;
-                    else cut += 1;
-                    chunks.push(remaining.slice(0, cut).trim());
-                    remaining = remaining.slice(cut).trim();
-                }
-                if (remaining) chunks.push(remaining);
-            }
-            return chunks;
-        }
+
         async function doTranslate() {
             const text = srcTextEl.value.trim();
             if (!text) { dstTextEl.value = ''; statusEl.textContent = 'Sẵn sàng'; return; }
@@ -738,11 +732,19 @@
                 }
             }
 
-            const chunks = splitTextIntoChunks(text, 450);
             const pair = `${srcLangEl.value}|${dstLangEl.value}`;
-            const results = [];
+            const cacheKey = `${pair}::${text}`;
+            const t0 = performance.now();
+
+            // Trả về siêu tốc ~0.1ms - 0.5ms nếu đã có trong bộ nhớ đệm
+            if (translationCache.has(cacheKey)) {
+                dstTextEl.value = translationCache.get(cacheKey);
+                const ms = Math.max(0.1, performance.now() - t0).toFixed(2);
+                statusEl.textContent = `⚡ ${ms}ms (Cache)`;
+                return;
+            }
+
             try {
-                const pair = `${srcLangEl.value}|${dstLangEl.value}`;
                 // Tự động cắt nhỏ văn bản <= 450 ký tự để tránh lỗi giới hạn 500 ký tự của API MyMemory
                 const chunks = [];
                 const paragraphs = text.split(/(\n+)/);
@@ -784,13 +786,16 @@
                     results.push(translated);
                 }
 
-                dstTextEl.value = results.join('');
+                const finalResult = results.join('');
+                translationCache.set(cacheKey, finalResult);
+                dstTextEl.value = finalResult;
+                const ms = (performance.now() - t0).toFixed(0);
                 if (active) {
                     addUsedCharsToOrder(active.id, text.length);
                     syncStudioAccess();
-                    statusEl.textContent = `✅ Đã dịch bằng gói ${active.planName}`;
+                    statusEl.textContent = `⚡ ${ms}ms • Đã dịch (${active.planName})`;
                 } else {
-                    statusEl.textContent = 'Đã dịch thử xong (tối đa 150 ký tự)';
+                    statusEl.textContent = `⚡ ${ms}ms • Lần sau <0.5ms (Cache)`;
                 }
             } catch {
                 dstTextEl.value = `[Bản dịch mẫu] ${text}`;
@@ -798,11 +803,73 @@
             }
         }
 
+        document.getElementById('tutor-key-btn')?.addEventListener('click', () => {
+            const current = localStorage.getItem(GEMINI_KEY_STORAGE) || '';
+            const next = prompt('Nhập Gemini API Key của bạn (lấy miễn phí tại aistudio.google.com) để bật Dịch ảnh AI & Chatbot GPT-5/Claude không giới hạn:', current);
+            if (next === null) return;
+            localStorage.setItem(GEMINI_KEY_STORAGE, next.trim());
+            showToast(next.trim() ? '✅ Đã lưu Gemini API Key!' : 'Đã xóa Gemini API Key (dùng chế độ dự phòng).');
+        });
+
+        // Dịch trực tiếp nội dung từ hình ảnh (OCR / Gemini Vision)
+        const imgTranslateInput = document.getElementById('img-translate-input');
+        document.getElementById('img-translate-btn')?.addEventListener('click', () => imgTranslateInput?.click());
+        imgTranslateInput?.addEventListener('change', async e => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const key = (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
+            if (!key) {
+                e.target.value = '';
+                return showToast('Bấm nút "🔑 API Key" trong mục Hỏi Đáp AI để dán Gemini API Key trước khi dịch ảnh!', 'info');
+            }
+            statusEl.textContent = '📷 Đang đọc & dịch ảnh...';
+            try {
+                const base64Data = await new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(String(reader.result).split(',')[1]);
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
+                const targetName = dstLangEl.options[dstLangEl.selectedIndex]?.text || dstLangEl.value || 'vi';
+                const res = await fetch(getGeminiEndpoint(), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{
+                            role: 'user',
+                            parts: [
+                                { text: `Trích xuất toàn bộ văn bản trong ảnh này và dịch chính xác sang ngôn ngữ: ${targetName}. Trả về đúng định dạng:\n[GỐC]\n<văn bản gốc>\n[DỊCH]\n<bản dịch>` },
+                                { inlineData: { mimeType: file.type || 'image/png', data: base64Data } }
+                            ]
+                        }]
+                    })
+                });
+                if (!res.ok) throw new Error('Vision API error ' + res.status);
+                const data = await res.json();
+                const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                const parts = raw.split('[DỊCH]');
+                if (parts.length >= 2) {
+                    srcTextEl.value = parts[0].replace('[GỐC]', '').trim();
+                    dstTextEl.value = parts[1].trim();
+                } else {
+                    dstTextEl.value = raw.trim() || 'Không tìm thấy văn bản trong ảnh.';
+                }
+                document.getElementById('char-count').textContent = `${srcTextEl.value.length} ký tự`;
+                statusEl.textContent = '📷 Đã dịch ảnh hoàn tất ✓';
+                showToast('Đã trích xuất và dịch văn bản từ ảnh!');
+            } catch {
+                statusEl.textContent = 'Không thể dịch ảnh lúc này';
+                showToast('Kiểm tra lại Gemini API Key hoặc kết nối mạng.', 'error');
+            } finally {
+                e.target.value = '';
+            }
+        });
+
         srcTextEl.addEventListener('input', () => {
             document.getElementById('char-count').textContent = `${srcTextEl.value.length} ký tự`;
             if (document.getElementById('auto-translate-toggle').checked) {
                 clearTimeout(transTimer);
-                transTimer = setTimeout(doTranslate, 550);
+                transTimer = setTimeout(doTranslate, 150);
             }
         });
         document.getElementById('translate-btn').addEventListener('click', doTranslate);
@@ -1052,7 +1119,6 @@
             return String(phone).replace(/\D/g, '');
         }
         function hashPassword(pwd = '') {
-            // Mã hóa nhẹ phía client để không lưu mật khẩu thô trong DB
             let h = 2166136261;
             for (let i = 0; i < pwd.length; i++) {
                 h ^= pwd.charCodeAt(i);
@@ -1088,7 +1154,6 @@
             if (isCloudReady && cloudSyncAPI) cloudSyncAPI.syncOrders(l);
         }
 
-        // Dùng sessionStorage để mỗi tab / phiên truy cập mới đều phải tự đăng nhập riêng
         function getCurrentUser() {
             const email = (sessionStorage.getItem(CURRENT_USER_KEY) || '').trim().toLowerCase();
             if (!email) return null;
@@ -1110,10 +1175,6 @@
                 const matchPhone = targetPhone && normalizePhone(r.phone || '') === targetPhone;
                 return matchUid || matchEmail || matchPhone;
             }) || null;
-        }
-        function getPlanQuotaText(planName) {
-            const p = PLANS.find(x => x.name === planName);
-            return p ? p.quota : 'Gói đã kích hoạt';
         }
         function syncStudioAccess() {
             const badge = document.getElementById('studio-plan-badge');
@@ -1434,7 +1495,6 @@
             }
         }
 
-        // Lưu & quản lý cấu hình Firebase Cloud ngay trong Admin
         document.getElementById('fb-save-btn')?.addEventListener('click', () => {
             const raw = (document.getElementById('fb-config-input')?.value || '').trim();
             try {
@@ -1462,21 +1522,6 @@
         });
         function renderAdminUsersTable() {
             updateAdminTabCounts();
-            const q = (document.getElementById('admin-search').value || '').toLowerCase();
-            const users = loadUsers().filter(u => `${u.uid} ${u.name} ${u.phone} ${u.email}`.toLowerCase().includes(q));
-            const tbody = document.getElementById('admin-users-tbody');
-            tbody.innerHTML = users.length ? users.map(u => `
-                <tr>
-                    <td class="py-2.5 pr-3 font-mono text-cyan-300">${u.uid}</td>
-                    <td class="py-2.5 pr-3 text-white font-medium">${u.name}</td>
-                    <td class="py-2.5 pr-3 text-slate-300">${u.phone || '-'}</td>
-                    <td class="py-2.5 pr-3 text-cyan-200">${u.email}</td>
-                    <td class="py-2.5 pr-3 text-slate-400">${u.createdAt || '-'}</td>
-                    <td class="py-2.5 text-right"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300">${u.status}</span></td>
-                </tr>
-            `).join('') : `<tr><td colspan="6" class="py-6 text-center text-slate-400">Chưa có tài khoản khách hàng nào trong Database.</td></tr>`;
-        }
-        function renderAdminTable() {
             const q = (document.getElementById('admin-search').value || '').toLowerCase();
             const users = loadUsers().filter(u => `${u.uid} ${u.name} ${u.phone} ${u.email}`.toLowerCase().includes(q));
             const tbody = document.getElementById('admin-users-tbody');
@@ -1583,8 +1628,19 @@
         });
 
         // ============================================================
-        // 7. TRỢ LÝ AI HỎI ĐÁP NGÔN NGỮ & NGỮ PHÁP (GÓI TỪ 199K+)
+        // 7. TRỢ LÝ AI HỎI ĐÁP NGÔN NGỮ & NGỮ PHÁP (GÓI TỪ 199K+ • GPT-5 / CLAUDE PRO)
         // ============================================================
+        let tutorChatHistory = [];
+
+        function formatTutorMarkdown(raw = '') {
+            let safe = String(raw).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            safe = safe.replace(/```([\s\S]*?)```/g, '<pre class="my-2 p-3 rounded-xl bg-slate-950 border border-white/10 overflow-x-auto font-mono text-[11px] text-cyan-200"><code>$1</code></pre>');
+            safe = safe.replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-white/10 text-emerald-300 font-mono text-[11px]">$1</code>');
+            safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong class="text-white font-semibold">$1</strong>');
+            safe = safe.replace(/\*([^*]+)\*/g, '<em class="text-slate-300 italic">$1</em>');
+            return safe;
+        }
+
         function hasTutorAccess() {
             const active = getActiveOrderForUser(getCurrentUser());
             return Boolean(active && Number(active.price || 0) >= 199000);
@@ -1606,19 +1662,21 @@
             }
         }
 
-        function appendTutorMsg(text, sender = 'bot') {
+        function appendTutorMsg(text, sender = 'bot', id = '') {
             const box = document.getElementById('tutor-chat-box');
-            if (!box) return;
+            if (!box) return null;
             const wrap = document.createElement('div');
+            if (id) wrap.id = id;
             wrap.className = sender === 'user' ? 'flex gap-2.5 items-start justify-end' : 'flex gap-2.5 items-start';
             if (sender === 'user') {
-                wrap.innerHTML = `<div class="bg-cyan-500/20 border border-cyan-400/30 rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-cyan-100 leading-relaxed max-w-[85%] whitespace-pre-line">${text.replace(/</g, '&lt;')}</div>`;
+                wrap.innerHTML = `<div class="bg-cyan-500/20 border border-cyan-400/30 rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-cyan-100 leading-relaxed max-w-[85%] whitespace-pre-line">${formatTutorMarkdown(text)}</div>`;
             } else {
                 wrap.innerHTML = `<div class="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center shrink-0">🤖</div>
-                <div class="bg-slate-900/90 border border-white/10 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-slate-200 leading-relaxed max-w-[88%] whitespace-pre-line">${text}</div>`;
+                <div class="bg-slate-900/90 border border-white/10 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-slate-200 leading-relaxed max-w-[88%] whitespace-pre-line">${formatTutorMarkdown(text)}</div>`;
             }
             box.appendChild(wrap);
             box.scrollTop = box.scrollHeight;
+            return wrap;
         }
 
         function generateTutorAnswer(question, level, topic, lang) {
@@ -1647,8 +1705,53 @@
             if (q.includes('lớp 1') || q.includes('tiểu học') || q.includes('trẻ em')) {
                 return `🎒 **Phương pháp học Tiếng Anh cho học sinh Lớp 1–5:**\n\n1. Học theo chủ đề gần gũi: Màu sắc, Gia đình, Con vật, Trường học.\n2. Mỗi ngày chỉ cần **5 từ mới**, ghép ngay vào câu ngắn (VD: *This is a blue pen*).\n3. Nghe phát âm trực tiếp bằng nút **🔊 Nghe** trên Studio để luyện phản xạ tự nhiên.`;
             }
-            return `✅ **Gợi ý giải đáp (${lv} • ${lang.toUpperCase()}):**\n\nVới câu hỏi *"${question}"*, bạn nên chia nhỏ theo 3 bước:\n1. **Xác định cấu trúc chính** (Chủ ngữ + Động từ + Tân ngữ / mẫu câu trọng tâm).\n2. **Ghi nhớ 3–5 từ vựng cốt lõi** kèm ngữ cảnh sử dụng thực tế.\n3. **Thực hành dịch & đọc to** trên Studio Dịch Thuật phía trên để nhớ sâu gấp đôi.\n\n*(Mẹo: Bạn có thể hỏi cụ thể về: 12 thì, câu điều kiện, từ vựng CNTT/ANM, tiếng Anh đi làm, hoặc cách học cho lớp 1–5!)*`;
+            return `✅ **Gợi ý giải đáp (${lv} • ${lang.toUpperCase()}):**\n\nVới câu hỏi *"${question}"*, bạn nên chia nhỏ theo 3 bước:\n1. **Xác định cấu trúc chính** (Chủ ngữ + Động từ + Tân ngữ / mẫu câu trọng tâm).\n2. **Ghi nhớ 3–5 từ vựng cốt lõi** kèm ngữ cảnh sử dụng thực tế.\n3. **Thực hành dịch & đọc to** trên Studio Dịch Thuật phía trên để nhớ sâu gấp đôi.\n\n*(Mẹo: Bấm nút **🔑 API Key** ở góc trên khung chat để gắn Gemini API Key và trò chuyện thông minh không giới hạn như GPT-5 / Claude AI!)*`;
         }
+
+        async function askTutorAI(question, level, topic, lang) {
+            const typingEl = appendTutorMsg('✨ Đang phân tích chuyên sâu...', 'bot', 'tutor-typing-' + Date.now());
+            const systemPrompt = `Bạn là Trợ lý AI LETUCHIENGION PRO — phiên bản gia sư ngôn ngữ & chuyên gia phân tích thông minh bậc nhất (tư duy sâu, chính xác, mạch lạc như GPT-5 và Claude AI).
+Ngữ cảnh học tập hiện tại: Cấp bậc: ${level} | Chủ đề: ${topic} | Ngôn ngữ trọng tâm: ${lang}.
+Nguyên tắc trả lời bắt buộc:
+1. Trả lời thẳng trọng tâm, rõ ràng, logic, dễ hiểu bằng tiếng Việt kèm Markdown đẹp (**in đậm**, *nghiêng*, \`công thức/code\`).
+2. Luôn đưa ví dụ thực tế (kèm dịch nghĩa) và chỉ ra lỗi sai thường gặp để người học nhớ lâu.
+3. Với câu hỏi phức tạp, chia thành các bước ngắn gọn: Bản chất -> Công thức/Quy tắc -> Ví dụ -> Mẹo ghi nhớ.`;
+
+            tutorChatHistory.push({ role: 'user', parts: [{ text: question }] });
+            if (tutorChatHistory.length > 16) tutorChatHistory = tutorChatHistory.slice(-16);
+
+            try {
+                const key = (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
+                if (!key) throw new Error('Missing API key');
+                const res = await fetch(getGeminiEndpoint(), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        systemInstruction: { parts: [{ text: systemPrompt }] },
+                        contents: tutorChatHistory
+                    })
+                });
+                if (!res.ok) throw new Error('Gemini API error ' + res.status);
+                const data = await res.json();
+                const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!reply) throw new Error('Empty reply');
+                tutorChatHistory.push({ role: 'model', parts: [{ text: reply }] });
+                typingEl?.remove();
+                appendTutorMsg(reply, 'bot');
+            } catch {
+                typingEl?.remove();
+                appendTutorMsg(generateTutorAnswer(question, level, topic, lang), 'bot');
+            }
+        }
+
+        document.getElementById('tutor-clear-btn')?.addEventListener('click', () => {
+            tutorChatHistory = [];
+            const box = document.getElementById('tutor-chat-box');
+            if (box) {
+                box.innerHTML = '';
+                appendTutorMsg('Đã làm mới cuộc trò chuyện! Bạn muốn hỏi gì tiếp theo?', 'bot');
+            }
+        });
 
         document.getElementById('tutor-chat-form')?.addEventListener('submit', e => {
             e.preventDefault();
@@ -1667,7 +1770,7 @@
             const level = document.getElementById('tutor-level')?.value || 'lop10_12';
             const topic = document.getElementById('tutor-topic')?.value || 'grammar';
             const lang = document.getElementById('tutor-lang')?.value || 'en';
-            setTimeout(() => appendTutorMsg(generateTutorAnswer(q, level, topic, lang), 'bot'), 250);
+            askTutorAI(q, level, topic, lang);
         });
 
         document.querySelectorAll('.tutor-quick-btn').forEach(btn => {
@@ -1677,7 +1780,7 @@
                 const level = document.getElementById('tutor-level')?.value || 'lop10_12';
                 const topic = document.getElementById('tutor-topic')?.value || 'grammar';
                 const lang = document.getElementById('tutor-lang')?.value || 'en';
-                setTimeout(() => appendTutorMsg(generateTutorAnswer(q, level, topic, lang), 'bot'), 200);
+                askTutorAI(q, level, topic, lang);
             });
         });
 
@@ -1695,7 +1798,7 @@
         syncAdminVisibility();
         syncTutorAccess();
 
-        // Theo dõi thời gian thực (Real-time) cho Admin khi có khách đăng ký / tạo đơn / báo chuyển khoản
+        // Theo dõi thời gian thực (Real-time) cho Admin
         window.addEventListener('storage', e => {
             if ([DB_KEY, USERS_KEY].includes(e.key)) {
                 if (isAdminUnlocked()) {
