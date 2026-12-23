@@ -238,10 +238,10 @@
                             <span class="text-[11px] font-bold text-white">Trạng thái thanh toán</span>
                             <span id="payment-live-badge" class="px-2.5 py-0.5 rounded-full bg-slate-700/60 text-slate-300 font-semibold text-[11px]">Chưa tạo đơn</span>
                         </div>
-                        <p id="payment-live-desc" class="text-[11px] text-slate-400">Sau khi bấm <strong>Gửi Đăng Ký Gói</strong> và quét mã chuyển khoản, hệ thống sẽ kiểm tra giao dịch để tự động duyệt đơn.</p>
-                        <div class="grid grid-cols-2 gap-2 pt-1">
-                            <button id="btn-confirm-paid" type="button" disabled class="py-2 rounded-lg bg-emerald-500/90 hover:bg-emerald-400 disabled:opacity-40 text-slate-950 font-bold text-[11px] transition">✅ Đã CK (Tự duyệt)</button>
-                            <button id="btn-confirm-failed" type="button" disabled class="py-2 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 disabled:opacity-40 text-rose-300 font-bold text-[11px] transition">❌ CK chưa thành công</button>
+                        <p id="payment-live-desc" class="text-[11px] text-slate-400">Hệ thống chỉ duyệt khi <strong class="text-white">đã nhận được tiền</strong> trong tài khoản BIDV. Chưa nhận tiền = Chưa duyệt.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                            <button id="btn-report-paid" type="button" disabled class="py-2 rounded-lg bg-amber-400/90 hover:bg-amber-300 disabled:opacity-40 text-slate-950 font-bold text-[11px] transition">⏳ Tôi đã CK (Chờ xác nhận)</button>
+                            <button id="btn-confirm-failed" type="button" disabled class="py-2 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 disabled:opacity-40 text-rose-300 font-bold text-[11px] transition">❌ Chưa chuyển / Lỗi CK</button>
                         </div>
                     </div>
                 </div>
@@ -846,10 +846,19 @@
         function getActiveOrderForUser(user) {
             if (!user) return null;
             const targetEmail = (user.email || '').trim().toLowerCase();
-            return loadDB().find(r =>
-                r.status === 'Đã kích hoạt' &&
-                ((r.userId && user.uid && r.userId === user.uid) || (r.email || '').trim().toLowerCase() === targetEmail)
-            ) || null;
+            const targetPhone = normalizePhone(user.phone || '');
+            return loadDB().find(r => {
+                const isApproved = r.status === 'Đã kích hoạt';
+                if (!isApproved) return false;
+                const matchUid = r.userId && user.uid && r.userId === user.uid;
+                const matchEmail = targetEmail && (r.email || '').trim().toLowerCase() === targetEmail;
+                const matchPhone = targetPhone && normalizePhone(r.phone || '') === targetPhone;
+                return matchUid || matchEmail || matchPhone;
+            }) || null;
+        }
+        function getPlanQuotaText(planName) {
+            const p = PLANS.find(x => x.name === planName);
+            return p ? p.quota : 'Gói đã kích hoạt';
         }
         function syncStudioAccess() {
             const badge = document.getElementById('studio-plan-badge');
@@ -858,12 +867,15 @@
             const user = getCurrentUser();
             const active = getActiveOrderForUser(user);
             if (active) {
-                badge.textContent = `✅ Đang dùng gói: ${active.planName} (HSD: ${active.nextBilling})`;
+                const quotaText = getPlanQuotaText(active.planName);
+                badge.textContent = `✅ Đang dùng gói: ${active.planName} (${quotaText} • HSD: ${active.nextBilling})`;
                 badge.className = 'px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-semibold';
-                if (status && status.textContent === 'Sẵn sàng') status.textContent = `Sẵn sàng • ${active.planName}`;
+                if (status && (status.textContent === 'Sẵn sàng' || status.textContent.startsWith('Sẵn sàng •'))) {
+                    status.textContent = `Sẵn sàng • Đã mở khóa ${active.planName}`;
+                }
             } else if (user) {
                 const latest = getLatestOrderForUser(user.email);
-                badge.textContent = latest ? `⏳ Gói ${latest.planName}: ${latest.status}` : 'Chưa đăng ký gói';
+                badge.textContent = latest ? `⏳ Gói ${latest.planName}: ${latest.status} (chưa kích hoạt)` : 'Chưa đăng ký gói';
                 badge.className = 'px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 font-semibold';
             } else {
                 badge.textContent = 'Chế độ khách (chưa đăng nhập)';
@@ -1033,9 +1045,9 @@
         function syncPaymentVerifyBox() {
             const badge = document.getElementById('payment-live-badge');
             const desc = document.getElementById('payment-live-desc');
-            const btnPaid = document.getElementById('btn-confirm-paid');
+            const btnReportPaid = document.getElementById('btn-report-paid');
             const btnFailed = document.getElementById('btn-confirm-failed');
-            if (!badge || !desc || !btnPaid || !btnFailed) return;
+            if (!badge || !desc || !btnReportPaid || !btnFailed) return;
 
             const user = getCurrentUser();
             const latest = user ? getLatestOrderForUser(user.email) : null;
@@ -1043,34 +1055,40 @@
             if (!latest) {
                 badge.textContent = 'Chưa tạo đơn';
                 badge.className = 'px-2.5 py-0.5 rounded-full bg-slate-700/60 text-slate-300 font-semibold text-[11px]';
-                desc.innerHTML = 'Sau khi bấm <strong>Gửi Đăng Ký Gói</strong> và quét mã chuyển khoản, hệ thống sẽ kiểm tra giao dịch để tự động duyệt đơn.';
-                btnPaid.disabled = true;
+                desc.innerHTML = 'Hệ thống chỉ duyệt khi <strong class="text-white">đã nhận được tiền</strong> trong tài khoản BIDV. Chưa nhận tiền = Chưa duyệt.';
+                btnReportPaid.disabled = true;
                 btnFailed.disabled = true;
                 return;
             }
 
             if (latest.status === 'Đã kích hoạt') {
-                badge.textContent = '✅ Đã duyệt & kích hoạt';
+                badge.textContent = '✅ Đã nhận tiền & kích hoạt';
                 badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold text-[11px]';
-                desc.innerHTML = `Đơn <strong class="text-white">${latest.id}</strong> (${latest.planName}) đã nhận chuyển khoản thành công và <strong class="text-emerald-300">tự động kích hoạt</strong>. Hạn tiếp theo: ${latest.nextBilling}.`;
-                btnPaid.disabled = true;
+                desc.innerHTML = `Đơn <strong class="text-white">${latest.id}</strong> (${latest.planName}) đã được xác nhận nhận tiền và <strong class="text-emerald-300">kích hoạt thành công</strong>. Hạn tiếp theo: ${latest.nextBilling}.`;
+                btnReportPaid.disabled = true;
                 btnFailed.disabled = true;
+            } else if (latest.status === 'Chờ Admin xác nhận tiền') {
+                badge.textContent = '⏳ Chờ Admin kiểm tra tiền';
+                badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold text-[11px]';
+                desc.innerHTML = `Bạn đã báo chuyển khoản cho đơn <strong class="text-white">${latest.id}</strong>. Đơn <strong class="text-amber-300">chưa được duyệt</strong> cho tới khi Admin xác nhận đã nhận tiền.`;
+                btnReportPaid.disabled = true;
+                btnFailed.disabled = false;
             } else if (latest.status === 'CK chưa thành công') {
-                badge.textContent = '❌ CK chưa thành công';
+                badge.textContent = '❌ Chưa nhận tiền / Lỗi CK';
                 badge.className = 'px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 font-semibold text-[11px]';
-                desc.innerHTML = `Đơn <strong class="text-white">${latest.id}</strong> chưa ghi nhận chuyển khoản thành công nên <strong class="text-rose-300">chưa được duyệt</strong>. Vui lòng kiểm tra lại và bấm xác nhận sau khi CK.`;
-                btnPaid.disabled = false;
+                desc.innerHTML = `Đơn <strong class="text-white">${latest.id}</strong> chưa ghi nhận tiền về nên <strong class="text-rose-300">chưa được duyệt</strong>. Vui lòng chuyển khoản đúng nội dung rồi báo lại.`;
+                btnReportPaid.disabled = false;
                 btnFailed.disabled = false;
             } else {
                 badge.textContent = '⏳ Chờ chuyển khoản';
                 badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold text-[11px]';
-                desc.innerHTML = `Đơn <strong class="text-white">${latest.id}</strong> (${latest.planName}) đang <strong class="text-amber-300">chờ chuyển khoản</strong>. Hệ thống chỉ tự động duyệt khi giao dịch thành công.`;
-                btnPaid.disabled = false;
+                desc.innerHTML = `Đơn <strong class="text-white">${latest.id}</strong> (${latest.planName}) đang <strong class="text-amber-300">chờ chuyển khoản</strong>. Chưa nhận tiền = Chưa duyệt.`;
+                btnReportPaid.disabled = false;
                 btnFailed.disabled = false;
             }
         }
 
-        function processAutoPaymentResult(isSuccess) {
+        function handleCustomerPaymentReport(type) {
             const user = getCurrentUser();
             if (!user) return showToast('Vui lòng đăng nhập tài khoản trước!', 'error');
             const list = loadDB();
@@ -1078,18 +1096,21 @@
             if (idx === -1) return showToast('Chưa tìm thấy đơn hàng nào!', 'error');
 
             const order = list[idx];
-            if (isSuccess) {
-                order.status = 'Đã kích hoạt';
-                order.paidAt = new Date().toLocaleString('vi-VN');
+            if (order.status === 'Đã kích hoạt') {
+                return showToast('Đơn này đã được kích hoạt rồi!', 'info');
+            }
+            if (type === 'REPORTED') {
+                order.status = 'Chờ Admin xác nhận tiền';
+                order.reportedPaidAt = new Date().toLocaleString('vi-VN');
                 saveDB(list);
                 syncCustomerUI();
                 syncPaymentVerifyBox();
                 if (isAdminUnlocked()) renderAdminTable();
-                showToast(`🎉 Thanh toán thành công! Đơn ${order.id} đã được TỰ ĐỘNG DUYỆT & kích hoạt.`);
+                showToast(`⏳ Đã gửi báo chuyển khoản đơn ${order.id}. Đợi Admin xác nhận nhận tiền mới duyệt!`, 'info');
                 sendAutoEmail({
-                    toEmail: order.email, toName: order.name, type: 'APPROVED',
-                    subject: `[LETUCHIENGION PRO] Thanh toán thành công & Đã kích hoạt gói ${order.planName}`,
-                    body: `Xin chào ${order.name},\n\nHệ thống đã xác nhận chuyển khoản THÀNH CÔNG và TỰ ĐỘNG DUYỆT đơn hàng của bạn:\n• Mã đơn: ${order.id}\n• Gói dịch vụ: ${order.planName} (${Number(order.price).toLocaleString('vi-VN')}đ/tháng)\n• Trạng thái: ĐÃ KÍCH HOẠT\n• Thời gian xác nhận: ${order.paidAt}\n• Ngày gia hạn tiếp theo: ${order.nextBilling}\n\nCảm ơn bạn đã sử dụng dịch vụ!\nTrân trọng,\nLê Ngọc Tú — LETUCHIENGION PRO`
+                    toEmail: order.email, toName: order.name, type: 'REPORTED',
+                    subject: `[LETUCHIENGION PRO] Đã nhận thông báo CK đơn ${order.id} (Chờ xác nhận tiền về)`,
+                    body: `Xin chào ${order.name},\n\nHệ thống đã ghi nhận bạn báo chuyển khoản cho đơn ${order.id} (${order.planName} - ${Number(order.price).toLocaleString('vi-VN')}đ).\n• Trạng thái hiện tại: CHỜ ADMIN XÁC NHẬN ĐÃ NHẬN TIỀN\n• Lưu ý: Gói chỉ được kích hoạt sau khi Admin xác nhận tiền đã vào tài khoản BIDV 8828255483 (LE NGOC TU).\n\nTrân trọng,\nLê Ngọc Tú — LETUCHIENGION PRO`
                 });
             } else {
                 order.status = 'CK chưa thành công';
@@ -1097,26 +1118,17 @@
                 syncCustomerUI();
                 syncPaymentVerifyBox();
                 if (isAdminUnlocked()) renderAdminTable();
-                showToast(`❌ Giao dịch chưa thành công. Đơn ${order.id} chưa được duyệt.`, 'error');
+                showToast(`❌ Đơn ${order.id} chưa nhận tiền nên chưa được duyệt.`, 'error');
                 sendAutoEmail({
                     toEmail: order.email, toName: order.name, type: 'FAILED',
-                    subject: `[LETUCHIENGION PRO] Thông báo đơn hàng ${order.id} chưa nhận được chuyển khoản`,
-                    body: `Xin chào ${order.name},\n\nHệ thống CHƯA ghi nhận chuyển khoản thành công cho đơn hàng:\n• Mã đơn: ${order.id}\n• Gói dịch vụ: ${order.planName} (${Number(order.price).toLocaleString('vi-VN')}đ)\n• Trạng thái: CHƯA DUYỆT\n\nVui lòng kiểm tra lại giao dịch hoặc chuyển khoản đúng nội dung: ${order.transferCode}\nSTK BIDV: 8828255483 — Chủ TK: LE NGOC TU.\n\nTrân trọng,\nLê Ngọc Tú — LETUCHIENGION PRO`
+                    subject: `[LETUCHIENGION PRO] Đơn hàng ${order.id} chưa nhận được chuyển khoản`,
+                    body: `Xin chào ${order.name},\n\nĐơn hàng ${order.id} (${order.planName}) hiện CHƯA ghi nhận chuyển khoản thành công nên CHƯA được duyệt.\nVui lòng kiểm tra lại và chuyển đúng nội dung: ${order.transferCode}\nSTK BIDV: 8828255483 — Chủ TK: LE NGOC TU.\n\nTrân trọng,\nLê Ngọc Tú — LETUCHIENGION PRO`
                 });
             }
         }
 
-        document.getElementById('btn-confirm-paid').addEventListener('click', () => {
-            showToast('Đang kiểm tra giao dịch chuyển khoản...', 'info');
-            setTimeout(() => processAutoPaymentResult(true), 700);
-        });
-        document.getElementById('btn-confirm-failed').addEventListener('click', () => {
-            showToast('Đang kiểm tra trạng thái giao dịch...', 'info');
-            setTimeout(() => processAutoPaymentResult(false), 700);
-        });
-
-        // ============================================================
-        // 7. QUẢN TRỊ ADMIN (KHÓA MẬT KHẨU RIÊNG)
+        document.getElementById('btn-report-paid')?.addEventListener('click', () => handleCustomerPaymentReport('REPORTED'));
+        document.getElementById('btn-confirm-failed')?.addEventListener('click', () => handleCustomerPaymentReport('FAILED'));
         // ============================================================
         let adminActiveTab = 'orders';
         function isAdminUnlocked() { return sessionStorage.getItem(ADMIN_SESSION_KEY) === '1'; }
@@ -1173,7 +1185,7 @@
                     <td class="py-2.5 pr-3">${r.planName}<br><span class="text-emerald-300 font-semibold">${Number(r.price).toLocaleString('vi-VN')}đ</span></td>
                     <td class="py-2.5 pr-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.status === 'Đã kích hoạt' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${r.status}</span></td>
                     <td class="py-2.5 text-right space-x-1 whitespace-nowrap">
-                        <button type="button" onclick="toggleOrderStatus('${r.id}')" class="px-2 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300">${r.status === 'Đã kích hoạt' ? 'Tạm dừng' : 'Duyệt'}</button>
+                        <button type="button" onclick="toggleOrderStatus('${r.id}')" class="px-2 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold">${r.status === 'Đã kích hoạt' ? 'Thu hồi' : '✅ Đã nhận tiền & Duyệt'}</button>
                         <button type="button" onclick="deleteOrder('${r.id}')" class="px-2 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300">Xóa</button>
                     </td>
                 </tr>
