@@ -412,7 +412,7 @@
         const ADMIN_PASS = 'LNT@2026';
         const DB_KEY = 'lvp_orders_db';
         const USERS_KEY = 'lvp_users_db';
-        const CURRENT_USER_KEY = 'lvp_current_user_email';
+        const CURRENT_USER_KEY = 'lvp_current_user_session';
         const EMAIL_LOG_KEY = 'lvp_sent_emails_log';
         const ADMIN_SESSION_KEY = 'lvp_admin_unlocked';
         const EMAILJS_STORAGE_KEY = 'lvp_emailjs_config';
@@ -561,6 +561,26 @@
             const list = loadDB().map(r => r.id === orderId ? { ...r, usedChars: Number(r.usedChars || 0) + count } : r);
             saveDB(list);
         }
+        function splitTextIntoChunks(text, maxLen = 450) {
+            const chunks = [];
+            const paragraphs = text.split(/\n+/);
+            for (const para of paragraphs) {
+                let remaining = para.trim();
+                while (remaining.length > maxLen) {
+                    let cut = remaining.lastIndexOf('. ', maxLen);
+                    if (cut === -1) cut = remaining.lastIndexOf('! ', maxLen);
+                    if (cut === -1) cut = remaining.lastIndexOf('? ', maxLen);
+                    if (cut === -1) cut = remaining.lastIndexOf(', ', maxLen);
+                    if (cut === -1) cut = remaining.lastIndexOf(' ', maxLen);
+                    if (cut <= 0) cut = maxLen;
+                    else cut += 1;
+                    chunks.push(remaining.slice(0, cut).trim());
+                    remaining = remaining.slice(cut).trim();
+                }
+                if (remaining) chunks.push(remaining);
+            }
+            return chunks;
+        }
         async function doTranslate() {
             const text = srcTextEl.value.trim();
             if (!text) { dstTextEl.value = ''; statusEl.textContent = 'Sẵn sàng'; return; }
@@ -584,15 +604,53 @@
                 }
             }
 
-            statusEl.textContent = active ? `Đang dịch (${active.planName})...` : 'Đang dịch thử...';
+            const chunks = splitTextIntoChunks(text, 450);
+            const pair = `${srcLangEl.value}|${dstLangEl.value}`;
+            const results = [];
             try {
                 const pair = `${srcLangEl.value}|${dstLangEl.value}`;
-                const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(pair)}`);
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                const data = await res.json();
-                const translated = data?.responseData?.translatedText;
-                if (!translated) throw new Error('No translation');
-                dstTextEl.value = translated;
+                // Tự động cắt nhỏ văn bản <= 450 ký tự để tránh lỗi giới hạn 500 ký tự của API MyMemory
+                const chunks = [];
+                const paragraphs = text.split(/(\n+)/);
+                let current = '';
+                for (const part of paragraphs) {
+                    if ((current + part).length <= 450) {
+                        current += part;
+                    } else {
+                        if (current) chunks.push(current);
+                        if (part.length <= 450) {
+                            current = part;
+                        } else {
+                            let rest = part;
+                            while (rest.length > 450) {
+                                let cut = rest.lastIndexOf('. ', 450);
+                                if (cut < 100) cut = rest.lastIndexOf(' ', 450);
+                                if (cut < 50) cut = 450;
+                                chunks.push(rest.slice(0, cut + 1));
+                                rest = rest.slice(cut + 1);
+                            }
+                            current = rest;
+                        }
+                    }
+                }
+                if (current) chunks.push(current);
+
+                const results = [];
+                for (let i = 0; i < chunks.length; i++) {
+                    const chunk = chunks[i];
+                    if (!chunk.trim()) { results.push(chunk); continue; }
+                    if (chunks.length > 1) {
+                        statusEl.textContent = `Đang dịch phần ${i + 1}/${chunks.length}...`;
+                    }
+                    const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk)}&langpair=${encodeURIComponent(pair)}`);
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const data = await res.json();
+                    const translated = data?.responseData?.translatedText;
+                    if (!translated) throw new Error('No translation');
+                    results.push(translated);
+                }
+
+                dstTextEl.value = results.join('');
                 if (active) {
                     addUsedCharsToOrder(active.id, text.length);
                     syncStudioAccess();
@@ -881,8 +939,9 @@
         function loadDB() { try { return JSON.parse(localStorage.getItem(DB_KEY) || '[]'); } catch { return []; } }
         function saveDB(l) { localStorage.setItem(DB_KEY, JSON.stringify(l)); }
 
+        // Dùng sessionStorage để mỗi tab / phiên truy cập mới đều phải tự đăng nhập riêng
         function getCurrentUser() {
-            const email = (localStorage.getItem(CURRENT_USER_KEY) || '').trim().toLowerCase();
+            const email = (sessionStorage.getItem(CURRENT_USER_KEY) || '').trim().toLowerCase();
             if (!email) return null;
             return loadUsers().find(u => u.email === email) || null;
         }
@@ -1015,7 +1074,7 @@
             };
             users.unshift(newUser);
             saveUsers(users);
-            localStorage.setItem(CURRENT_USER_KEY, email);
+            sessionStorage.setItem(CURRENT_USER_KEY, email);
             e.target.reset();
             syncCustomerUI();
             syncPaymentVerifyBox();
@@ -1036,7 +1095,7 @@
             const pwdHash = hashPassword(password);
             const user = loadUsers().find(u => u.email === email && (u.passwordHash === pwdHash || u.password === password));
             if (!user) return showToast('Sai email hoặc mật khẩu!', 'error');
-            localStorage.setItem(CURRENT_USER_KEY, user.email);
+            sessionStorage.setItem(CURRENT_USER_KEY, user.email);
             e.target.reset();
             syncCustomerUI();
             syncPaymentVerifyBox();
@@ -1050,7 +1109,7 @@
         });
 
         document.getElementById('customer-logout-btn').addEventListener('click', () => {
-            localStorage.removeItem(CURRENT_USER_KEY);
+            sessionStorage.removeItem(CURRENT_USER_KEY);
             syncCustomerUI();
             syncPaymentVerifyBox();
             showToast('Đã đăng xuất phiên hiện tại (tài khoản vẫn được giữ trong Database).', 'info');
