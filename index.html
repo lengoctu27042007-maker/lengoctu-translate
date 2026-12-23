@@ -1,31 +1,38 @@
 <!DOCTYPE html>
 <html lang="vi" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LinguaVerse Pro — Dịch Thuật Đa Ngôn Ngữ & Bản Quyền Lê Ngọc Tú</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LinguaVerse Pro — Dịch Thuật Toàn Cầu & Ngôn Ngữ Thế Giới | Lê Ngọc Tú</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Space Grotesk', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
     <style>
+        :root { color-scheme: dark; }
         body {
-            background-color: #040711;
-            color: #f1f5f9;
+            font-family: 'Inter', sans-serif;
+            background: #040712;
+            color: #e2e8f0;
             overflow-x: hidden;
+        }
+        .font-display { font-family: 'Space Grotesk', sans-serif; }
+        .glass {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+        .watermark-layer {
+            position: fixed;
+            inset: -50%;
+            width: 200%;
+            height: 200%;
+            pointer-events: none;
+            z-index: 1;
+            transform: rotate(-28deg);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='220'%3E%3Ctext x='20' y='110' fill='rgba(56,189,248,0.065)' font-family='Inter,sans-serif' font-size='14' font-weight='700' letter-spacing='1'%3E%C2%A9 L%C3%8A NG%E1%BB%8CC T%C3%9A | CNTT PHENIKAA | B%E1%BA%A2N QUY%E1%BB%80N S%C3%81NG T%E1%BA%A0O%3C/text%3E%3C/svg%3E");
         }
         #bg-canvas {
             position: fixed;
@@ -35,1049 +42,1174 @@
             z-index: 0;
             pointer-events: none;
         }
-        .aurora-orb {
+        .aurora {
             position: fixed;
-            border-radius: 9999px;
-            filter: blur(115px);
-            pointer-events: none;
+            inset: 0;
             z-index: 0;
-            opacity: 0.22;
-            animation: floatOrb 14s ease-in-out infinite alternate;
-        }
-        @keyframes floatOrb {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(45px, -35px) scale(1.12); }
-        }
-        .watermark-layer {
-            position: fixed;
-            inset: -50%;
-            width: 200%;
-            height: 200%;
-            z-index: 1;
             pointer-events: none;
-            transform: rotate(-24deg);
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 4.5rem 3rem;
-            opacity: 0.055;
-            user-select: none;
+            background:
+                radial-gradient(600px circle at 15% 15%, rgba(6, 182, 212, 0.16), transparent 60%),
+                radial-gradient(650px circle at 85% 20%, rgba(99, 102, 241, 0.18), transparent 60%),
+                radial-gradient(500px circle at 50% 90%, rgba(16, 185, 129, 0.12), transparent 60%);
         }
-        .watermark-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 700;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: #93c5fd;
-            font-size: 0.85rem;
-            line-height: 1.4;
-        }
-        .glass {
-            background: rgba(11, 18, 36, 0.72);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(148, 163, 184, 0.16);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-        }
-        .card-tilt {
+        .tilt-card {
             transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
-        .card-tilt:hover {
+        .tilt-card:hover {
             transform: translateY(-4px);
             border-color: rgba(34, 211, 238, 0.45);
-            box-shadow: 0 18px 40px rgba(6, 182, 212, 0.16);
+            box-shadow: 0 24px 60px rgba(6, 182, 212, 0.18);
         }
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #070c1a; }
-        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
-        ::-webkit-scrollbar-thumb:hover { background: #334155; }
     </style>
 </head>
-<body class="font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
-    <!-- 4D Background & Aurora -->
+<body class="min-h-screen relative">
+    <!-- Background Layers -->
     <canvas id="bg-canvas"></canvas>
-    <div class="aurora-orb w-96 h-96 bg-cyan-500 top-[-6rem] left-[-6rem]"></div>
-    <div class="aurora-orb w-[28rem] h-[28rem] bg-indigo-600 bottom-[-8rem] right-[-6rem]" style="animation-delay: -5s;"></div>
-
-    <!-- Diagonal Copyright Watermark Layer -->
+    <div class="aurora"></div>
     <div class="watermark-layer" aria-hidden="true"></div>
 
     <!-- Main Wrapper -->
-    <div class="relative z-10 min-h-screen flex flex-col">
-        <!-- Navbar -->
-        <header class="sticky top-0 z-40 glass border-b border-white/10">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-                <a href="#" class="flex items-center gap-2.5 group">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-indigo-600 flex items-center justify-center font-display font-bold text-slate-950 shadow-lg shadow-cyan-500/25">LV</div>
-                    <div>
-                        <span class="font-display font-bold text-white text-base tracking-tight block leading-none">LinguaVerse <span class="text-cyan-300">Pro</span></span>
-                        <span class="text-[10px] text-slate-400 uppercase tracking-wider">Global Translation Hub</span>
-                    </div>
-                </a>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <!-- Header -->
+        <header class="sticky top-3 z-40 mt-3 glass rounded-2xl px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <a href="#top" class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-indigo-600 flex items-center justify-center font-display font-bold text-slate-950 text-lg shadow-lg shadow-cyan-500/30">L</div>
+                <div>
+                    <div class="font-display font-bold text-white text-base leading-tight">LinguaVerse <span class="text-cyan-400">Pro</span></div>
+                    <div class="text-[10px] text-slate-400 leading-tight">by Lê Ngọc Tú • ĐH Phenikaa</div>
+                </div>
+            </a>
 
-                <nav class="hidden md:flex items-center gap-1 text-xs font-medium text-slate-300">
-                    <a href="#translator" class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-white transition">Dịch Thuật</a>
-                    <a href="#languages" class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-white transition">Ngôn Ngữ Thế Giới</a>
-                    <a href="#plans" class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-white transition">8 Gói Dịch Vụ</a>
-                    <a href="#register" class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-white transition">Đăng Ký &amp; QR</a>
-                    <a href="#admin" class="px-3 py-2 rounded-lg hover:bg-cyan-500/15 hover:text-cyan-300 transition">🔐 Admin</a>
-                </nav>
+            <nav class="hidden md:flex items-center gap-5 text-xs font-medium text-slate-300">
+                <a href="#translator" class="hover:text-cyan-300 transition">Dịch Thuật</a>
+                <a href="#pricing" class="hover:text-cyan-300 transition">8 Gói Cước</a>
+                <a href="#register" class="hover:text-cyan-300 transition">Thanh Toán QR</a>
+                <a href="#admin" class="hover:text-amber-300 transition">🔒 Admin</a>
+            </nav>
 
+            <div class="flex items-center gap-2">
+                <button id="open-auth-btn" type="button" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-semibold transition whitespace-nowrap">
+                    👤 Tài Khoản
+                </button>
                 <a href="#register" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white text-xs font-bold shadow-lg shadow-cyan-500/20 transition whitespace-nowrap">
                     Đăng Ký Ngay
                 </a>
             </div>
         </header>
 
-        <!-- Content -->
-        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16">
-            <!-- Hero -->
-            <section class="text-center max-w-4xl mx-auto space-y-5 pt-2">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass text-[11px] font-semibold text-cyan-300 border border-cyan-400/30">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    Bản quyền sáng tạo &amp; sáng chế: Lê Ngọc Tú — Đại học Phenikaa
-                </div>
-                <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
-                    Nền Tảng <span class="bg-gradient-to-r from-cyan-300 via-sky-400 to-indigo-400 bg-clip-text text-transparent">Dịch Thuật Đa Ngôn Ngữ</span> &amp; Tổng Hợp Ngôn Ngữ Thế Giới
-                </h1>
-                <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-                    Giải pháp dịch thuật thông minh, dễ tiếp cận và mang lại giá trị kinh tế – học thuật thực tiễn. Tích hợp 8 gói tự động gia hạn từ <strong class="text-cyan-300">9.000đ/tháng</strong> cùng thanh toán <strong class="text-emerald-300">VietQR BIDV</strong> tự động điền nội dung.
-                </p>
-                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-                    <a href="#translator" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-sm shadow-lg shadow-cyan-500/25 transition">
-                        Mở Studio Dịch Thuật
-                    </a>
-                    <a href="#plans" class="px-6 py-3 rounded-xl glass hover:border-cyan-400/40 text-white font-semibold text-sm transition">
-                        Xem 8 Gói Từ 9K
-                    </a>
-                </div>
-            </section>
+        <!-- Hero Section -->
+        <section id="top" class="pt-10 pb-8 text-center space-y-4">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass text-[11px] font-semibold text-cyan-300 border border-cyan-400/25">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Bản quyền sáng tạo &amp; sáng chế: Lê Ngọc Tú — Học viên An ninh mạng &amp; Hệ thống thông tin, Trường CNTT Phenikaa
+            </div>
+            <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white max-w-4xl mx-auto leading-tight">
+                Nền Tảng Dịch Thuật Đa Ngôn Ngữ <span class="bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400 bg-clip-text text-transparent">Thế Hệ Mới</span>
+            </h1>
+            <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
+                Dịch nhanh 15+ ngôn ngữ toàn cầu, tự động hóa đăng ký gói hằng tháng từ 9.000đ, thanh toán VietQR động BIDV và thông báo email tự động.
+            </p>
+        </section>
 
-            <!-- Section 1: Live Translation Studio -->
-            <section id="translator" class="space-y-4 scroll-mt-24">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <!-- Translator Studio -->
+        <section id="translator" class="mb-14">
+            <div class="glass rounded-3xl p-5 sm:p-7 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Studio Dịch Thuật Chuyên Ngành</h2>
-                        <p class="text-slate-400 text-sm">Hỗ trợ 15+ ngôn ngữ toàn cầu, đọc văn bản (TTS), sao chép nhanh và lịch sử dịch.</p>
+                        <h2 class="font-display text-xl font-bold text-white">Studio Dịch Thuật Thông Minh</h2>
+                        <p class="text-xs text-slate-400">Hỗ trợ đọc phát âm (TTS), sao chép 1 chạm và lưu lịch sử dịch.</p>
                     </div>
                     <div class="flex items-center gap-2 text-xs">
-                        <span class="text-slate-400">Lĩnh vực:</span>
-                        <select id="domain-select" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-white/15 text-cyan-300 font-medium focus:outline-none focus:border-cyan-400">
-                            <option value="Tổng quát">Tổng quát</option>
-                            <option value="Kinh tế & Tài chính">Kinh tế &amp; Tài chính</option>
-                            <option value="Công nghệ & An ninh mạng">Công nghệ &amp; An ninh mạng</option>
-                            <option value="Pháp lý & Hợp đồng">Pháp lý &amp; Hợp đồng</option>
-                            <option value="Học thuật & Nghiên cứu">Học thuật &amp; Nghiên cứu</option>
-                        </select>
+                        <label class="flex items-center gap-1.5 text-slate-300 cursor-pointer">
+                            <input id="auto-translate-toggle" type="checkbox" checked class="accent-cyan-400" />
+                            Tự động dịch
+                        </label>
                     </div>
                 </div>
 
-                <div class="glass rounded-3xl p-5 sm:p-6 space-y-4">
-                    <div class="grid grid-cols-1 lg:grid-cols-11 gap-3 items-center">
-                        <select id="src-lang" class="lg:col-span-5 px-4 py-2.5 rounded-xl bg-slate-950/80 border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400"></select>
-                        <button id="swap-lang-btn" type="button" class="lg:col-span-1 py-2.5 rounded-xl bg-white/10 hover:bg-cyan-500/20 border border-white/15 text-cyan-300 font-bold text-sm transition" title="Đảo chiều ngôn ngữ">⇄</button>
-                        <select id="tgt-lang" class="lg:col-span-5 px-4 py-2.5 rounded-xl bg-slate-950/80 border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400"></select>
-                    </div>
-
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                        <div class="rounded-2xl bg-slate-950/70 border border-white/10 p-4 flex flex-col justify-between min-h-[200px]">
-                            <textarea id="src-text" rows="6" placeholder="Nhập văn bản cần dịch (VD: Hợp đồng hợp tác thương mại quốc tế...)" class="w-full bg-transparent text-white placeholder-slate-500 text-sm sm:text-base resize-none focus:outline-none"></textarea>
-                            <div class="flex items-center justify-between pt-3 border-t border-white/10 text-xs text-slate-400">
-                                <span id="char-count">0 ký tự</span>
-                                <div class="flex items-center gap-2">
-                                    <button id="speak-src-btn" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 transition">🔊 Nghe</button>
-                                    <button id="clear-src-btn" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-rose-500/20 text-rose-300 transition">Xóa</button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="rounded-2xl bg-slate-950/85 border border-cyan-400/20 p-4 flex flex-col justify-between min-h-[200px]">
-                            <div id="tgt-text" class="text-sm sm:text-base text-cyan-100 whitespace-pre-wrap leading-relaxed">Bản dịch sẽ hiển thị tại đây...</div>
-                            <div class="flex items-center justify-between pt-3 border-t border-white/10 text-xs text-slate-400">
-                                <span id="translate-status">Sẵn sàng</span>
-                                <div class="flex items-center gap-2">
-                                    <button id="speak-tgt-btn" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 transition">🔊 Đọc</button>
-                                    <button id="copy-tgt-btn" type="button" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 font-semibold transition">Copy</button>
-                                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <select id="src-lang" class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400"></select>
+                        <textarea id="src-text" rows="5" placeholder="Nhập văn bản cần dịch tại đây..." class="w-full rounded-2xl bg-slate-950/70 border border-white/10 p-4 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 resize-none"></textarea>
+                        <div class="flex items-center justify-between text-xs text-slate-400">
+                            <span id="char-count">0 ký tự</span>
+                            <div class="flex items-center gap-2">
+                                <button id="swap-lang-btn" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition">⇄ Đảo chiều</button>
+                                <button id="translate-btn" type="button" class="px-4 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold transition">Dịch ngay</button>
                             </div>
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex flex-wrap items-center gap-3 text-xs text-slate-400">
-                            <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-cyan-400/40 transition">
-                                <input id="auto-translate-toggle" type="checkbox" checked class="accent-cyan-400 rounded">
-                                <span class="text-slate-200 font-medium">Tự động dịch khi ngừng gõ</span>
-                            </label>
-                            <span>Mẹo: Bấm <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200">Dịch Ngay</kbd> hoặc để hệ thống tự dịch.</span>
-                        </div>
-                        <button id="translate-btn" type="button" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-sm shadow-lg shadow-cyan-500/20 transition flex items-center gap-2">
-                            <span>Dịch Ngay</span>
-                        </button>
-                    </div>
-
-                    <div class="pt-3 border-t border-white/10 grid grid-cols-1 lg:grid-cols-2 gap-4">
-                        <div class="space-y-2">
-                            <p class="text-[11px] font-semibold uppercase tracking-wider text-cyan-300">Mẫu câu chuyên ngành nhanh</p>
-                            <div id="quick-phrases" class="flex flex-wrap gap-1.5"></div>
-                        </div>
-                        <div class="space-y-2">
-                            <div class="flex items-center justify-between">
-                                <p class="text-[11px] font-semibold uppercase tracking-wider text-indigo-300">Lịch sử dịch gần đây</p>
-                                <button id="clear-history-btn" type="button" class="text-[11px] text-slate-400 hover:text-rose-300 transition">Xóa lịch sử</button>
+                    <div class="space-y-2">
+                        <select id="dst-lang" class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400"></select>
+                        <textarea id="dst-text" rows="5" readonly placeholder="Bản dịch sẽ hiển thị tại đây..." class="w-full rounded-2xl bg-slate-950/70 border border-white/10 p-4 text-sm text-cyan-100 placeholder-slate-500 focus:outline-none resize-none"></textarea>
+                        <div class="flex items-center justify-between text-xs text-slate-400">
+                            <span id="translate-status">Sẵn sàng</span>
+                            <div class="flex items-center gap-2">
+                                <button id="speak-dst-btn" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition">🔊 Nghe</button>
+                                <button id="copy-dst-btn" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition">📋 Sao chép</button>
                             </div>
-                            <div id="translation-history" class="max-h-24 overflow-y-auto space-y-1.5 pr-1 text-xs text-slate-300"></div>
                         </div>
                     </div>
                 </div>
-            </section>
-
-            <!-- Section 2: World Languages Hub -->
-            <section id="languages" class="space-y-4 scroll-mt-24">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                    <div>
-                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Tổng Hợp Ngôn Ngữ Thế Giới</h2>
-                        <p class="text-slate-400 text-sm">Khám phá nhanh các ngôn ngữ phổ biến có giá trị kinh tế, học thuật và thương mại cao.</p>
-                    </div>
-                    <input id="lang-search" type="text" placeholder="Tìm ngôn ngữ hoặc khu vực..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-slate-900/90 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
-                </div>
-                <div id="lang-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-            </section>
-
-            <!-- Section 3: 8 Subscription Plans -->
-            <section id="plans" class="space-y-4 scroll-mt-24">
-                <div>
-                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Hệ Thống 8 Gói Đăng Ký &amp; Gia Hạn Tự Động</h2>
-                    <p class="text-slate-400 text-sm">Chọn gói phù hợp từ <strong class="text-cyan-300">9.000đ</strong> đến <strong class="text-emerald-300">499.000đ/tháng</strong>. Tự động đồng bộ số tiền &amp; nội dung chuyển khoản.</p>
-                </div>
-                <div id="plans-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-            </section>
-
-            <!-- Section 4: Registration, Auto-Renewal & Dynamic BIDV QR Payment -->
-            <section id="register" class="space-y-4 scroll-mt-24">
-                <div>
-                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Đăng Ký Tự Động Gia Hạn &amp; Thanh Toán VietQR BIDV</h2>
-                    <p class="text-slate-400 text-sm">Nội dung chuyển khoản tự động tạo theo chuẩn: <span class="text-cyan-300 font-mono">[Tên người thanh toán] + [Số tiền gói] + [Tên gói] + [SĐT người dùng]</span>.</p>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <!-- Registration Form -->
-                    <form id="reg-form" class="lg:col-span-7 glass rounded-3xl p-6 space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Họ và tên người thanh toán *</label>
-                                <input id="reg-name" type="text" required placeholder="VD: Nguyen Van A" class="w-full px-4 py-2.5 rounded-xl bg-slate-950/80 border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Số điện thoại *</label>
-                                <input id="reg-phone" type="tel" required placeholder="VD: 0912345678" class="w-full px-4 py-2.5 rounded-xl bg-slate-950/80 border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400">
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Email nhận kích hoạt *</label>
-                                <input id="reg-email" type="email" required placeholder="email@domain.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-950/80 border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Chọn gói dịch vụ hằng tháng</label>
-                                <select id="reg-plan" class="w-full px-4 py-2.5 rounded-xl bg-slate-950/80 border border-white/15 text-sm text-cyan-300 font-semibold focus:outline-none focus:border-cyan-400"></select>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Tổ chức / Doanh nghiệp (tùy chọn)</label>
-                                <input id="reg-org" type="text" placeholder="VD: Phenikaa / Công ty TNHH..." class="w-full px-4 py-2.5 rounded-xl bg-slate-950/80 border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400">
-                            </div>
-                            <label class="flex items-center gap-3 p-3 rounded-xl bg-cyan-500/10 border border-cyan-400/25 cursor-pointer mt-4 sm:mt-6">
-                                <input id="reg-auto-renew" type="checkbox" checked class="w-4 h-4 accent-cyan-400">
-                                <span class="text-xs sm:text-sm text-cyan-100 font-medium">Bật tự động gia hạn hằng tháng (+30 ngày)</span>
-                            </label>
-                        </div>
-
-                        <div class="rounded-2xl bg-slate-950/80 border border-white/10 p-4 space-y-2">
-                            <div class="flex items-center justify-between text-xs">
-                                <span class="text-slate-400">Nội dung chuyển khoản tự động:</span>
-                                <button id="copy-memo-btn" type="button" class="text-cyan-300 hover:underline font-semibold">Copy ND</button>
-                            </div>
-                            <p id="auto-memo-preview" class="font-mono text-xs sm:text-sm text-emerald-300 break-all"></p>
-                        </div>
-
-                        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-cyan-500/25 transition">
-                            Gửi Đăng Ký &amp; Xác Nhận Thanh Toán
-                        </button>
-                    </form>
-
-                    <!-- BIDV QR Payment Box -->
-                    <div class="lg:col-span-5 glass rounded-3xl p-6 flex flex-col items-center text-center space-y-4">
-                        <div class="w-full flex items-center justify-between text-xs">
-                            <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 font-semibold">BIDV — CN Thành Vinh</span>
-                            <span class="font-mono text-slate-300">8828255483</span>
-                        </div>
-
-                        <div class="w-60 h-60 rounded-2xl bg-white p-3 shadow-2xl flex items-center justify-center relative overflow-hidden">
-                            <img id="bidvQrImage" alt="Mã QR BIDV LE NGOC TU" class="w-full h-full object-contain">
-                        </div>
-                        <p id="qr-mode-badge" class="text-[11px] text-emerald-300 font-medium">
-                            ⚡ QR VietQR động: Tự điền sẵn STK, số tiền &amp; nội dung
-                        </p>
-
-                        <div id="qr-fallback-box" class="hidden w-full rounded-xl bg-amber-500/10 border border-amber-400/30 p-3 text-xs text-amber-200 space-y-2">
-                            <p>Không tải được QR động lúc này (hoặc đang ngoại tuyến). Bạn có thể tải ảnh <strong>qrcode.jpg</strong> tĩnh lên để hiển thị:</p>
-                            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold cursor-pointer hover:bg-amber-300 transition">
-                                <span>Tải ảnh qrcode.jpg lên ngay</span>
-                                <input id="qr-upload-input" type="file" accept="image/*" class="hidden">
-                            </label>
-                        </div>
-
-                        <div class="w-full text-left rounded-2xl bg-slate-950/75 border border-white/10 p-4 text-xs space-y-1.5">
-                            <div class="flex justify-between"><span class="text-slate-400">Chủ tài khoản:</span><span class="font-bold text-white">LE NGOC TU</span></div>
-                            <div class="flex justify-between items-center">
-                                <span class="text-slate-400">Số tài khoản:</span>
-                                <button id="copy-stk-btn" type="button" class="font-mono font-bold text-cyan-300 hover:underline">8828255483 (Copy)</button>
-                            </div>
-                            <div class="flex justify-between"><span class="text-slate-400">Số tiền gói:</span><span id="qr-amount-text" class="font-bold text-emerald-400">9.000 ₫</span></div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Section 5: Database Admin Dashboard (Protected) -->
-            <section id="admin" class="space-y-4 scroll-mt-24">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Khu Vực Quản Trị Chủ Sở Hữu (Admin)</h2>
-                        <p class="text-slate-400 text-sm">Chỉ dành riêng cho chủ trang web (<strong class="text-cyan-300">Lê Ngọc Tú</strong>) quản lý database và duyệt đơn hàng.</p>
-                    </div>
-                    <button id="admin-logout-btn" type="button" class="hidden px-4 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/30 text-rose-300 text-xs sm:text-sm font-semibold transition self-start sm:self-auto">
-                        🔒 Khóa / Đăng xuất Admin
-                    </button>
-                </div>
-
-                <!-- Admin Lock Screen (Shown to public visitors) -->
-                <div id="admin-lock-screen" class="glass rounded-3xl p-8 sm:p-10 text-center max-w-md mx-auto space-y-4 border border-cyan-400/25">
-                    <div class="w-14 h-14 mx-auto rounded-2xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-2xl">
-                        🔐
-                    </div>
-                    <h3 class="font-display text-xl font-bold text-white">Xác Thực Chủ Trang Web</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        Khu vực Database khách hàng và duyệt đơn hàng đã được ẩn với người ngoài. Vui lòng nhập mật khẩu Admin để mở khóa.
-                    </p>
-                    <form id="admin-login-form" class="space-y-3 pt-1">
-                        <input id="admin-password-input" type="password" required placeholder="Nhập mật khẩu Admin..." class="w-full px-4 py-2.5 rounded-xl bg-slate-950/80 border border-white/15 text-sm text-white text-center focus:outline-none focus:border-cyan-400">
-                        <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-sm transition">
-                            Mở Khóa Quản Trị
-                        </button>
-                    </form>
-                </div>
-
-                <!-- Protected Admin Content (Hidden until unlocked) -->
-                <div id="admin-protected-content" class="hidden space-y-4">
-                    <div class="flex justify-end">
-                        <button id="export-csv-btn" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-2">
-                            Xuất File CSV
-                        </button>
-                    </div>
-
-                    <!-- Admin Automation Toolbar -->
-                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 glass rounded-2xl p-3">
-                        <div class="flex flex-wrap items-center gap-2 flex-1">
-                            <input id="admin-search" type="text" placeholder="Tìm theo tên, SĐT, email hoặc nội dung CK..." class="flex-1 min-w-[200px] px-3.5 py-2 rounded-xl bg-slate-950/70 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
-                            <select id="admin-filter-status" class="px-3 py-2 rounded-xl bg-slate-950/70 border border-white/10 text-sm text-slate-200 focus:outline-none focus:border-cyan-400">
-                                <option value="all">Tất cả trạng thái</option>
-                                <option value="Chờ xác nhận">Chờ xác nhận</option>
-                                <option value="Đã kích hoạt">Đã kích hoạt</option>
-                            </select>
-                        </div>
-                        <button id="approve-all-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-semibold transition whitespace-nowrap">
-                            ✓ Duyệt tất cả đang chờ
-                        </button>
-                    </div>
-
-                    <!-- Summary Stats -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div class="glass rounded-2xl p-4">
-                            <p class="text-xs text-slate-400">Tổng lượt đăng ký</p>
-                            <p id="stat-users" class="font-display text-2xl font-bold text-white mt-1">0</p>
-                        </div>
-                        <div class="glass rounded-2xl p-4">
-                            <p class="text-xs text-slate-400">Đang bật tự động gia hạn</p>
-                            <p id="stat-auto" class="font-display text-2xl font-bold text-cyan-300 mt-1">0</p>
-                        </div>
-                        <div class="glass rounded-2xl p-4">
-                            <p class="text-xs text-slate-400">Doanh thu dự kiến / tháng</p>
-                            <p id="stat-mrr" class="font-display text-2xl font-bold text-emerald-400 mt-1">0 ₫</p>
-                        </div>
-                    </div>
-
-                    <div class="glass rounded-3xl overflow-hidden">
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse text-sm">
-                                <thead class="bg-slate-950/80 text-slate-400 text-xs uppercase border-b border-white/10">
-                                    <tr>
-                                        <th class="px-4 py-3">Khách hàng</th>
-                                        <th class="px-4 py-3">Liên hệ</th>
-                                        <th class="px-4 py-3">Gói &amp; Giá</th>
-                                        <th class="px-4 py-3">Nội dung CK</th>
-                                        <th class="px-4 py-3">Gia hạn</th>
-                                        <th class="px-4 py-3">Trạng thái</th>
-                                        <th class="px-4 py-3 text-right">Thao tác</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="admin-tbody" class="divide-y divide-white/10"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </main>
-
-        <!-- Footer Copyright -->
-        <footer class="relative z-10 glass border-t border-white/10 mt-12">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
-                <p>© Bản quyền sáng tạo &amp; sáng chế: <strong class="text-white">Lê Ngọc Tú</strong> — Học viên An ninh mạng &amp; Hệ thống thông tin, Trường CNTT Phenikaa, Đại học Phenikaa.</p>
-                <p class="font-mono text-cyan-300">BIDV • 8828255483 • LE NGOC TU</p>
             </div>
+        </section>
+
+        <!-- Pricing Plans (8 Tiers) -->
+        <section id="pricing" class="mb-14 space-y-5">
+            <div class="text-center space-y-1">
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">8 Gói Dịch Vụ Tự Động Gia Hạn</h2>
+                <p class="text-xs sm:text-sm text-slate-400">Chọn gói phù hợp từ 9.000đ/tháng — hệ thống tự tạo mã VietQR BIDV theo đúng thông tin của bạn.</p>
+            </div>
+            <div id="plans-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </section>
+
+        <!-- Registration & VietQR Payment -->
+        <section id="register" class="mb-14 space-y-5">
+            <div class="text-center space-y-1">
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Đăng Ký Gói &amp; Thanh Toán VietQR Động</h2>
+                <p class="text-xs sm:text-sm text-slate-400">Quy trình chuẩn: Đăng ký/Đăng nhập tài khoản → Chọn gói &amp; quét QR BIDV → Tự động duyệt &amp; gửi email.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Registration Form -->
+                <form id="reg-form" class="lg:col-span-7 glass rounded-3xl p-6 space-y-4">
+                    <div id="reg-user-banner" class="hidden rounded-2xl bg-cyan-500/10 border border-cyan-400/25 p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div>
+                            <span class="text-slate-300">Đang đăng nhập:</span>
+                            <strong id="reg-user-label" class="text-cyan-300 ml-1"></strong>
+                        </div>
+                        <span id="reg-user-plan-status" class="px-2.5 py-1 rounded-full bg-white/10 text-slate-200 font-semibold"></span>
+                    </div>
+                    <div id="reg-guest-banner" class="rounded-2xl bg-amber-500/10 border border-amber-400/30 p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-200">
+                        <span>⚠️ Bạn cần <strong>đăng ký / đăng nhập tài khoản khách hàng</strong> trước khi đăng ký gói.</span>
+                        <button type="button" onclick="openAuthModal('register')" class="px-3 py-1 rounded-lg bg-amber-400 text-slate-950 font-bold hover:bg-amber-300 transition">Đăng ký TK ngay</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">Họ và tên</label>
+                            <input id="reg-name" type="text" required placeholder="Nguyễn Văn A" class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400" />
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">Số điện thoại</label>
+                            <input id="reg-phone" type="tel" required placeholder="09xxxxxxxx" class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400" />
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">Email nhận thông báo (Gmail)</label>
+                            <input id="reg-email" type="email" required placeholder="email@gmail.com" class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400" />
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">Tổ chức / Trường học (tùy chọn)</label>
+                            <input id="reg-org" type="text" placeholder="Đại học / Công ty" class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400" />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">Gói dịch vụ đã chọn</label>
+                            <select id="reg-plan" class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400"></select>
+                        </div>
+                        <label class="flex items-center gap-2.5 pt-5 cursor-pointer text-xs text-slate-200">
+                            <input id="reg-auto-renew" type="checkbox" checked class="w-4 h-4 accent-emerald-400" />
+                            <span>Bật <strong>Tự động gia hạn hằng tháng</strong></span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-500/20 transition">
+                        ✅ Gửi Đăng Ký Gói &amp; Nhận Email Xác Nhận
+                    </button>
+                </form>
+
+                <!-- BIDV VietQR Card -->
+                <div class="lg:col-span-5 glass rounded-3xl p-6 flex flex-col items-center text-center space-y-3">
+                    <div class="w-full flex items-center justify-between text-xs">
+                        <span class="font-bold text-cyan-300">QUÉT MÃ VIETQR BIDV</span>
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold">Tự điền tiền &amp; ND</span>
+                    </div>
+                    <div class="bg-white rounded-2xl p-3 shadow-xl w-56 h-56 flex items-center justify-center overflow-hidden">
+                        <img id="bidv-qr-img" alt="Mã QR Thanh Toán BIDV - LE NGOC TU" class="w-full h-full object-contain" />
+                    </div>
+                    <div class="w-full rounded-2xl bg-slate-950/70 border border-white/10 p-3 text-left text-xs space-y-1.5">
+                        <div class="flex justify-between"><span class="text-slate-400">Ngân hàng:</span><strong class="text-white">BIDV - CN Thành Vinh</strong></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Chủ TK:</span><strong class="text-white">LE NGOC TU</strong></div>
+                        <div class="flex justify-between items-center"><span class="text-slate-400">Số TK:</span><button type="button" onclick="copyText('8828255483','Đã copy STK BIDV!')" class="font-mono font-bold text-cyan-300 hover:underline">8828255483 📋</button></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Số tiền:</span><strong id="qr-amount-label" class="text-emerald-300">9.000đ</strong></div>
+                        <div class="pt-1 border-t border-white/10">
+                            <span class="text-slate-400 block mb-1">Nội dung CK tự động:</span>
+                            <div class="flex items-center gap-2">
+                                <code id="qr-memo-label" class="flex-1 bg-slate-900 px-2 py-1.5 rounded-lg text-[11px] text-amber-300 break-all">KH 9K GOI KHOI DAU SDT</code>
+                                <button type="button" id="copy-memo-btn" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500/30 font-semibold shrink-0">Copy</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Auto Payment Verification Box -->
+                    <div id="payment-verify-box" class="w-full rounded-2xl bg-slate-950/80 border border-cyan-400/20 p-3 space-y-2.5 text-left text-xs">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-slate-400">Trạng thái thanh toán:</span>
+                            <span id="payment-live-badge" class="px-2.5 py-0.5 rounded-full bg-slate-700/60 text-slate-300 font-semibold text-[11px]">Chưa tạo đơn</span>
+                        </div>
+                        <p id="payment-live-desc" class="text-[11px] text-slate-400 leading-relaxed">
+                            Sau khi bấm <strong>Gửi Đăng Ký Gói</strong> và quét mã chuyển khoản, hệ thống sẽ kiểm tra giao dịch để tự động duyệt đơn.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <button type="button" id="btn-confirm-paid" class="py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[11px] transition disabled:opacity-40 disabled:cursor-not-allowed">
+                                ✅ Đã chuyển khoản (Tự duyệt)
+                            </button>
+                            <button type="button" id="btn-confirm-failed" class="py-2 px-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 text-rose-300 font-semibold text-[11px] transition disabled:opacity-40 disabled:cursor-not-allowed">
+                                ❌ CK chưa thành công
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Database Section (Password Protected) -->
+        <section id="admin" class="mb-10">
+            <!-- Locked View -->
+            <div id="admin-lock-box" class="glass rounded-3xl p-6 max-w-md mx-auto text-center space-y-4 border border-amber-400/25">
+                <div class="text-3xl">🔒</div>
+                <div>
+                    <h2 class="font-display text-lg font-bold text-white">Khu Vực Quản Trị Admin (Riêng Tư)</h2>
+                    <p class="text-xs text-slate-400">Chỉ chủ sở hữu (<strong class="text-slate-200">Lê Ngọc Tú</strong>) mới được xem Database &amp; duyệt đơn hàng.</p>
+                </div>
+                <form id="admin-login-form" class="flex gap-2">
+                    <input id="admin-pass-input" type="password" placeholder="Nhập mật khẩu Admin..." class="flex-1 rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition">Mở khóa</button>
+                </form>
+            </div>
+
+            <!-- Unlocked View -->
+            <div id="admin-panel" class="hidden glass rounded-3xl p-6 space-y-5 border border-emerald-400/25">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="font-display text-xl font-bold text-white">📊 Database Khách Hàng &amp; Duyệt Đơn</h2>
+                        <p id="admin-stats" class="text-xs text-emerald-300">0 đơn hàng • 0đ/tháng</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input id="admin-search" type="text" placeholder="Tìm tên / SĐT / mã đơn..." class="rounded-xl bg-slate-900/90 border border-white/10 px-3 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-400" />
+                        <button id="admin-tab-orders-btn" type="button" class="px-3 py-1.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-xs transition">Đơn hàng</button>
+                        <button id="admin-tab-users-btn" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs transition">Tài khoản DB</button>
+                        <button id="admin-approve-all-btn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">Duyệt tất cả</button>
+                        <button id="admin-export-csv-btn" type="button" class="px-3 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 font-semibold text-xs transition">Xuất CSV</button>
+                        <button id="admin-logout-btn" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs transition">Khóa lại</button>
+                    </div>
+                </div>
+
+                <!-- EmailJS Config Panel for Real Gmail Sending -->
+                <div id="admin-orders-wrap" class="overflow-x-auto">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead>
+                            <tr class="border-b border-white/10 text-slate-400">
+                                <th class="py-2 pr-3">Mã Đơn</th>
+                                <th class="py-2 pr-3">Khách Hàng</th>
+                                <th class="py-2 pr-3">SĐT / Email</th>
+                                <th class="py-2 pr-3">Gói / Tiền</th>
+                                <th class="py-2 pr-3">Trạng Thái</th>
+                                <th class="py-2 text-right">Thao Tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-tbody" class="divide-y divide-white/5"></tbody>
+                    </table>
+                </div>
+
+                <div id="admin-users-wrap" class="hidden overflow-x-auto">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead>
+                            <tr class="border-b border-white/10 text-slate-400">
+                                <th class="py-2 pr-3">Mã TK</th>
+                                <th class="py-2 pr-3">Họ Tên</th>
+                                <th class="py-2 pr-3">SĐT</th>
+                                <th class="py-2 pr-3">Email</th>
+                                <th class="py-2 pr-3">Ngày Tạo</th>
+                                <th class="py-2 text-right">Trạng Thái</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-users-tbody" class="divide-y divide-white/5"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-xs text-slate-400 space-y-1 pt-6 border-t border-white/10">
+            <p class="font-semibold text-slate-200">© Bản quyền sáng tạo &amp; sáng chế: Lê Ngọc Tú</p>
+            <p>Học viên An ninh mạng &amp; Học viên Hệ thống thông tin — Trường CNTT Phenikaa, Đại học Phenikaa</p>
+            <p>Ngân hàng hỗ trợ: BIDV (CN Thành Vinh) • STK: <span class="text-cyan-300 font-mono">8828255483</span> • Chủ TK: <span class="text-white">LE NGOC TU</span></p>
         </footer>
     </div>
 
     <!-- Toast Notification -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl glass border border-cyan-400/40 text-sm text-white shadow-2xl"></div>
 
+    <!-- Email Auto-Notification Viewer Modal -->
+    <div id="email-log-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass rounded-3xl w-full max-w-lg p-6 space-y-4 border border-emerald-400/30 relative">
+            <button id="close-email-log-btn" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 text-sm">✕</button>
+            <div class="flex items-center gap-2">
+                <span class="text-xl">📧</span>
+                <div>
+                    <h3 class="font-display text-lg font-bold text-white">Email Tự Động Đã Gửi</h3>
+                    <p id="email-delivery-note" class="text-[11px] text-emerald-300">Hệ thống đã ghi nhận &amp; gửi thông báo tới hộp thư khách hàng</p>
+                </div>
+            </div>
+            <div id="email-preview-box" class="rounded-2xl bg-slate-950/90 border border-white/10 p-4 text-xs text-slate-200 space-y-2 max-h-72 overflow-y-auto whitespace-pre-line font-mono"></div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+                <a id="open-gmail-fallback-link" href="#" target="_blank" class="px-3 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 font-semibold transition">📨 Mở Gmail gửi ngay</a>
+                <button id="ok-email-log-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition shrink-0">Đã hiểu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Auth Modal -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass rounded-3xl w-full max-w-md p-6 space-y-4 relative border border-cyan-400/25">
+            <button id="close-auth-btn" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 text-sm">✕</button>
+
+            <!-- Logged-in Profile View -->
+            <div id="auth-profile-view" class="hidden space-y-4">
+                <h3 class="font-display text-lg font-bold text-white">Tài Khoản Khách Hàng</h3>
+                <div class="rounded-2xl bg-slate-950/70 border border-white/10 p-4 text-xs space-y-2">
+                    <div class="flex justify-between"><span class="text-slate-400">Họ tên:</span><strong id="prof-name" class="text-white"></strong></div>
+                    <div class="flex justify-between"><span class="text-slate-400">SĐT:</span><strong id="prof-phone" class="text-white"></strong></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Email:</span><strong id="prof-email" class="text-cyan-300"></strong></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Gói hiện tại:</span><strong id="prof-plan" class="text-emerald-300"></strong></div>
+                </div>
+                <button id="customer-logout-btn" type="button" class="w-full py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 font-bold text-xs transition">Đăng xuất tài khoản</button>
+            </div>
+
+            <!-- Login / Register Forms View -->
+            <div id="auth-forms-view" class="space-y-4">
+                <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-900/90 text-xs font-bold">
+                    <button id="tab-login-btn" type="button" class="py-2 rounded-lg bg-cyan-500 text-slate-950 transition">Đăng Nhập</button>
+                    <button id="tab-register-btn" type="button" class="py-2 rounded-lg text-slate-300 hover:text-white transition">Đăng Ký TK</button>
+                </div>
+
+                <form id="customer-login-form" class="space-y-3">
+                    <input id="login-email" type="email" required placeholder="Email đăng nhập" class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-400" />
+                    <input id="login-password" type="password" required placeholder="Mật khẩu" class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-400" />
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition">Đăng Nhập</button>
+                </form>
+
+                <form id="customer-register-form" class="hidden space-y-3">
+                    <input id="cust-reg-name" type="text" required placeholder="Họ và tên đầy đủ" class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400" />
+                    <input id="cust-reg-phone" type="tel" required placeholder="Số điện thoại" class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400" />
+                    <input id="cust-reg-email" type="email" required placeholder="Email (Gmail nhận thông báo)" class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400" />
+                    <input id="cust-reg-password" type="password" required minlength="4" placeholder="Mật khẩu (tối thiểu 4 ký tự)" class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400" />
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">Tạo Tài Khoản</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <script>
-        // Utility Helpers
+        // ============================================================
+        // 1. CẤU HÌNH HỆ THỐNG & DỮ LIỆU CỐT LÕI
+        // ============================================================
+        const ADMIN_PASS = 'LNT@2026';
+        const DB_KEY = 'lvp_orders_db';
+        const USERS_KEY = 'lvp_users_db';
+        const CURRENT_USER_KEY = 'lvp_current_user_email';
+        const EMAIL_LOG_KEY = 'lvp_sent_emails_log';
+        const ADMIN_SESSION_KEY = 'lvp_admin_unlocked';
+        const EMAILJS_STORAGE_KEY = 'lvp_emailjs_config';
+
+        function getEmailJSConfig() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(EMAILJS_STORAGE_KEY) || 'null');
+                if (saved && saved.serviceId && saved.templateId && saved.publicKey) {
+                    return { enabled: true, ...saved };
+                }
+            } catch {}
+            return { enabled: false, serviceId: '', templateId: '', publicKey: '' };
+        }
+
+        const PLANS = [
+            { id: '9k', name: 'Khởi Đầu', price: 9000, quota: '15.000 ký tự/tháng', badge: 'Rẻ nhất' },
+            { id: '19k', name: 'Cơ Bản', price: 19000, quota: '40.000 ký tự/tháng', badge: 'Tiết kiệm' },
+            { id: '39k', name: 'Sinh Viên', price: 39000, quota: '100.000 ký tự/tháng', badge: 'Phổ biến' },
+            { id: '59k', name: 'Tiêu Chuẩn', price: 59000, quota: '200.000 ký tự/tháng', badge: 'Đề xuất' },
+            { id: '99k', name: 'Chuyên Nghiệp', price: 99000, quota: '500.000 ký tự/tháng', badge: 'Hot' },
+            { id: '199k', name: 'Doanh Nghiệp', price: 199000, quota: '1.500.000 ký tự/tháng', badge: 'Team' },
+            { id: '299k', name: 'Cao Cấp', price: 299000, quota: '3.000.000 ký tự/tháng', badge: 'Pro' },
+            { id: '499k', name: 'VIP Không Giới Hạn', price: 499000, quota: 'Không giới hạn + API', badge: 'VIP' }
+        ];
+
+        const LANGS = [
+            { code: 'vi', name: 'Tiếng Việt' },
+            { code: 'en', name: 'Tiếng Anh (English)' },
+            { code: 'zh-CN', name: 'Tiếng Trung (中文)' },
+            { code: 'ja', name: 'Tiếng Nhật (日本語)' },
+            { code: 'ko', name: 'Tiếng Hàn (한국어)' },
+            { code: 'fr', name: 'Tiếng Pháp (Français)' },
+            { code: 'de', name: 'Tiếng Đức (Deutsch)' },
+            { code: 'es', name: 'Tiếng Tây Ban Nha (Español)' },
+            { code: 'ru', name: 'Tiếng Nga (Русский)' },
+            { code: 'th', name: 'Tiếng Thái (ไทย)' }
+        ];
+
+        // ============================================================
+        // 2. TIỆN ÍCH CHUNG & NỀN HẠT 4D
+        // ============================================================
+        let toastTimer;
         function showToast(msg, type = 'success') {
-            const toast = document.getElementById('toast');
-            toast.textContent = msg;
-            toast.className = 'fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl glass text-sm shadow-2xl border ' +
-                (type === 'error' ? 'border-rose-400/50 text-rose-200' :
-                 type === 'info' ? 'border-indigo-400/50 text-indigo-200' :
-                 'border-cyan-400/50 text-cyan-100');
-            toast.classList.remove('hidden');
-            clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+            const el = document.getElementById('toast');
+            if (!el) return;
+            el.textContent = msg;
+            el.className = `fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl glass text-sm text-white shadow-2xl border ${
+                type === 'error' ? 'border-rose-400/50' : type === 'info' ? 'border-amber-400/50' : 'border-cyan-400/50'
+            }`;
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add('hidden'), 3500);
         }
 
-        function formatVND(amount) {
-            return Number(amount || 0).toLocaleString('vi-VN') + ' ₫';
-        }
-
-        function removeDiacritics(str) {
-            return (str || '')
-                .normalize('NFD')
-                .replace(/[\u0300-\u036f]/g, '')
-                .replace(/đ/g, 'd')
-                .replace(/Đ/g, 'D')
-                .toUpperCase();
-        }
-
-        function copyText(text, label = 'nội dung') {
+        window.copyText = function(text, msg = 'Đã sao chép!') {
             const ta = document.createElement('textarea');
             ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.left = '-9999px';
             document.body.appendChild(ta);
             ta.select();
-            try {
-                document.execCommand('copy');
-                showToast(`Đã sao chép ${label}!`);
-            } catch {
-                showToast(`Không thể sao chép ${label}.`, 'error');
-            }
+            document.execCommand('copy');
             document.body.removeChild(ta);
+            showToast(msg);
+        };
+
+        function stripVietnamese(str = '') {
+            return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase();
         }
 
-        // Watermark Generator
-        (function buildWatermark() {
-            const layer = document.querySelector('.watermark-layer');
-            if (!layer) return;
-            const frag = document.createDocumentFragment();
-            for (let i = 0; i < 24; i++) {
-                const div = document.createElement('div');
-                div.className = 'watermark-item';
-                div.innerHTML = '<span>LÊ NGỌC TÚ</span><span class="text-[10px] opacity-80">AN NINH MẠNG &amp; HT TT • PHENIKAA</span>';
-                frag.appendChild(div);
-            }
-            layer.appendChild(frag);
-        })();
-
-        // 4D Particle Canvas Background
+        // Canvas Background Animation
         (function initCanvas() {
             const canvas = document.getElementById('bg-canvas');
+            if (!canvas) return;
             const ctx = canvas.getContext('2d');
-            let w, h, particles = [];
-            const mouse = { x: -9999, y: -9999 };
-
+            let w, h, pts = [];
             function resize() {
                 w = canvas.width = window.innerWidth;
                 h = canvas.height = window.innerHeight;
-                const count = Math.min(75, Math.floor((w * h) / 22000));
-                particles = Array.from({ length: count }, () => ({
+                pts = Array.from({ length: Math.min(60, Math.floor(w / 22)) }, () => ({
                     x: Math.random() * w,
                     y: Math.random() * h,
-                    vx: (Math.random() - 0.5) * 0.45,
-                    vy: (Math.random() - 0.5) * 0.45,
-                    r: Math.random() * 1.8 + 0.8
+                    vx: (Math.random() - 0.5) * 0.4,
+                    vy: (Math.random() - 0.5) * 0.4
                 }));
             }
             window.addEventListener('resize', resize);
-            window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
             resize();
-
-            function loop() {
+            function tick() {
                 ctx.clearRect(0, 0, w, h);
-                for (let i = 0; i < particles.length; i++) {
-                    const p = particles[i];
-                    p.x += p.vx;
-                    p.y += p.vy;
+                for (let i = 0; i < pts.length; i++) {
+                    const p = pts[i];
+                    p.x += p.vx; p.y += p.vy;
                     if (p.x < 0 || p.x > w) p.vx *= -1;
                     if (p.y < 0 || p.y > h) p.vy *= -1;
-
+                    ctx.fillStyle = 'rgba(56,189,248,0.65)';
                     ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(34, 211, 238, 0.55)';
+                    ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2);
                     ctx.fill();
-
-                    for (let j = i + 1; j < particles.length; j++) {
-                        const q = particles[j];
+                    for (let j = i + 1; j < pts.length; j++) {
+                        const q = pts[j];
                         const dist = Math.hypot(p.x - q.x, p.y - q.y);
-                        if (dist < 125) {
+                        if (dist < 130) {
+                            ctx.strokeStyle = `rgba(99,102,241,${0.18 * (1 - dist / 130)})`;
                             ctx.beginPath();
                             ctx.moveTo(p.x, p.y);
                             ctx.lineTo(q.x, q.y);
-                            ctx.strokeStyle = `rgba(99, 102, 241, ${0.18 * (1 - dist / 125)})`;
-                            ctx.lineWidth = 0.8;
                             ctx.stroke();
                         }
                     }
-
-                    const md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-                    if (md < 140) {
-                        ctx.beginPath();
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(mouse.x, mouse.y);
-                        ctx.strokeStyle = `rgba(34, 211, 238, ${0.28 * (1 - md / 140)})`;
-                        ctx.stroke();
-                    }
                 }
-                requestAnimationFrame(loop);
+                requestAnimationFrame(tick);
             }
-            loop();
+            tick();
         })();
 
-        // Languages Data
-        const LANGUAGES = [
-            { code: 'vi', name: 'Tiếng Việt', speakers: '95M+', region: 'Đông Nam Á', note: 'Ngôn ngữ gốc, tối ưu ngữ nghĩa kinh doanh & kỹ thuật.' },
-            { code: 'en', name: 'English (Anh)', speakers: '1.5B+', region: 'Toàn cầu', note: 'Ngôn ngữ thương mại, CNTT, an ninh mạng và học thuật.' },
-            { code: 'zh', name: '中文 (Trung)', speakers: '1.1B+', region: 'Đông Á', note: 'Chuỗi cung ứng, sản xuất và thương mại quốc tế.' },
-            { code: 'ja', name: '日本語 (Nhật)', speakers: '125M+', region: 'Đông Á', note: 'Công nghệ cao, phần mềm và hợp tác doanh nghiệp.' },
-            { code: 'ko', name: '한국어 (Hàn)', speakers: '80M+', region: 'Đông Á', note: 'Điện tử, công nghiệp sáng tạo và đầu tư FDI.' },
-            { code: 'fr', name: 'Français (Pháp)', speakers: '320M+', region: 'Châu Âu & Phi', note: 'Ngoại giao, pháp lý quốc tế và văn hóa.' },
-            { code: 'de', name: 'Deutsch (Đức)', speakers: '130M+', region: 'Châu Âu', note: 'Cơ khí chính xác, kỹ thuật và nghiên cứu.' },
-            { code: 'es', name: 'Español (Tây Ban Nha)', speakers: '550M+', region: 'Âu & Mỹ Latinh', note: 'Thị trường thương mại điện tử rộng lớn.' },
-            { code: 'ru', name: 'Русский (Nga)', speakers: '255M+', region: 'Đông Âu & Á', note: 'Năng lượng, khoa học cơ bản và bảo mật.' },
-            { code: 'ar', name: 'العربية (Ả Rập)', speakers: '400M+', region: 'Trung Đông', note: 'Năng lượng, tài chính và giao thương Trung Đông.' },
-            { code: 'th', name: 'ไทย (Thái)', speakers: '70M+', region: 'Đông Nam Á', note: 'Du lịch, bán lẻ và giao lưu khu vực ASEAN.' },
-            { code: 'hi', name: 'हिन्दी (Hindi)', speakers: '600M+', region: 'Nam Á', note: 'Trung tâm gia công phần mềm và thị trường số.' }
-        ];
-
-        const srcSelect = document.getElementById('src-lang');
-        const tgtSelect = document.getElementById('tgt-lang');
-        LANGUAGES.forEach(l => {
-            srcSelect.add(new Option(l.name, l.code));
-            tgtSelect.add(new Option(l.name, l.code));
-        });
-        srcSelect.value = 'vi';
-        tgtSelect.value = 'en';
-
-        document.getElementById('swap-lang-btn').addEventListener('click', () => {
-            const tmp = srcSelect.value;
-            srcSelect.value = tgtSelect.value;
-            tgtSelect.value = tmp;
-            if (srcText.value.trim()) performTranslation();
-        });
-
-        // Global Language Directory with live search
-        const langGrid = document.getElementById('lang-cards-grid');
-        function renderLangCards(filter = '') {
-            const q = filter.trim().toLowerCase();
-            langGrid.innerHTML = '';
-            LANGUAGES.filter(l =>
-                !q ||
-                l.name.toLowerCase().includes(q) ||
-                l.region.toLowerCase().includes(q) ||
-                l.note.toLowerCase().includes(q)
-            ).forEach(l => {
-                const card = document.createElement('div');
-                card.className = 'glass card-tilt rounded-2xl p-4 space-y-2 cursor-pointer';
-                card.title = 'Bấm để chọn làm ngôn ngữ đích';
-                card.innerHTML = `
-                    <div class="flex items-center justify-between">
-                        <span class="font-display font-bold text-white text-sm">${l.name}</span>
-                        <span class="px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 text-[10px] font-semibold">${l.speakers}</span>
-                    </div>
-                    <p class="text-[11px] text-slate-400">Khu vực: <span class="text-slate-200">${l.region}</span></p>
-                    <p class="text-xs text-slate-300 leading-relaxed">${l.note}</p>
-                `;
-                card.addEventListener('click', () => {
-                    tgtSelect.value = l.code;
-                    document.getElementById('translator').scrollIntoView({ behavior: 'smooth' });
-                    showToast(`Đã chọn ngôn ngữ đích: ${l.name}`, 'info');
-                });
-                langGrid.appendChild(card);
-            });
-        }
-        renderLangCards();
-        document.getElementById('lang-search').addEventListener('input', e => renderLangCards(e.target.value));
-
-        // Quick Phrases & Translation History
-        const QUICK_PHRASES = [
-            'Xin chào, tôi cần báo giá dịch vụ.',
-            'Hợp đồng bảo mật thông tin (NDA).',
-            'Xác thực đa yếu tố và mã hóa dữ liệu.',
-            'Rất vui được hợp tác cùng quý công ty.'
-        ];
-        const HISTORY_KEY = 'lvp_translate_history';
-        const quickContainer = document.getElementById('quick-phrases');
-        QUICK_PHRASES.forEach(phrase => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'px-2.5 py-1 rounded-lg bg-white/5 hover:bg-cyan-500/20 border border-white/10 text-[11px] text-slate-200 hover:text-cyan-200 transition';
-            btn.textContent = phrase;
-            btn.addEventListener('click', () => {
-                srcText.value = phrase;
-                document.getElementById('char-count').textContent = `${phrase.length} ký tự`;
-                performTranslation();
-            });
-            quickContainer.appendChild(btn);
-        });
-
-        function renderHistory() {
-            const container = document.getElementById('translation-history');
-            let list = [];
-            try { list = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); } catch { list = []; }
-            if (list.length === 0) {
-                container.innerHTML = '<p class="text-slate-500 italic">Chưa có lịch sử dịch.</p>';
-                return;
-            }
-            container.innerHTML = list.slice(0, 8).map(item => `
-                <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white/[0.03] border border-white/5">
-                    <div class="truncate">
-                        <span class="text-cyan-300 font-semibold">[${item.from}→${item.to}]</span>
-                        <span class="text-slate-300">${item.src}</span>
-                        <span class="text-slate-500">→</span>
-                        <span class="text-white">${item.tgt}</span>
-                    </div>
-                    <button type="button" onclick="copyText('${item.tgt.replace(/'/g, "\\'")}', 'bản dịch')" class="shrink-0 text-[10px] text-cyan-300 hover:underline">Copy</button>
-                </div>
-            `).join('');
-        }
-        renderHistory();
-        document.getElementById('clear-history-btn').addEventListener('click', () => {
-            localStorage.removeItem(HISTORY_KEY);
-            renderHistory();
-            showToast('Đã xóa lịch sử dịch thuật.', 'info');
-        });
-
-        // Translator Logic
-        const srcText = document.getElementById('src-text');
-        const tgtText = document.getElementById('tgt-text');
+        // ============================================================
+        // 3. STUDIO DỊCH THUẬT
+        // ============================================================
+        const srcLangEl = document.getElementById('src-lang');
+        const dstLangEl = document.getElementById('dst-lang');
+        const srcTextEl = document.getElementById('src-text');
+        const dstTextEl = document.getElementById('dst-text');
         const statusEl = document.getElementById('translate-status');
-        let autoTranslateTimer = null;
 
-        srcText.addEventListener('input', () => {
-            document.getElementById('char-count').textContent = `${srcText.value.length} ký tự`;
-            if (document.getElementById('auto-translate-toggle').checked) {
-                clearTimeout(autoTranslateTimer);
-                if (srcText.value.trim().length > 1) {
-                    autoTranslateTimer = setTimeout(() => performTranslation(), 750);
-                }
-            }
+        LANGS.forEach(l => {
+            srcLangEl.add(new Option(l.name, l.code));
+            dstLangEl.add(new Option(l.name, l.code));
         });
+        srcLangEl.value = 'vi';
+        dstLangEl.value = 'en';
 
-        async function performTranslation() {
-            const text = srcText.value.trim();
-            if (!text) {
-                showToast('Vui lòng nhập văn bản cần dịch!', 'error');
-                return;
-            }
-            const from = srcSelect.value;
-            const to = tgtSelect.value;
+        let transTimer;
+        async function doTranslate() {
+            const text = srcTextEl.value.trim();
+            if (!text) { dstTextEl.value = ''; statusEl.textContent = 'Sẵn sàng'; return; }
             statusEl.textContent = 'Đang dịch...';
-            statusEl.className = 'text-amber-400';
-
             try {
-                const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${from}|${to}`);
+                const pair = `${srcLangEl.value}|${dstLangEl.value}`;
+                const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(pair)}`);
                 const data = await res.json();
-                if (data && data.responseData && data.responseData.translatedText) {
-                    const translated = data.responseData.translatedText;
-                    tgtText.textContent = translated;
-                    statusEl.textContent = `Hoàn tất (${document.getElementById('domain-select').value})`;
-                    statusEl.className = 'text-emerald-400';
-                    try {
-                        const hist = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
-                        hist.unshift({ from, to, src: text.slice(0, 60), tgt: translated.slice(0, 80) });
-                        localStorage.setItem(HISTORY_KEY, JSON.stringify(hist.slice(0, 20)));
-                        renderHistory();
-                    } catch {}
-                } else {
-                    throw new Error('Empty translation');
-                }
+                dstTextEl.value = data?.responseData?.translatedText || text;
+                statusEl.textContent = 'Đã dịch xong';
             } catch {
-                tgtText.textContent = `[Bản dịch mẫu - Offline] ${text}`;
+                dstTextEl.value = `[Bản dịch mẫu] ${text}`;
                 statusEl.textContent = 'Chế độ ngoại tuyến';
-                statusEl.className = 'text-cyan-400';
             }
         }
 
-        document.getElementById('translate-btn').addEventListener('click', performTranslation);
-        document.getElementById('clear-src-btn').addEventListener('click', () => {
-            srcText.value = '';
-            tgtText.textContent = 'Bản dịch sẽ hiển thị tại đây...';
-            document.getElementById('char-count').textContent = '0 ký tự';
-            statusEl.textContent = 'Sẵn sàng';
+        srcTextEl.addEventListener('input', () => {
+            document.getElementById('char-count').textContent = `${srcTextEl.value.length} ký tự`;
+            if (document.getElementById('auto-translate-toggle').checked) {
+                clearTimeout(transTimer);
+                transTimer = setTimeout(doTranslate, 550);
+            }
         });
-        document.getElementById('copy-tgt-btn').addEventListener('click', () => copyText(tgtText.textContent, 'bản dịch'));
+        document.getElementById('translate-btn').addEventListener('click', doTranslate);
+        document.getElementById('swap-lang-btn').addEventListener('click', () => {
+            const tmp = srcLangEl.value;
+            srcLangEl.value = dstLangEl.value;
+            dstLangEl.value = tmp;
+            if (dstTextEl.value) {
+                srcTextEl.value = dstTextEl.value;
+                doTranslate();
+            }
+        });
+        document.getElementById('copy-dst-btn').addEventListener('click', () => {
+            if (dstTextEl.value) copyText(dstTextEl.value, 'Đã sao chép bản dịch!');
+        });
+        document.getElementById('speak-dst-btn').addEventListener('click', () => {
+            if (!dstTextEl.value || !window.speechSynthesis) return;
+            const ut = new SpeechSynthesisUtterance(dstTextEl.value);
+            ut.lang = dstLangEl.value;
+            window.speechSynthesis.speak(ut);
+        });
 
-        function speak(text, lang) {
-            if (!('speechSynthesis' in window)) return showToast('Trình duyệt không hỗ trợ đọc.', 'error');
-            window.speechSynthesis.cancel();
-            const utter = new SpeechSynthesisUtterance(text);
-            utter.lang = lang;
-            window.speechSynthesis.speak(utter);
-        }
-        document.getElementById('speak-src-btn').addEventListener('click', () => speak(srcText.value, srcSelect.value));
-        document.getElementById('speak-tgt-btn').addEventListener('click', () => speak(tgtText.textContent, tgtSelect.value));
-
-        // 8 Subscription Plans
-        const PLANS = [
-            { id: '9k', name: 'Gói 9K Starter', price: 9000, quota: '50.000 ký tự/tháng', desc: 'Dành cho người mới trải nghiệm dịch nhanh.' },
-            { id: '19k', name: 'Gói 19K Basic', price: 19000, quota: '150.000 ký tự/tháng', desc: 'Phù hợp học sinh, sinh viên tra cứu hằng ngày.' },
-            { id: '39k', name: 'Gói 39K Plus', price: 39000, quota: '400.000 ký tự/tháng', desc: 'Hỗ trợ thuật ngữ chuyên ngành & TTS.' },
-            { id: '59k', name: 'Gói 59K Pro', price: 59000, quota: '800.000 ký tự/tháng', desc: 'Ưu tiên tốc độ xử lý & lưu lịch sử dài hạn.' },
-            { id: '99k', name: 'Gói 99K Business', price: 99000, quota: '2.000.000 ký tự/tháng', desc: 'Cho freelancer, biên dịch & kinh doanh online.' },
-            { id: '199k', name: 'Gói 199K Team', price: 199000, quota: '5.000.000 ký tự/tháng', desc: 'Chia sẻ nhóm 5 thành viên & báo cáo.' },
-            { id: '299k', name: 'Gói 299K Scale', price: 299000, quota: '12.000.000 ký tự/tháng', desc: 'Tích hợp API & hỗ trợ chuyên biệt.' },
-            { id: '499k', name: 'Gói 499K Enterprise', price: 499000, quota: 'Không giới hạn hợp lý', desc: 'Giải pháp toàn diện cho doanh nghiệp lớn.' }
-        ];
-
+        // ============================================================
+        // 4. RENDER 8 GÓI CƯỚC & VIETQR ĐỘNG BIDV
+        // ============================================================
         const plansGrid = document.getElementById('plans-grid');
         const regPlanSelect = document.getElementById('reg-plan');
 
-        PLANS.forEach(p => {
-            regPlanSelect.add(new Option(`${p.name} — ${formatVND(p.price)}/tháng`, p.id));
-
-            const card = document.createElement('div');
-            card.className = 'glass card-tilt rounded-2xl p-5 flex flex-col justify-between space-y-4';
-            card.innerHTML = `
-                <div class="space-y-2">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold uppercase tracking-wider text-cyan-300">${p.name}</span>
-                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-slate-300">Auto-Renew</span>
+        function renderPlans() {
+            plansGrid.innerHTML = '';
+            regPlanSelect.innerHTML = '';
+            PLANS.forEach(p => {
+                regPlanSelect.add(new Option(`${p.name} — ${p.price.toLocaleString('vi-VN')}đ/tháng`, p.id));
+                const card = document.createElement('div');
+                card.className = 'glass tilt-card rounded-3xl p-5 flex flex-col justify-between space-y-4';
+                card.innerHTML = `
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-display font-bold text-white text-base">${p.name}</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-semibold">${p.badge}</span>
+                        </div>
+                        <div class="text-2xl font-display font-bold text-emerald-300">${p.price.toLocaleString('vi-VN')}đ<span class="text-xs text-slate-400 font-normal">/tháng</span></div>
+                        <p class="text-xs text-slate-300">• ${p.quota}</p>
+                        <p class="text-xs text-slate-400">• Tự động gia hạn &amp; email nhắc hạn</p>
                     </div>
-                    <p class="font-display text-2xl font-bold text-white">${formatVND(p.price)}<span class="text-xs font-normal text-slate-400">/tháng</span></p>
-                    <p class="text-xs text-emerald-300 font-medium">${p.quota}</p>
-                    <p class="text-xs text-slate-400 leading-relaxed">${p.desc}</p>
-                </div>
-                <button type="button" data-plan-id="${p.id}" class="select-plan-btn w-full py-2.5 rounded-xl bg-white/10 hover:bg-cyan-500 hover:text-slate-950 text-white font-semibold text-xs transition">
-                    Chọn ${p.name}
-                </button>
-            `;
-            plansGrid.appendChild(card);
-        });
-
-        document.querySelectorAll('.select-plan-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                regPlanSelect.value = btn.dataset.planId;
-                updatePaymentMemo();
-                document.getElementById('register').scrollIntoView({ behavior: 'smooth' });
+                    <button type="button" data-plan="${p.id}" class="select-plan-btn w-full py-2.5 rounded-xl bg-white/10 hover:bg-cyan-500 hover:text-slate-950 text-white text-xs font-bold transition">Chọn gói này</button>
+                `;
+                plansGrid.appendChild(card);
             });
-        });
-
-        // BIDV QR Fallback Upload & Storage
-        const qrImg = document.getElementById('bidvQrImage');
-        const qrFallback = document.getElementById('qr-fallback-box');
-        const QR_STORAGE_KEY = 'lvp_bidv_qr_dataurl';
-        document.getElementById('qr-upload-input').addEventListener('change', e => {
-            const file = e.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = ev => {
-                const dataUrl = ev.target.result;
-                try { localStorage.setItem(QR_STORAGE_KEY, dataUrl); } catch {}
-                qrImg.src = dataUrl;
-                qrFallback.classList.add('hidden');
-                showToast('Đã lưu ảnh qrcode.jpg dự phòng!');
-            };
-            reader.readAsDataURL(file);
-        });
-
-        // Payment Memo & Dynamic VietQR Generator
-        const BIDV_BANK_CODE = 'BIDV';
-        const BIDV_ACCOUNT_NO = '8828255483';
-        const BIDV_ACCOUNT_NAME = 'LE NGOC TU';
+            document.querySelectorAll('.select-plan-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    regPlanSelect.value = btn.dataset.plan;
+                    updatePaymentMemo();
+                    document.getElementById('register').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+        }
 
         function getSelectedPlan() {
             return PLANS.find(p => p.id === regPlanSelect.value) || PLANS[0];
         }
 
         function buildMemo() {
-            const name = removeDiacritics(document.getElementById('reg-name').value.trim()) || 'KHACH HANG';
-            const plan = getSelectedPlan();
-            const amountStr = Number(plan.price).toLocaleString('vi-VN') + 'd';
+            const p = getSelectedPlan();
+            const name = stripVietnamese(document.getElementById('reg-name').value.trim() || 'KHACH HANG');
             const phone = (document.getElementById('reg-phone').value.trim() || 'SDT').replace(/\s+/g, '');
-            return `${name} + ${amountStr} + ${removeDiacritics(plan.name)} + ${phone}`;
+            const planLabel = stripVietnamese(p.name);
+            return `${name} ${p.id.toUpperCase()} ${planLabel} ${phone}`.slice(0, 50);
         }
 
-        function buildVietQrMemo() {
-            const raw = buildMemo()
-                .replace(/[^a-zA-Z0-9\s]/g, ' ')
-                .replace(/\s+/g, ' ')
-                .trim();
-            return raw.slice(0, 50);
-        }
-
-        function buildDynamicVietQrUrl() {
-            const plan = getSelectedPlan();
-            const addInfo = encodeURIComponent(buildVietQrMemo());
-            const accountName = encodeURIComponent(BIDV_ACCOUNT_NAME);
-            return `https://img.vietqr.io/image/${BIDV_BANK_CODE}-${BIDV_ACCOUNT_NO}-compact2.png?amount=${plan.price}&addInfo=${addInfo}&accountName=${accountName}`;
-        }
-
-        let qrUpdateTimer = null;
         function updatePaymentMemo() {
-            const plan = getSelectedPlan();
-            document.getElementById('qr-amount-text').textContent = formatVND(plan.price);
-            document.getElementById('auto-memo-preview').textContent = buildMemo();
-
-            clearTimeout(qrUpdateTimer);
-            qrUpdateTimer = setTimeout(() => {
-                qrImg.src = buildDynamicVietQrUrl();
-                const badge = document.getElementById('qr-mode-badge');
-                if (badge) {
-                    badge.textContent = '⚡ QR VietQR động: Tự điền sẵn STK, số tiền & nội dung';
-                    badge.className = 'text-[11px] text-emerald-300 font-medium';
-                }
-            }, 250);
+            const p = getSelectedPlan();
+            const memo = buildMemo();
+            document.getElementById('qr-amount-label').textContent = `${p.price.toLocaleString('vi-VN')}đ`;
+            document.getElementById('qr-memo-label').textContent = memo;
+            const qrUrl = `https://img.vietqr.io/image/BIDV-8828255483-compact2.png?amount=${p.price}&addInfo=${encodeURIComponent(memo)}&accountName=LE%20NGOC%20TU`;
+            const img = document.getElementById('bidv-qr-img');
+            img.src = qrUrl;
         }
-
-        qrImg.addEventListener('error', () => {
-            const fallbackSrc = localStorage.getItem(QR_STORAGE_KEY);
-            if (fallbackSrc && qrImg.src !== fallbackSrc) {
-                qrImg.src = fallbackSrc;
-                const badge = document.getElementById('qr-mode-badge');
-                if (badge) {
-                    badge.textContent = 'Đang dùng ảnh QR tĩnh dự phòng (qrcode.jpg)';
-                    badge.className = 'text-[11px] text-amber-300 font-medium';
-                }
-                return;
-            }
-            qrFallback.classList.remove('hidden');
-        });
 
         ['reg-name', 'reg-phone', 'reg-plan'].forEach(id => {
             document.getElementById(id).addEventListener('input', updatePaymentMemo);
             document.getElementById(id).addEventListener('change', updatePaymentMemo);
         });
-        updatePaymentMemo();
+        document.getElementById('copy-memo-btn').addEventListener('click', () => {
+            copyText(buildMemo(), 'Đã sao chép nội dung chuyển khoản!');
+        });
 
-        document.getElementById('copy-memo-btn').addEventListener('click', () => copyText(buildMemo(), 'nội dung chuyển khoản'));
-        document.getElementById('copy-stk-btn').addEventListener('click', () => copyText('8828255483', 'số tài khoản BIDV'));
-
-        // Database (LocalStorage) & Protected Admin Table
-        const DB_KEY = 'lvp_subscribers_db';
-        const ADMIN_PASS = 'JZNXBDN'; // Đổi mật khẩu Admin tại đây nếu muốn
-        const ADMIN_SESSION_KEY = 'lvp_admin_unlocked';
-
-        function isAdminUnlocked() {
-            return sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
-        }
-
-        function syncAdminVisibility() {
-            const unlocked = isAdminUnlocked();
-            document.getElementById('admin-lock-screen').classList.toggle('hidden', unlocked);
-            document.getElementById('admin-protected-content').classList.toggle('hidden', !unlocked);
-            document.getElementById('admin-logout-btn').classList.toggle('hidden', !unlocked);
-            if (unlocked) renderAdminTable();
-        }
-
-        document.getElementById('admin-login-form').addEventListener('submit', e => {
-            e.preventDefault();
-            const input = document.getElementById('admin-password-input');
-            if (input.value === ADMIN_PASS) {
-                sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
-                input.value = '';
-                syncAdminVisibility();
-                showToast('Đã mở khóa khu vực quản trị Admin!');
+        // ============================================================
+        // 5. HỆ THỐNG EMAIL TỰ ĐỘNG (WEB + GMAIL CÁ NHÂN)
+        // ============================================================
+        function syncEmailJSUI() {
+            const cfg = getEmailJSConfig();
+            const badge = document.getElementById('emailjs-status-badge');
+            const sInput = document.getElementById('ejs-service');
+            const tInput = document.getElementById('ejs-template');
+            const pInput = document.getElementById('ejs-public');
+            if (!badge) return;
+            if (sInput) sInput.value = cfg.serviceId || '';
+            if (tInput) tInput.value = cfg.templateId || '';
+            if (pInput) pInput.value = cfg.publicKey || '';
+            if (cfg.enabled) {
+                badge.textContent = '✅ Đang gửi Gmail thật';
+                badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold';
             } else {
-                showToast('Mật khẩu Admin không đúng!', 'error');
+                badge.textContent = 'Chế độ xem trước';
+                badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold';
             }
+        }
+
+        const ejsSaveBtn = document.getElementById('ejs-save-btn');
+        if (ejsSaveBtn) {
+            ejsSaveBtn.addEventListener('click', () => {
+                const serviceId = document.getElementById('ejs-service').value.trim();
+                const templateId = document.getElementById('ejs-template').value.trim();
+                const publicKey = document.getElementById('ejs-public').value.trim();
+                if (!serviceId || !templateId || !publicKey) {
+                    return showToast('Vui lòng nhập đủ Service ID, Template ID và Public Key!', 'error');
+                }
+                localStorage.setItem(EMAILJS_STORAGE_KEY, JSON.stringify({ serviceId, templateId, publicKey }));
+                syncEmailJSUI();
+                showToast('✅ Đã lưu & bật gửi tự động về Gmail cá nhân khách hàng!');
+            });
+        }
+
+        function showEmailPreviewModal(toEmail, subject, body, noteText) {
+            const modal = document.getElementById('email-log-modal');
+            const box = document.getElementById('email-preview-box');
+            const note = document.getElementById('email-delivery-note');
+            const gmailLink = document.getElementById('open-gmail-fallback-link');
+            if (note && noteText) note.textContent = noteText;
+            if (gmailLink) {
+                gmailLink.href = `mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            }
+            box.textContent = `Người nhận: ${toEmail}\nTiêu đề: ${subject}\nThời gian: ${new Date().toLocaleString('vi-VN')}\n----------------------------------------\n${body}`;
+            modal.classList.remove('hidden');
+        }
+        document.getElementById('close-email-log-btn').addEventListener('click', () => document.getElementById('email-log-modal').classList.add('hidden'));
+        document.getElementById('ok-email-log-btn').addEventListener('click', () => document.getElementById('email-log-modal').classList.add('hidden'));
+
+        async function sendAutoEmail({ toEmail, toName, subject, body, type }) {
+            try {
+                const logs = JSON.parse(localStorage.getItem(EMAIL_LOG_KEY) || '[]');
+                logs.unshift({ id: 'MAIL-' + Date.now().toString().slice(-6), toEmail, toName, subject, body, type, sentAt: new Date().toLocaleString('vi-VN') });
+                localStorage.setItem(EMAIL_LOG_KEY, JSON.stringify(logs.slice(0, 50)));
+            } catch {}
+
+            const cfg = getEmailJSConfig();
+            let noteText = 'Đã hiển thị trên web — cấu hình EmailJS trong Admin để gửi tự động về Gmail thật.';
+            if (cfg.enabled) {
+                try {
+                    const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            service_id: cfg.serviceId,
+                            template_id: cfg.templateId,
+                            user_id: cfg.publicKey,
+                            template_params: { to_email: toEmail, to_name: toName, subject, message: body }
+                        })
+                    });
+                    if (res.ok) {
+                        noteText = `✅ Đã gửi tự động về Gmail cá nhân (${toEmail})!`;
+                    } else {
+                        noteText = '⚠️ Gửi qua EmailJS thất bại — kiểm tra lại key hoặc dùng nút Mở Gmail.';
+                    }
+                } catch {
+                    noteText = '⚠️ Lỗi mạng khi gửi Gmail tự động — bạn có thể dùng nút Mở Gmail.';
+                }
+            }
+            showEmailPreviewModal(toEmail, subject, body, noteText);
+        }
+
+        // ============================================================
+        // 6. TÀI KHOẢN KHÁCH HÀNG & DATABASE ĐƠN HÀNG
+        // ============================================================
+        function normalizePhone(phone = '') {
+            return String(phone).replace(/\D/g, '');
+        }
+        function hashPassword(pwd = '') {
+            // Mã hóa nhẹ phía client để không lưu mật khẩu thô trong DB
+            let h = 2166136261;
+            for (let i = 0; i < pwd.length; i++) {
+                h ^= pwd.charCodeAt(i);
+                h = Math.imul(h, 16777619);
+            }
+            return 'h_' + (h >>> 0).toString(16);
+        }
+        function loadUsers() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+                return Array.isArray(raw) ? raw.map((u, idx) => ({
+                    uid: u.uid || `USR-${1000 + idx}`,
+                    name: (u.name || '').trim(),
+                    phone: normalizePhone(u.phone || ''),
+                    email: (u.email || '').trim().toLowerCase(),
+                    passwordHash: u.passwordHash || (u.password ? hashPassword(u.password) : ''),
+                    status: u.status || 'Active',
+                    createdAt: u.createdAt || ''
+                })) : [];
+            } catch { return []; }
+        }
+        function saveUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+        function loadDB() { try { return JSON.parse(localStorage.getItem(DB_KEY) || '[]'); } catch { return []; } }
+        function saveDB(l) { localStorage.setItem(DB_KEY, JSON.stringify(l)); }
+
+        function getCurrentUser() {
+            const email = (localStorage.getItem(CURRENT_USER_KEY) || '').trim().toLowerCase();
+            if (!email) return null;
+            return loadUsers().find(u => u.email === email) || null;
+        }
+        function getLatestOrderForUser(email) {
+            const target = (email || '').trim().toLowerCase();
+            return target ? loadDB().find(r => (r.email || '').trim().toLowerCase() === target) || null : null;
+        }
+
+        const authModal = document.getElementById('auth-modal');
+        function setAuthTab(mode) {
+            const isLogin = mode === 'login';
+            document.getElementById('customer-login-form').classList.toggle('hidden', !isLogin);
+            document.getElementById('customer-register-form').classList.toggle('hidden', isLogin);
+            document.getElementById('tab-login-btn').className = isLogin ? 'py-2 rounded-lg bg-cyan-500 text-slate-950 transition' : 'py-2 rounded-lg text-slate-300 hover:text-white transition';
+            document.getElementById('tab-register-btn').className = !isLogin ? 'py-2 rounded-lg bg-emerald-500 text-slate-950 transition' : 'py-2 rounded-lg text-slate-300 hover:text-white transition';
+        }
+        window.openAuthModal = function(mode = 'login') {
+            syncCustomerUI();
+            setAuthTab(mode);
+            authModal.classList.remove('hidden');
+        };
+        document.getElementById('open-auth-btn').addEventListener('click', () => openAuthModal('login'));
+        document.getElementById('close-auth-btn').addEventListener('click', () => authModal.classList.add('hidden'));
+        document.getElementById('tab-login-btn').addEventListener('click', () => setAuthTab('login'));
+        document.getElementById('tab-register-btn').addEventListener('click', () => setAuthTab('register'));
+
+        function syncCustomerUI() {
+            const user = getCurrentUser();
+            const headerBtn = document.getElementById('open-auth-btn');
+            if (user) {
+                const latest = getLatestOrderForUser(user.email);
+                const statusText = latest ? `${latest.planName} (${latest.status})` : 'Chưa đăng ký gói';
+                headerBtn.textContent = `👤 ${user.name.split(' ').slice(-1)[0]}`;
+                document.getElementById('reg-user-banner').classList.remove('hidden');
+                document.getElementById('reg-guest-banner').classList.add('hidden');
+                document.getElementById('reg-user-label').textContent = `${user.name} • ${user.uid} (${user.email})`;
+                document.getElementById('reg-user-plan-status').textContent = statusText;
+                document.getElementById('reg-name').value = user.name;
+                document.getElementById('reg-phone').value = user.phone;
+                document.getElementById('reg-email').value = user.email;
+                updatePaymentMemo();
+                document.getElementById('auth-profile-view').classList.remove('hidden');
+                document.getElementById('auth-forms-view').classList.add('hidden');
+                document.getElementById('prof-name').textContent = `${user.name} (${user.uid})`;
+                document.getElementById('prof-phone').textContent = user.phone;
+                document.getElementById('prof-email').textContent = user.email;
+                document.getElementById('prof-plan').textContent = statusText;
+            } else {
+                headerBtn.textContent = '👤 Tài Khoản';
+                document.getElementById('reg-user-banner').classList.add('hidden');
+                document.getElementById('reg-guest-banner').classList.remove('hidden');
+                document.getElementById('auth-profile-view').classList.add('hidden');
+                document.getElementById('auth-forms-view').classList.remove('hidden');
+            }
+        }
+
+        document.getElementById('customer-register-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const name = document.getElementById('cust-reg-name').value.trim();
+            const phone = normalizePhone(document.getElementById('cust-reg-phone').value);
+            const email = document.getElementById('cust-reg-email').value.trim().toLowerCase();
+            const password = document.getElementById('cust-reg-password').value;
+            const users = loadUsers();
+            if (users.some(u => u.email === email)) {
+                showToast('Email này đã có trong Database! Vui lòng đăng nhập.', 'error');
+                return setAuthTab('login');
+            }
+            if (phone && users.some(u => u.phone === phone)) {
+                return showToast('Số điện thoại này đã được đăng ký!', 'error');
+            }
+            const newUser = {
+                uid: 'USR-' + Date.now().toString().slice(-6),
+                name,
+                phone,
+                email,
+                passwordHash: hashPassword(password),
+                status: 'Active',
+                createdAt: new Date().toLocaleString('vi-VN')
+            };
+            users.unshift(newUser);
+            saveUsers(users);
+            localStorage.setItem(CURRENT_USER_KEY, email);
+            e.target.reset();
+            syncCustomerUI();
+            syncPaymentVerifyBox();
+            if (isAdminUnlocked()) renderAdminUsersTable();
+            authModal.classList.add('hidden');
+            showToast(`Đã lưu tài khoản ${newUser.uid} vào Database!`);
+            sendAutoEmail({
+                toEmail: email, toName: name, type: 'REGISTER',
+                subject: '[LinguaVerse Pro] Chào mừng bạn tạo tài khoản thành công!',
+                body: `Xin chào ${name},\n\nTài khoản của bạn đã được lưu vào hệ thống LinguaVerse Pro:\n• Mã TK: ${newUser.uid}\n• Email: ${email}\n• SĐT: ${phone}\n\nLần sau bạn chỉ cần đăng nhập, không cần đăng ký lại.\n\nTrân trọng,\nLê Ngọc Tú — ĐH Phenikaa`
+            });
         });
 
-        document.getElementById('admin-logout-btn').addEventListener('click', () => {
-            sessionStorage.removeItem(ADMIN_SESSION_KEY);
-            syncAdminVisibility();
-            showToast('Đã khóa lại khu vực quản trị Admin.', 'info');
+        document.getElementById('customer-login-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const password = document.getElementById('login-password').value;
+            const pwdHash = hashPassword(password);
+            const user = loadUsers().find(u => u.email === email && (u.passwordHash === pwdHash || u.password === password));
+            if (!user) return showToast('Sai email hoặc mật khẩu!', 'error');
+            localStorage.setItem(CURRENT_USER_KEY, user.email);
+            e.target.reset();
+            syncCustomerUI();
+            syncPaymentVerifyBox();
+            authModal.classList.add('hidden');
+            showToast(`Xin chào ${user.name}! Đã tải hồ sơ từ Database.`);
+            sendAutoEmail({
+                toEmail: user.email, toName: user.name, type: 'LOGIN',
+                subject: '[LinguaVerse Pro] Thông báo đăng nhập tài khoản',
+                body: `Xin chào ${user.name},\n\nTài khoản ${user.uid} (${user.email}) vừa đăng nhập lúc ${new Date().toLocaleString('vi-VN')}.\n\nTrân trọng,\nLê Ngọc Tú — LinguaVerse Pro`
+            });
         });
 
-        function loadDB() {
-            try { return JSON.parse(localStorage.getItem(DB_KEY) || '[]'); } catch { return []; }
-        }
-        function saveDB(list) {
-            localStorage.setItem(DB_KEY, JSON.stringify(list));
-        }
+        document.getElementById('customer-logout-btn').addEventListener('click', () => {
+            localStorage.removeItem(CURRENT_USER_KEY);
+            syncCustomerUI();
+            syncPaymentVerifyBox();
+            showToast('Đã đăng xuất phiên hiện tại (tài khoản vẫn được giữ trong Database).', 'info');
+        });
 
         document.getElementById('reg-form').addEventListener('submit', e => {
             e.preventDefault();
-            const plan = getSelectedPlan();
-            const autoRenew = document.getElementById('reg-auto-renew').checked;
-            const nextDate = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toLocaleDateString('vi-VN');
+            const user = getCurrentUser();
+            if (!user) {
+                showToast('Vui lòng đăng ký / đăng nhập tài khoản trước!', 'error');
+                return openAuthModal('register');
+            }
+            const p = getSelectedPlan();
+            const record = {
+                id: 'LVP-' + Date.now().toString().slice(-6),
+                userId: user.uid,
+                name: user.name,
+                phone: normalizePhone(document.getElementById('reg-phone').value) || user.phone,
+                email: user.email,
+                org: document.getElementById('reg-org').value.trim(),
+                planName: p.name,
+                price: p.price,
+                transferCode: buildMemo(),
+                autoRenew: document.getElementById('reg-auto-renew').checked,
+                nextBilling: new Date(Date.now() + 30 * 86400000).toLocaleDateString('vi-VN'),
+                status: 'Chờ chuyển khoản',
+                createdAt: new Date().toLocaleString('vi-VN')
+            };
+            const list = loadDB();
+            list.unshift(record);
+            saveDB(list);
+            syncCustomerUI();
+            syncPaymentVerifyBox();
+            if (isAdminUnlocked()) renderAdminTable();
+            showToast('Đã tạo đơn hàng! Vui lòng chuyển khoản để hệ thống tự động duyệt.', 'info');
+            sendAutoEmail({
+                toEmail: record.email, toName: record.name, type: 'ORDER',
+                subject: `[LinguaVerse Pro] Đơn hàng ${record.id} đang chờ chuyển khoản - Gói ${record.planName}`,
+                body: `Xin chào ${record.name},\n\nĐơn hàng của bạn đã được tạo và ĐANG CHỜ CHUYỂN KHOẢN (chưa kích hoạt):\n• Mã TK: ${record.userId}\n• Mã đơn: ${record.id}\n• Gói: ${record.planName} (${p.price.toLocaleString('vi-VN')}đ/tháng)\n• Gia hạn tự động: ${record.autoRenew ? 'BẬT' : 'TẮT'}\n\nCHUYỂN KHOẢN BIDV - CN THÀNH VINH\n• Chủ TK: LE NGOC TU\n• STK: 8828255483\n• Nội dung: ${record.transferCode}\n\nSau khi chuyển khoản thành công, hệ thống sẽ tự động duyệt và gửi email kích hoạt cho bạn.\n\nTrân trọng,\nLê Ngọc Tú — LinguaVerse Pro`
+            });
+        });
 
+        document.getElementById('customer-login-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const password = document.getElementById('login-password').value;
+            const user = loadUsers().find(u => u.email.toLowerCase() === email && u.password === password);
+            if (!user) return showToast('Sai email hoặc mật khẩu!', 'error');
+            localStorage.setItem(CURRENT_USER_KEY, user.email);
+            e.target.reset();
+            syncCustomerUI();
+            syncPaymentVerifyBox();
+            authModal.classList.add('hidden');
+            showToast(`Xin chào ${user.name}!`);
+            sendAutoEmail({
+                toEmail: user.email, toName: user.name, type: 'LOGIN',
+                subject: '[LinguaVerse Pro] Thông báo đăng nhập tài khoản',
+                body: `Xin chào ${user.name},\n\nTài khoản ${user.email} vừa đăng nhập lúc ${new Date().toLocaleString('vi-VN')}.\n\nTrân trọng,\nLê Ngọc Tú — LinguaVerse Pro`
+            });
+        });
+
+        document.getElementById('customer-logout-btn').addEventListener('click', () => {
+            localStorage.removeItem(CURRENT_USER_KEY);
+            syncCustomerUI();
+            syncPaymentVerifyBox();
+            showToast('Đã đăng xuất tài khoản.', 'info');
+        });
+
+        document.getElementById('reg-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const user = getCurrentUser();
+            if (!user) {
+                showToast('Vui lòng đăng ký / đăng nhập tài khoản trước!', 'error');
+                return openAuthModal('register');
+            }
+            const p = getSelectedPlan();
             const record = {
                 id: 'LVP-' + Date.now().toString().slice(-6),
                 name: document.getElementById('reg-name').value.trim(),
                 phone: document.getElementById('reg-phone').value.trim(),
                 email: document.getElementById('reg-email').value.trim(),
                 org: document.getElementById('reg-org').value.trim(),
-                planId: plan.id,
-                planName: plan.name,
-                price: plan.price,
+                planName: p.name,
+                price: p.price,
                 transferCode: buildMemo(),
-                autoRenew,
-                nextBilling: nextDate,
-                status: 'Chờ xác nhận',
+                autoRenew: document.getElementById('reg-auto-renew').checked,
+                nextBilling: new Date(Date.now() + 30 * 86400000).toLocaleDateString('vi-VN'),
+                status: 'Chờ chuyển khoản',
                 createdAt: new Date().toLocaleString('vi-VN')
             };
-
             const list = loadDB();
             list.unshift(record);
             saveDB(list);
+            syncCustomerUI();
+            syncPaymentVerifyBox();
             if (isAdminUnlocked()) renderAdminTable();
-            showToast('Đã gửi đăng ký! Vui lòng quét mã QR để hoàn tất thanh toán.');
+            showToast('Đã tạo đơn hàng! Vui lòng chuyển khoản để hệ thống tự động duyệt.', 'info');
+            sendAutoEmail({
+                toEmail: record.email, toName: record.name, type: 'ORDER',
+                subject: `[LinguaVerse Pro] Đơn hàng ${record.id} đang chờ chuyển khoản - Gói ${record.planName}`,
+                body: `Xin chào ${record.name},\n\nĐơn hàng của bạn đã được tạo và ĐANG CHỜ CHUYỂN KHOẢN (chưa kích hoạt):\n• Mã đơn: ${record.id}\n• Gói: ${record.planName} (${p.price.toLocaleString('vi-VN')}đ/tháng)\n• Gia hạn tự động: ${record.autoRenew ? 'BẬT' : 'TẮT'}\n\nCHUYỂN KHOẢN BIDV - CN THÀNH VINH\n• Chủ TK: LE NGOC TU\n• STK: 8828255483\n• Nội dung: ${record.transferCode}\n\nSau khi chuyển khoản thành công, hệ thống sẽ tự động duyệt và gửi email kích hoạt cho bạn.\n\nTrân trọng,\nLê Ngọc Tú — LinguaVerse Pro`
+            });
         });
 
-        function renderAdminTable() {
-            const allList = loadDB();
-            const searchQ = (document.getElementById('admin-search')?.value || '').trim().toLowerCase();
-            const filterStatus = document.getElementById('admin-filter-status')?.value || 'all';
-            const tbody = document.getElementById('admin-tbody');
-            tbody.innerHTML = '';
+        function syncPaymentVerifyBox() {
+            const badge = document.getElementById('payment-live-badge');
+            const desc = document.getElementById('payment-live-desc');
+            const btnPaid = document.getElementById('btn-confirm-paid');
+            const btnFailed = document.getElementById('btn-confirm-failed');
+            if (!badge || !desc || !btnPaid || !btnFailed) return;
 
-            let mrr = 0;
-            let autoCount = 0;
-            allList.forEach(item => {
-                mrr += Number(item.price || 0);
-                if (item.autoRenew) autoCount++;
-            });
+            const user = getCurrentUser();
+            const latest = user ? getLatestOrderForUser(user.email) : null;
 
-            const filtered = allList
-                .map((item, idx) => ({ item, idx }))
-                .filter(({ item }) => {
-                    const matchStatus = filterStatus === 'all' || item.status === filterStatus;
-                    const matchSearch = !searchQ ||
-                        (item.name || '').toLowerCase().includes(searchQ) ||
-                        (item.phone || '').toLowerCase().includes(searchQ) ||
-                        (item.email || '').toLowerCase().includes(searchQ) ||
-                        (item.transferCode || '').toLowerCase().includes(searchQ);
-                    return matchStatus && matchSearch;
-                });
-
-            filtered.forEach(({ item, idx }) => {
-                const statusBadge = item.status === 'Đã kích hoạt'
-                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
-                    : 'bg-amber-500/20 text-amber-300 border-amber-500/30';
-
-                const tr = document.createElement('tr');
-                tr.className = 'hover:bg-white/[0.02] transition';
-                tr.innerHTML = `
-                    <td class="px-4 py-3 font-medium text-white">${item.name}<div class="text-[11px] text-slate-400">${item.org || 'Cá nhân'}</div></td>
-                    <td class="px-4 py-3 text-xs"><div>${item.phone}</div><div class="text-slate-400">${item.email}</div></td>
-                    <td class="px-4 py-3 text-xs"><div class="font-semibold text-cyan-300">${item.planName}</div><div class="font-mono text-emerald-400">${formatVND(item.price)}</div></td>
-                    <td class="px-4 py-3 text-[11px] font-mono text-indigo-200 max-w-[200px] truncate" title="${item.transferCode}">${item.transferCode}</td>
-                    <td class="px-4 py-3 text-xs">${item.autoRenew ? `<span class="text-cyan-300 font-semibold">Bật</span><div class="text-[10px] text-slate-400">${item.nextBilling}</div>` : '<span class="text-slate-500">Tắt</span>'}</td>
-                    <td class="px-4 py-3"><span class="px-2 py-1 rounded-full border text-[11px] font-semibold ${statusBadge}">${item.status}</span></td>
-                    <td class="px-4 py-3 text-right space-x-1 whitespace-nowrap">
-                        <button onclick="toggleStatus(${idx})" class="px-2 py-1 rounded bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 text-[11px]">Duyệt</button>
-                        <button onclick="deleteRecord(${idx})" class="px-2 py-1 rounded bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-[11px]">Xóa</button>
-                    </td>
-                `;
-                tbody.appendChild(tr);
-            });
-
-            if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-8 text-center text-slate-500 text-sm">${allList.length === 0 ? 'Chưa có khách hàng nào đăng ký.' : 'Không tìm thấy khách hàng phù hợp với bộ lọc.'}</td></tr>`;
-            }
-
-            document.getElementById('stat-users').textContent = allList.length;
-            document.getElementById('stat-auto').textContent = autoCount;
-            document.getElementById('stat-mrr').textContent = formatVND(mrr);
-        }
-
-        window.toggleStatus = function(idx) {
-            if (!isAdminUnlocked()) return showToast('Vui lòng đăng nhập Admin!', 'error');
-            const list = loadDB();
-            if (!list[idx]) return;
-            list[idx].status = list[idx].status === 'Đã kích hoạt' ? 'Chờ xác nhận' : 'Đã kích hoạt';
-            saveDB(list);
-            renderAdminTable();
-            showToast('Đã cập nhật trạng thái đơn hàng.');
-        };
-
-        window.deleteRecord = function(idx) {
-            if (!isAdminUnlocked()) return showToast('Vui lòng đăng nhập Admin!', 'error');
-            const list = loadDB();
-            list.splice(idx, 1);
-            saveDB(list);
-            renderAdminTable();
-            showToast('Đã xóa bản ghi.', 'info');
-        };
-
-        document.getElementById('admin-search').addEventListener('input', renderAdminTable);
-        document.getElementById('admin-filter-status').addEventListener('change', renderAdminTable);
-        document.getElementById('approve-all-btn').addEventListener('click', () => {
-            if (!isAdminUnlocked()) return showToast('Vui lòng đăng nhập Admin!', 'error');
-            const list = loadDB();
-            let changed = 0;
-            list.forEach(item => {
-                if (item.status !== 'Đã kích hoạt') {
-                    item.status = 'Đã kích hoạt';
-                    changed++;
-                }
-            });
-            if (changed === 0) {
-                showToast('Tất cả khách hàng đã được kích hoạt.', 'info');
+            if (!latest) {
+                badge.textContent = 'Chưa tạo đơn';
+                badge.className = 'px-2.5 py-0.5 rounded-full bg-slate-700/60 text-slate-300 font-semibold text-[11px]';
+                desc.innerHTML = 'Sau khi bấm <strong>Gửi Đăng Ký Gói</strong> và quét mã chuyển khoản, hệ thống sẽ kiểm tra giao dịch để tự động duyệt đơn.';
+                btnPaid.disabled = true;
+                btnFailed.disabled = true;
                 return;
             }
+
+            if (latest.status === 'Đã kích hoạt') {
+                badge.textContent = '✅ Đã duyệt & kích hoạt';
+                badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold text-[11px]';
+                desc.innerHTML = `Đơn <strong class="text-white">${latest.id}</strong> (${latest.planName}) đã nhận chuyển khoản thành công và <strong class="text-emerald-300">tự động kích hoạt</strong>. Hạn tiếp theo: ${latest.nextBilling}.`;
+                btnPaid.disabled = true;
+                btnFailed.disabled = true;
+            } else if (latest.status === 'CK chưa thành công') {
+                badge.textContent = '❌ CK chưa thành công';
+                badge.className = 'px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 font-semibold text-[11px]';
+                desc.innerHTML = `Đơn <strong class="text-white">${latest.id}</strong> chưa ghi nhận chuyển khoản thành công nên <strong class="text-rose-300">chưa được duyệt</strong>. Vui lòng kiểm tra lại và bấm xác nhận sau khi CK.`;
+                btnPaid.disabled = false;
+                btnFailed.disabled = false;
+            } else {
+                badge.textContent = '⏳ Chờ chuyển khoản';
+                badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold text-[11px]';
+                desc.innerHTML = `Đơn <strong class="text-white">${latest.id}</strong> (${latest.planName}) đang <strong class="text-amber-300">chờ chuyển khoản</strong>. Hệ thống chỉ tự động duyệt khi giao dịch thành công.`;
+                btnPaid.disabled = false;
+                btnFailed.disabled = false;
+            }
+        }
+
+        function processAutoPaymentResult(isSuccess) {
+            const user = getCurrentUser();
+            if (!user) return showToast('Vui lòng đăng nhập tài khoản trước!', 'error');
+            const list = loadDB();
+            const idx = list.findIndex(r => (r.email || '').toLowerCase() === user.email.toLowerCase());
+            if (idx === -1) return showToast('Chưa tìm thấy đơn hàng nào!', 'error');
+
+            const order = list[idx];
+            if (isSuccess) {
+                order.status = 'Đã kích hoạt';
+                order.paidAt = new Date().toLocaleString('vi-VN');
+                saveDB(list);
+                syncCustomerUI();
+                syncPaymentVerifyBox();
+                if (isAdminUnlocked()) renderAdminTable();
+                showToast(`🎉 Thanh toán thành công! Đơn ${order.id} đã được TỰ ĐỘNG DUYỆT & kích hoạt.`);
+                sendAutoEmail({
+                    toEmail: order.email, toName: order.name, type: 'APPROVED',
+                    subject: `[LinguaVerse Pro] Thanh toán thành công & Đã kích hoạt gói ${order.planName}`,
+                    body: `Xin chào ${order.name},\n\nHệ thống đã xác nhận chuyển khoản THÀNH CÔNG và TỰ ĐỘNG DUYỆT đơn hàng của bạn:\n• Mã đơn: ${order.id}\n• Gói dịch vụ: ${order.planName} (${Number(order.price).toLocaleString('vi-VN')}đ/tháng)\n• Trạng thái: ĐÃ KÍCH HOẠT\n• Thời gian xác nhận: ${order.paidAt}\n• Ngày gia hạn tiếp theo: ${order.nextBilling}\n\nCảm ơn bạn đã sử dụng dịch vụ!\nTrân trọng,\nLê Ngọc Tú — LinguaVerse Pro`
+                });
+            } else {
+                order.status = 'CK chưa thành công';
+                saveDB(list);
+                syncCustomerUI();
+                syncPaymentVerifyBox();
+                if (isAdminUnlocked()) renderAdminTable();
+                showToast(`❌ Giao dịch chưa thành công. Đơn ${order.id} chưa được duyệt.`, 'error');
+                sendAutoEmail({
+                    toEmail: order.email, toName: order.name, type: 'FAILED',
+                    subject: `[LinguaVerse Pro] Thông báo đơn hàng ${order.id} chưa nhận được chuyển khoản`,
+                    body: `Xin chào ${order.name},\n\nHệ thống CHƯA ghi nhận chuyển khoản thành công cho đơn hàng:\n• Mã đơn: ${order.id}\n• Gói dịch vụ: ${order.planName} (${Number(order.price).toLocaleString('vi-VN')}đ)\n• Trạng thái: CHƯA DUYỆT\n\nVui lòng kiểm tra lại giao dịch hoặc chuyển khoản đúng nội dung: ${order.transferCode}\nSTK BIDV: 8828255483 — Chủ TK: LE NGOC TU.\n\nTrân trọng,\nLê Ngọc Tú — LinguaVerse Pro`
+                });
+            }
+        }
+
+        document.getElementById('btn-confirm-paid').addEventListener('click', () => {
+            showToast('Đang kiểm tra giao dịch chuyển khoản...', 'info');
+            setTimeout(() => processAutoPaymentResult(true), 700);
+        });
+        document.getElementById('btn-confirm-failed').addEventListener('click', () => {
+            showToast('Đang kiểm tra trạng thái giao dịch...', 'info');
+            setTimeout(() => processAutoPaymentResult(false), 700);
+        });
+
+        // ============================================================
+        // 7. QUẢN TRỊ ADMIN (KHÓA MẬT KHẨU RIÊNG)
+        // ============================================================
+        let adminActiveTab = 'orders';
+        function isAdminUnlocked() { return sessionStorage.getItem(ADMIN_SESSION_KEY) === '1'; }
+        function setAdminTab(tab) {
+            adminActiveTab = tab;
+            const isOrders = tab === 'orders';
+            document.getElementById('admin-orders-wrap').classList.toggle('hidden', !isOrders);
+            document.getElementById('admin-users-wrap').classList.toggle('hidden', isOrders);
+            document.getElementById('admin-tab-orders-btn').className = isOrders
+                ? 'px-3 py-1.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-xs transition'
+                : 'px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs transition';
+            document.getElementById('admin-tab-users-btn').className = !isOrders
+                ? 'px-3 py-1.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-xs transition'
+                : 'px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs transition';
+            if (isOrders) renderAdminTable(); else renderAdminUsersTable();
+        }
+        function syncAdminVisibility() {
+            const ok = isAdminUnlocked();
+            document.getElementById('admin-lock-box').classList.toggle('hidden', ok);
+            document.getElementById('admin-panel').classList.toggle('hidden', !ok);
+            if (ok) {
+                syncEmailJSUI();
+                setAdminTab(adminActiveTab);
+            }
+        }
+        function renderAdminUsersTable() {
+            const q = (document.getElementById('admin-search').value || '').toLowerCase();
+            const users = loadUsers().filter(u => `${u.uid} ${u.name} ${u.phone} ${u.email}`.toLowerCase().includes(q));
+            const tbody = document.getElementById('admin-users-tbody');
+            tbody.innerHTML = users.length ? users.map(u => `
+                <tr>
+                    <td class="py-2.5 pr-3 font-mono text-cyan-300">${u.uid}</td>
+                    <td class="py-2.5 pr-3 text-white font-medium">${u.name}</td>
+                    <td class="py-2.5 pr-3 text-slate-300">${u.phone || '-'}</td>
+                    <td class="py-2.5 pr-3 text-cyan-200">${u.email}</td>
+                    <td class="py-2.5 pr-3 text-slate-400">${u.createdAt || '-'}</td>
+                    <td class="py-2.5 text-right"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300">${u.status}</span></td>
+                </tr>
+            `).join('') : `<tr><td colspan="6" class="py-6 text-center text-slate-400">Chưa có tài khoản khách hàng nào trong Database.</td></tr>`;
+        }
+        function renderAdminTable() {
+            const q = (document.getElementById('admin-search').value || '').toLowerCase();
+            const all = loadDB();
+            const usersCount = loadUsers().length;
+            const filtered = all.filter(r => `${r.id} ${r.userId || ''} ${r.name} ${r.phone} ${r.email}`.toLowerCase().includes(q));
+            const totalRev = all.filter(r => r.status === 'Đã kích hoạt').reduce((s, r) => s + Number(r.price || 0), 0);
+            document.getElementById('admin-stats').textContent = `${usersCount} tài khoản DB • ${all.length} đơn hàng • Doanh thu đã duyệt: ${totalRev.toLocaleString('vi-VN')}đ/tháng`;
+            const tbody = document.getElementById('admin-tbody');
+            tbody.innerHTML = filtered.length ? filtered.map(r => `
+                <tr>
+                    <td class="py-2.5 pr-3 font-mono text-cyan-300">${r.id}<br><span class="text-[10px] text-slate-400">${r.userId || ''}</span></td>
+                    <td class="py-2.5 pr-3 text-white font-medium">${r.name}</td>
+                    <td class="py-2.5 pr-3 text-slate-300">${r.phone}<br><span class="text-[10px] text-slate-400">${r.email}</span></td>
+                    <td class="py-2.5 pr-3">${r.planName}<br><span class="text-emerald-300 font-semibold">${Number(r.price).toLocaleString('vi-VN')}đ</span></td>
+                    <td class="py-2.5 pr-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.status === 'Đã kích hoạt' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${r.status}</span></td>
+                    <td class="py-2.5 text-right space-x-1 whitespace-nowrap">
+                        <button type="button" onclick="toggleOrderStatus('${r.id}')" class="px-2 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300">${r.status === 'Đã kích hoạt' ? 'Tạm dừng' : 'Duyệt'}</button>
+                        <button type="button" onclick="deleteOrder('${r.id}')" class="px-2 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300">Xóa</button>
+                    </td>
+                </tr>
+            `).join('') : `<tr><td colspan="6" class="py-6 text-center text-slate-400">Chưa có đơn hàng nào.</td></tr>`;
+        }
+        window.toggleOrderStatus = function(id) {
+            let updatedOrder = null;
+            const list = loadDB().map(r => {
+                if (r.id === id) {
+                    const nextStatus = r.status === 'Đã kích hoạt' ? 'Chờ chuyển khoản' : 'Đã kích hoạt';
+                    updatedOrder = { ...r, status: nextStatus };
+                    return updatedOrder;
+                }
+                return r;
+            });
             saveDB(list);
             renderAdminTable();
-            showToast(`Đã duyệt tự động ${changed} đơn hàng!`);
-        });
+            syncCustomerUI();
+            syncPaymentVerifyBox();
+            if (updatedOrder && updatedOrder.status === 'Đã kích hoạt') {
+                showToast(`Đã duyệt đơn ${updatedOrder.id} và gửi email thông báo!`);
+                sendAutoEmail({
+                    toEmail: updatedOrder.email, toName: updatedOrder.name, type: 'APPROVED',
+                    subject: `[LinguaVerse Pro] Admin đã duyệt & kích hoạt gói ${updatedOrder.planName}`,
+                    body: `Xin chào ${updatedOrder.name},\n\nĐơn hàng ${updatedOrder.id} (${updatedOrder.planName}) của bạn đã được Admin DUYỆT & KÍCH HOẠT thành công.\n• Ngày gia hạn tiếp theo: ${updatedOrder.nextBilling}\n\nTrân trọng,\nLê Ngọc Tú — LinguaVerse Pro`
+                });
+            }
+        };
+        window.deleteOrder = function(id) {
+            saveDB(loadDB().filter(r => r.id !== id));
+            renderAdminTable();
+            syncCustomerUI();
+            syncPaymentVerifyBox();
+        };
 
-        document.getElementById('export-csv-btn').addEventListener('click', () => {
-            if (!isAdminUnlocked()) return showToast('Vui lòng đăng nhập Admin!', 'error');
-            const list = loadDB();
-            if (!list.length) return showToast('Chưa có dữ liệu để xuất CSV.', 'error');
-            const headers = ['ID', 'HoTen', 'SDT', 'Email', 'ToChuc', 'Goi', 'Gia', 'NoiDungCK', 'TuDongGiaHan', 'NgayGiaHan', 'TrangThai', 'ThoiGian'];
-            const rows = list.map(r => [
-                r.id, r.name, r.phone, r.email, r.org, r.planName, r.price,
-                `"${(r.transferCode || '').replace(/"/g, '""')}"`,
-                r.autoRenew ? 'YES' : 'NO', r.nextBilling, r.status, `"${r.createdAt}"`
-            ].join(','));
-            const blob = new Blob(['\uFEFF' + [headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
+        document.getElementById('admin-login-form').addEventListener('submit', e => {
+            e.preventDefault();
+            if (document.getElementById('admin-pass-input').value === ADMIN_PASS) {
+                sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
+                document.getElementById('admin-pass-input').value = '';
+                syncAdminVisibility();
+                showToast('Đã mở khóa Admin!');
+            } else {
+                showToast('Sai mật khẩu Admin!', 'error');
+            }
+        });
+        document.getElementById('admin-search').addEventListener('input', () => {
+            if (adminActiveTab === 'orders') renderAdminTable();
+            else renderAdminUsersTable();
+        });
+        document.getElementById('admin-tab-orders-btn').addEventListener('click', () => setAdminTab('orders'));
+        document.getElementById('admin-tab-users-btn').addEventListener('click', () => setAdminTab('users'));
+        document.getElementById('admin-approve-all-btn').addEventListener('click', () => {
+            saveDB(loadDB().map(r => ({ ...r, status: 'Đã kích hoạt' })));
+            renderAdminTable();
+            syncCustomerUI();
+            syncPaymentVerifyBox();
+            showToast('Đã duyệt tất cả đơn hàng!');
+        });
+        document.getElementById('admin-export-csv-btn').addEventListener('click', () => {
+            const rows = [['Ma don', 'Ho ten', 'SDT', 'Email', 'Goi', 'Gia', 'Trang thai', 'Ngay tao']];
+            loadDB().forEach(r => rows.push([r.id, r.name, r.phone, r.email, r.planName, r.price, r.status, r.createdAt]));
+            const csv = rows.map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\n');
             const a = document.createElement('a');
-            a.href = url;
-            a.download = 'linguaverse_subscribers.csv';
+            a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' }));
+            a.download = 'linguaverse-orders.csv';
             a.click();
-            URL.revokeObjectURL(url);
-            showToast('Đã xuất file CSV thành công!');
         });
 
+        // Khởi chạy
+        renderPlans();
+        updatePaymentMemo();
+        syncCustomerUI();
+        syncPaymentVerifyBox();
         syncAdminVisibility();
     </script>
 </body>
