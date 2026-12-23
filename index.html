@@ -85,7 +85,7 @@
                 <a href="#ai-tutor" class="hover:text-emerald-300 transition">Hỏi Đáp AI</a>
                 <a href="#pricing" class="hover:text-cyan-300 transition">8 Gói Cước</a>
                 <a href="#register" class="hover:text-cyan-300 transition">Thanh Toán QR</a>
-                <a href="#admin" class="hover:text-amber-300 transition">🔒 Admin</a>
+                <button type="button" onclick="openAdminDirect()" class="hover:text-amber-300 transition font-semibold">🔒 Admin</button>
             </nav>
 
             <div class="flex items-center gap-2">
@@ -103,7 +103,7 @@
                 <a href="#ai-tutor" class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 whitespace-nowrap">🤖 Hỏi Đáp AI</a>
                 <a href="#pricing" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 whitespace-nowrap">8 Gói Cước</a>
                 <a href="#register" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 whitespace-nowrap">Thanh Toán QR</a>
-                <a href="#admin" class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 whitespace-nowrap">🔒 Admin</a>
+                <button type="button" onclick="openAdminDirect()" class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 whitespace-nowrap font-semibold">🔒 Admin</button>
             </nav>
         </header>
 
@@ -1350,14 +1350,21 @@
         function isAdminUnlocked() {
             return sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
         }
-
+        function openAdminDirect() {
+            const adminSec = document.getElementById('admin');
+            if (adminSec) adminSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (!isAdminUnlocked()) {
+                setTimeout(() => document.getElementById('admin-pass-input')?.focus(), 350);
+            } else {
+                syncAdminVisibility();
+            }
+        }
+        window.openAdminDirect = openAdminDirect;
         function updateAdminTabCounts() {
-            const orders = loadDB();
-            const users = loadUsers();
-            const ordersCountEl = document.getElementById('admin-orders-count');
-            const usersCountEl = document.getElementById('admin-users-count');
-            if (ordersCountEl) ordersCountEl.textContent = orders.length;
-            if (usersCountEl) usersCountEl.textContent = users.length;
+            const oc = document.getElementById('admin-orders-count');
+            const uc = document.getElementById('admin-users-count');
+            if (oc) oc.textContent = loadDB().length;
+            if (uc) uc.textContent = loadUsers().length;
         }
         function setAdminTab(tab) {
             adminActiveTab = tab;
@@ -1400,7 +1407,6 @@
             `).join('') : `<tr><td colspan="6" class="py-6 text-center text-slate-400">Chưa có tài khoản khách hàng nào trong Database.</td></tr>`;
         }
         function renderAdminTable() {
-            updateAdminTabCounts();
             const q = (document.getElementById('admin-search').value || '').toLowerCase();
             const users = loadUsers().filter(u => `${u.uid} ${u.name} ${u.phone} ${u.email}`.toLowerCase().includes(q));
             const tbody = document.getElementById('admin-users-tbody');
