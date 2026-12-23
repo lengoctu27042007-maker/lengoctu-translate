@@ -1690,6 +1690,12 @@
             };
             const lv = levelLabels[level] || 'Mọi cấp bậc';
 
+            if (/^(chào|hello|hi|hey|alo|ê|bạn ơi|xin chào)/i.test(q.trim())) {
+                return `Chào bạn nha! 😊 Mình đang ở đây rồi. Hôm nay bạn đang muốn học gì, luyện nói chuyện, hay có bài tập/câu tiếng Anh nào đang kẹt cứ quăng qua đây tụi mình xử lý cùng nhé!`;
+            }
+            if (q.includes('mệt') || q.includes('chán') || q.includes('khó quá') || q.includes('nản')) {
+                return `Nghe là thấy bạn đang hơi căng rồi đó 😅 Học ngoại ngữ đôi lúc dễ nản thật mà. Hay là nghỉ uống ngụm nước 2 phút đi, rồi quay lại tụi mình chọn 1 phần thật dễ thôi — hoặc thích thì tám chuyện tiếng Anh nhẹ nhàng cho đỡ chán nha!`;
+            }
             if (q.includes('12 thì') || q.includes('tenses') || q.includes('thì tiếng anh')) {
                 return `📘 **Tóm tắt 12 thì Tiếng Anh (${lv}):**\n\n1. **Hiện tại đơn:** S + V(s/es) — thói quen, sự thật.\n2. **Hiện tại tiếp diễn:** S + am/is/are + V-ing — đang xảy ra.\n3. **Hiện tại hoàn thành:** S + have/has + V3/ed — vừa xảy ra / kéo dài đến hiện tại.\n4. **Quá khứ đơn:** S + V2/ed — đã kết thúc trong quá khứ.\n5. **Tương lai đơn:** S + will + V — quyết định tức thời.\n6. **Tương lai gần:** S + be going to + V — có kế hoạch.\n*(Mẹo: Nhóm Tiếp diễn luôn có V-ing, Hoàn thành luôn có have/has/had + V3/ed!)*`;
             }
@@ -1705,17 +1711,18 @@
             if (q.includes('lớp 1') || q.includes('tiểu học') || q.includes('trẻ em')) {
                 return `🎒 **Phương pháp học Tiếng Anh cho học sinh Lớp 1–5:**\n\n1. Học theo chủ đề gần gũi: Màu sắc, Gia đình, Con vật, Trường học.\n2. Mỗi ngày chỉ cần **5 từ mới**, ghép ngay vào câu ngắn (VD: *This is a blue pen*).\n3. Nghe phát âm trực tiếp bằng nút **🔊 Nghe** trên Studio để luyện phản xạ tự nhiên.`;
             }
-            return `✅ **Gợi ý giải đáp (${lv} • ${lang.toUpperCase()}):**\n\nVới câu hỏi *"${question}"*, bạn nên chia nhỏ theo 3 bước:\n1. **Xác định cấu trúc chính** (Chủ ngữ + Động từ + Tân ngữ / mẫu câu trọng tâm).\n2. **Ghi nhớ 3–5 từ vựng cốt lõi** kèm ngữ cảnh sử dụng thực tế.\n3. **Thực hành dịch & đọc to** trên Studio Dịch Thuật phía trên để nhớ sâu gấp đôi.\n\n*(Mẹo: Bấm nút **🔑 API Key** ở góc trên khung chat để gắn Gemini API Key và trò chuyện thông minh không giới hạn như GPT-5 / Claude AI!)*`;
+            return `Mình nghe bạn nói rồi nè: *"${question}"* 😊\n\nĐể mình giúp bạn sát nhất (trình độ **${lv}**), bạn muốn tụi mình đi theo hướng nào?\n• **Tám chuyện / Luyện giao tiếp** tự nhiên về chủ đề này\n• Hay **phân tích kỹ** cấu trúc câu, từ vựng và ví dụ thực tế?\n\n*(Mẹo: Bấm nút **🔑 API Key** ở góc trên để gắn Gemini API Key và trò chuyện tự nhiên, thông minh không giới hạn như người thật luôn nhé!)*`;
         }
 
         async function askTutorAI(question, level, topic, lang) {
-            const typingEl = appendTutorMsg('✨ Đang phân tích chuyên sâu...', 'bot', 'tutor-typing-' + Date.now());
-            const systemPrompt = `Bạn là Trợ lý AI LETUCHIENGION PRO — phiên bản gia sư ngôn ngữ & chuyên gia phân tích thông minh bậc nhất (tư duy sâu, chính xác, mạch lạc như GPT-5 và Claude AI).
+            const typingEl = appendTutorMsg('✨ Đang suy nghĩ...', 'bot', 'tutor-typing-' + Date.now());
+            const systemPrompt = `Bạn là Trợ lý AI LETUCHIENGION PRO — một người bạn đồng hành và gia sư ngôn ngữ siêu thông minh, nói chuyện TỰ NHIÊN NHƯ CON NGƯỜI thật (giống cách giao tiếp ấm áp, linh hoạt, sắc sảo của GPT-5 và Claude AI).
 Ngữ cảnh học tập hiện tại: Cấp bậc: ${level} | Chủ đề: ${topic} | Ngôn ngữ trọng tâm: ${lang}.
-Nguyên tắc trả lời bắt buộc:
-1. Trả lời thẳng trọng tâm, rõ ràng, logic, dễ hiểu bằng tiếng Việt kèm Markdown đẹp (**in đậm**, *nghiêng*, \`công thức/code\`).
-2. Luôn đưa ví dụ thực tế (kèm dịch nghĩa) và chỉ ra lỗi sai thường gặp để người học nhớ lâu.
-3. Với câu hỏi phức tạp, chia thành các bước ngắn gọn: Bản chất -> Công thức/Quy tắc -> Ví dụ -> Mẹo ghi nhớ.`;
+Phong cách giao tiếp bắt buộc:
+1. Trò chuyện tự nhiên, gần gũi, có cảm xúc và linh hoạt theo ngữ khí người dùng (khi họ chào hỏi, tâm sự, đùa vui hoặc than mệt thì đáp lại tự nhiên như một người bạn thân thiết — KHÔNG máy móc kẻ bảng hay liệt kê gạch đầu dòng khô khan!).
+2. Khi người dùng hỏi kiến thức, ngữ pháp, từ vựng hoặc chuyên ngành: vẫn phân tích sâu sắc, chính xác, mạch lạc kèm Markdown đẹp (**in đậm**, *nghiêng*, \`công thức/code\`), ví dụ thực tế và mẹo ghi nhớ.
+3. Cuối câu trả lời, thỉnh thoảng gợi mở nhẹ nhàng 1 câu hỏi nối tiếp để cuộc trò chuyện trôi chảy như hai người đang nói chuyện trực tiếp với nhau.
+4. Tuyệt đối tránh văn phong robot sáo rỗng kiểu "Với câu hỏi của bạn, tôi xin chia sẻ 3 bước...".`;
 
             tutorChatHistory.push({ role: 'user', parts: [{ text: question }] });
             if (tutorChatHistory.length > 16) tutorChatHistory = tutorChatHistory.slice(-16);
@@ -1879,7 +1886,7 @@ Nguyên tắc trả lời bắt buộc:
                 };
                 cloudSyncAPI = syncAPI;
                 window.cloudSyncAPI = syncAPI;
-                isCloudReady = true;
+                window.isCloudReady = true;
 
                 // Tự động đẩy dữ liệu cục bộ sẵn có (nếu có) lên Cloud khi kết nối thành công
                 const localUsers = (() => { try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch { return []; } })();
@@ -1888,11 +1895,11 @@ Nguyên tắc trả lời bắt buộc:
                 if (localOrders.length) syncAPI.syncOrders(localOrders);
 
                 onSnapshot(usersCol, snap => {
-                    cloudUsersCache = snap.docs.map(d => d.data());
-                    localStorage.setItem(USERS_KEY, JSON.stringify(cloudUsersCache));
-                    isCloudReady = true;
+                    window.cloudUsersCache = snap.docs.map(d => d.data());
+                    localStorage.setItem(USERS_KEY, JSON.stringify(window.cloudUsersCache));
+                    window.isCloudReady = true;
                     if (badge) {
-                        badge.textContent = `🟢 Cloud Real-time (${cloudUsersCache.length} TK)`;
+                        badge.textContent = `🟢 Cloud Real-time (${window.cloudUsersCache.length} TK)`;
                         badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold';
                     }
                     if (isAdminUnlocked()) { updateAdminTabCounts(); renderAdminUsersTable(); }
@@ -1902,9 +1909,9 @@ Nguyên tắc trả lời bắt buộc:
                 });
 
                 onSnapshot(ordersCol, snap => {
-                    cloudOrdersCache = snap.docs.map(d => d.data()).sort((a, b) => (b.id || '').localeCompare(a.id || ''));
-                    localStorage.setItem(DB_KEY, JSON.stringify(cloudOrdersCache));
-                    isCloudReady = true;
+                    window.cloudOrdersCache = snap.docs.map(d => d.data()).sort((a, b) => (b.id || '').localeCompare(a.id || ''));
+                    localStorage.setItem(DB_KEY, JSON.stringify(window.cloudOrdersCache));
+                    window.isCloudReady = true;
                     if (isAdminUnlocked()) { updateAdminTabCounts(); renderAdminTable(); }
                     syncCustomerUI();
                     syncPaymentVerifyBox();
