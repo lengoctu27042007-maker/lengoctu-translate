@@ -1723,10 +1723,21 @@
         import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
+        // Cấu hình Firebase mặc định của project letuchiengion-pro-translate (tự động kết nối trên mọi thiết bị)
+        const DEFAULT_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyABpNOp91f14dsRFSqPrhuZSu_d6736ZL4",
+            authDomain: "letuchiengion-pro-translate.firebaseapp.com",
+            projectId: "letuchiengion-pro-translate",
+            storageBucket: "letuchiengion-pro-translate.firebasestorage.app",
+            messagingSenderId: "265664826489",
+            appId: "1:265664826489:web:57996df21975371a6a18a8",
+            measurementId: "G-PCJTEJ538N"
+        };
+
         const badge = document.getElementById('fb-status-badge');
         const savedCfg = (() => {
             try { return JSON.parse(localStorage.getItem('lvp_firebase_config') || 'null'); } catch { return null; }
-        })();
+        })() || DEFAULT_FIREBASE_CONFIG;
 
         if (savedCfg && savedCfg.apiKey && savedCfg.projectId) {
             try {
