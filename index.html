@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NCSOC | Lê Ngọc Tú · Phenikaa University</title>
+  <meta name="description" content="NCSOC — Cyber Security Operations Center simulation, designed and developed by Lê Ngọc Tú, IT student at Phenikaa University. All telemetry is synthetic.">
+  <meta name="author" content="Lê Ngọc Tú">
+  <meta name="theme-color" content="#050811">
+  <meta name="color-scheme" content="dark light">a
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 7v8c0 7 5 12 12 15 7-3 12-8 12-15V7z' fill='%23050b14' stroke='%2300a8ff' stroke-width='2'/%3E%3Ccircle cx='16' cy='15' r='4' fill='none' stroke='%2300f0ff' stroke-width='2'/%3E%3C/svg%3E">
+  <!-- Fonts are optional: the stack falls back to system fonts when offline. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/views.css">
+</head>
+<body>
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot-inner">
+      <svg viewBox="0 0 64 64" fill="none" stroke="#00a8ff" stroke-width="2.5"><path d="M32 4 8 14v16c0 14 10 24 24 30 14-6 24-16 24-30V14z"/><circle cx="32" cy="31" r="9" stroke="#00f0ff"/><path d="M32 22v18M23 31h18" stroke="#00f0ff" stroke-width="1.5"/></svg>
+      <b>NCSOC</b><small>INITIALISING SIMULATION…</small>
+      <div class="boot-bar"><i></i></div>
+    </div>
+  </div>
+
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="NCSOC home"><span id="brand-logo"></span>
+        <span class="brand-text"><b>NCSOC</b><small>Cyber Operations · Sim</small></span></a>
+      <div class="creator-rail"><span class="creator-mark">LT</span><span><b>LÊ NGỌC TÚ</b><small>INFORMATION SYSTEMS · CYBERSECURITY · PHENIKAA</small></span></div>
+      <nav class="nav" id="nav"></nav>
+      <div class="side-foot">
+        <p class="sim-note"><b>SIMULATION</b><br>Educational demo. Not an official agency site. No real systems are monitored.</p>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="btn icon ghost menu-btn" id="btn-menu" aria-label="Open menu"><i data-lucide="menu"></i></button>
+        <button class="btn icon ghost collapse-btn" id="btn-collapse" aria-label="Collapse sidebar"><i data-lucide="panel-left"></i></button>
+        <h2 class="page-title" id="page-title">Home</h2>
+        <div class="topbar-signature" title="Designed and developed by Lê Ngọc Tú"><span class="signature-pulse"></span><span>BUILT BY <b>LÊ NGỌC TÚ</b></span></div>
+        <div class="search rel" id="search">
+          <i data-lucide="search"></i>
+          <input id="search-input" type="search" placeholder="Search incidents, alerts, topics…" autocomplete="off" aria-label="Global search">
+          <kbd>/</kbd>
+          <div class="dropdown" id="search-dd"></div>
+        </div>
+        <div class="spacer"></div>
+        <div class="status-pill hide-md" id="top-status"><span class="dot"></span><span id="top-status-text">All systems nominal</span></div>
+        <div class="clock" aria-label="Current time"><b id="clock-time">--:--:--</b><small id="clock-date">UTC</small></div>
+        <div class="rel">
+          <button class="btn icon ghost rel" id="btn-bell" aria-label="Notifications"><i data-lucide="bell"></i><span class="badge-dot" id="bell-count" hidden>0</span></button>
+          <div class="dropdown" id="bell-dd"></div>
+        </div>
+        <button class="btn icon ghost" id="btn-theme" aria-label="Toggle light or dark theme"><i data-lucide="sun-moon"></i></button>
+        <button class="btn icon ghost" id="btn-settings" aria-label="Settings"><i data-lucide="sliders-horizontal"></i></button>
+      </header>
+      <div class="sim-banner" role="note"><i data-lucide="flask-conical"></i><span>DEMO / SIMULATED DATA — synthetic telemetry for learning and presentation. No real network is scanned or attacked.</span></div>
+      <main class="content" id="content"><div class="view is-loading" id="view"></div></main>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <noscript><p style="padding:24px;color:#fff">NCSOC needs JavaScript enabled.</p></noscript>
+
+  <!-- Libraries (vendored, work offline) -->
+  <script src="vendor/chart.umd.js"></script>
+  <script src="vendor/d3.min.js"></script>
+  <script src="vendor/topojson-client.min.js"></script>
+  <script src="vendor/lucide.min.js"></script>
+  <!-- Data -->
+  <script src="data/world.js"></script>
+  <script src="data/seed.js"></script>
+  <script src="data/knowledge.js"></script>
+  <!-- Core -->
+  <script src="js/core/util.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/sim.js"></script>
+  <script src="js/core/charts.js"></script>
+  <!-- Views -->
+  <script src="js/views/home.js"></script>
+  <script src="js/views/dashboard.js"></script>
+  <script src="js/views/map.js"></script>
+  <script src="js/views/intel.js"></script>
+  <script src="js/views/soc.js"></script>
+  <script src="js/views/incidents.js"></script>
+  <script src="js/views/knowledge.js"></script>
+  <script src="js/views/about.js"></script>
+  <!-- App -->
+  <script src="js/app.js"></script>
+</body>
+</html>
