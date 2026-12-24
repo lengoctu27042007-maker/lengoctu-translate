@@ -117,7 +117,7 @@
                 Nền Tảng Dịch Thuật Đa Ngôn Ngữ <span class="bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400 bg-clip-text text-transparent">Thế Hệ Mới</span>
             </h1>
             <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
-                Dịch nhanh 10+ ngôn ngữ toàn cầu, đa nguồn tự động dự phòng (Google GTX → MyMemory → Lingva), tốc độ đệm &lt;0.5ms, dịch ảnh AI &amp; 9 gói cước tính ký tự theo ngày từ 9.000đ.
+                Dịch nhanh 10+ ngôn ngữ toàn cầu, đa nguồn tự động dự phòng (Google GTX → Clients5 → MyMemory → Lingva), tốc độ đệm &lt;0.2ms, dịch ảnh AI &amp; 9 gói cước tính ký tự theo ngày từ 9.000đ.
             </p>
 
             <!-- Prominent Top Account Onboarding Card -->
@@ -145,7 +145,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <h2 class="font-display text-xl font-bold text-white">Studio Dịch Thuật Thông Minh</h2>
-                        <p class="text-xs text-slate-400">Siêu tốc &lt;0.5ms với Cache, cắt đoạn an toàn 450 ký tự, dự phòng 3 nguồn API chống nghẽn khi dịch bài dài.</p>
+                        <p class="text-xs text-slate-400">Siêu tốc &lt;0.2ms với Cache 2 tầng, chạy song song 3 luồng &amp; 4 nguồn API dự phòng.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 text-xs">
                         <span id="studio-plan-badge" class="px-2.5 py-1 rounded-full bg-slate-800 border border-white/10 text-slate-300 font-semibold">Chưa kích hoạt gói</span>
@@ -456,7 +456,7 @@
                                 <th class="py-2 pr-3">SĐT</th>
                                 <th class="py-2 pr-3">Email</th>
                                 <th class="py-2 pr-3">Ngày Tạo</th>
-                                <th class="py-2 text-right">Trạng Thái</th>
+                                <th class="py-2 text-right">Thao Tác</th>
                             </tr>
                         </thead>
                         <tbody id="admin-users-tbody" class="divide-y divide-white/5"></tbody>
@@ -523,7 +523,7 @@
 
     <!-- Customer Auth Modal -->
     <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="glass rounded-3xl w-full max-w-md p-6 space-y-4 relative border border-cyan-400/25">
+        <div class="glass rounded-3xl w-full max-w-md p-6 space-y-4 relative border border-cyan-400/25 max-h-[92vh] overflow-y-auto">
             <button id="close-auth-btn" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 text-sm">✕</button>
 
             <div id="auth-profile-view" class="hidden space-y-4">
@@ -534,6 +534,16 @@
                     <div class="flex justify-between"><span class="text-slate-400">Email:</span><strong id="prof-email" class="text-cyan-300"></strong></div>
                     <div class="flex justify-between"><span class="text-slate-400">Gói hiện tại:</span><strong id="prof-plan" class="text-emerald-300"></strong></div>
                 </div>
+
+                <!-- Form Đổi mật khẩu cho khách hàng -->
+                <form id="change-password-form" class="rounded-2xl bg-slate-950/60 border border-cyan-400/20 p-4 space-y-2.5">
+                    <div class="text-xs font-bold text-cyan-300">🔐 Đổi Mật Khẩu</div>
+                    <input id="cp-old-pass" type="password" required placeholder="Mật khẩu hiện tại" class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2 text-xs text-white focus:outline-none focus:border-cyan-400" />
+                    <input id="cp-new-pass" type="password" required minlength="4" placeholder="Mật khẩu mới (tối thiểu 4 ký tự)" class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2 text-xs text-white focus:outline-none focus:border-cyan-400" />
+                    <input id="cp-confirm-pass" type="password" required minlength="4" placeholder="Nhập lại mật khẩu mới" class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2 text-xs text-white focus:outline-none focus:border-cyan-400" />
+                    <button type="submit" class="w-full py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/30 text-cyan-200 font-bold text-xs transition">Cập nhật mật khẩu</button>
+                </form>
+
                 <button id="customer-logout-btn" type="button" class="w-full py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 font-bold text-xs transition">Đăng xuất tài khoản</button>
             </div>
 
@@ -699,7 +709,7 @@
         })();
 
         // ============================================================
-        // 3. STUDIO DỊCH THUẬT (ĐA NGUỒN + CẮT ĐOẠN 450 KÝ TỰ + CHỐNG CACHE SAI)
+        // 3. STUDIO DỊCH THUẬT (CACHE 2 TẦNG + 3 LUỒNG + 4 NGUỒN DỰ PHÒNG)
         // ============================================================
         const srcLangEl = document.getElementById('src-lang');
         const dstLangEl = document.getElementById('dst-lang');
@@ -719,7 +729,6 @@
         const PERSIST_CACHE_KEY = 'lvp_persistent_trans_cache_v1';
         const chunkCache = new Map();
 
-        // Nạp cache bền vững từ localStorage để tải lại trang vẫn dịch <0.2ms
         try {
             const savedCache = JSON.parse(localStorage.getItem(PERSIST_CACHE_KEY) || '[]');
             if (Array.isArray(savedCache)) {
@@ -813,9 +822,7 @@
             const dstBase = dst.split('-')[0];
             let lastErr = '';
 
-            // Thử 2 vòng với độ trễ backoff nhẹ để triệt tiêu lỗi nghẽn tạm thời
             for (let attempt = 0; attempt < 2; attempt++) {
-                // Nguồn 1: Google GTX (hỗ trợ tốt 1400+ ký tự/đoạn)
                 try {
                     const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(src)}&tl=${encodeURIComponent(dst)}&dt=t&q=${encodeURIComponent(chunk)}`;
                     const res = await fetchWithTimeout(url, 9000);
@@ -827,7 +834,6 @@
                     }
                 } catch (e) { lastErr = 'GTX: ' + (e?.message || e); }
 
-                // Nguồn 2: Clients5 Google (tốc độ cao, ít bị CORS)
                 try {
                     const url = `https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=${encodeURIComponent(src)}&tl=${encodeURIComponent(dst)}&q=${encodeURIComponent(chunk)}`;
                     const res = await fetchWithTimeout(url, 9000);
@@ -839,7 +845,6 @@
                     }
                 } catch (e) { lastErr = 'G5: ' + (e?.message || e); }
 
-                // Nguồn 3: MyMemory API (chỉ gọi khi đoạn <= 480 ký tự)
                 if (chunk.length <= 480) {
                     try {
                         const pair = `${src}|${dst}`;
@@ -854,7 +859,6 @@
                     } catch (e) { lastErr = 'MyMemory: ' + (e?.message || e); }
                 }
 
-                // Nguồn 4: Lingva Translate
                 try {
                     const url = `https://lingva.ml/api/v1/${encodeURIComponent(srcBase)}/${encodeURIComponent(dstBase)}/${encodeURIComponent(chunk)}`;
                     const res = await fetchWithTimeout(url, 9000);
@@ -906,7 +910,6 @@
                 return;
             }
 
-            // Ưu tiên Gemini AI nếu đã cấu hình Gemini API Key (dịch văn bản dài 1 lần cực nhanh, không bị CORS/429)
             const geminiKey = (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
             if (geminiKey) {
                 try {
@@ -949,7 +952,7 @@
                 let failedChunks = 0;
                 let completedChunks = 0;
                 let lastErrMsg = '';
-                const CONCURRENCY = 3; // Chạy song song 3 luồng ổn định (nhanh gấp 3 lần mà không bị HTTP 429)
+                const CONCURRENCY = 3;
 
                 let cursor = 0;
                 async function worker() {
@@ -976,7 +979,6 @@
                 dstTextEl.value = finalResult;
                 const ms = (performance.now() - t0).toFixed(0);
 
-                // Chỉ lưu Cache bền vững & trừ ký tự khi dịch thành công 100%
                 if (failedChunks === 0) {
                     persistTranslationCache(cacheKey, finalResult);
                     if (active) {
@@ -1301,7 +1303,7 @@
         }
 
         // ============================================================
-        // 6. TÀI KHOẢN KHÁCH HÀNG & DATABASE ĐƠN HÀNG
+        // 6. TÀI KHOẢN KHÁCH HÀNG, ĐỔI MẬT KHẨU & DATABASE ĐƠN HÀNG
         // ============================================================
         window.cloudUsersCache = [];
         window.cloudOrdersCache = [];
@@ -1488,6 +1490,36 @@
             showToast(`Xin chào ${user.name}!`);
         });
 
+        // Xử lý Đổi mật khẩu khách hàng
+        document.getElementById('change-password-form')?.addEventListener('submit', e => {
+            e.preventDefault();
+            const user = getCurrentUser();
+            if (!user) return showToast('Vui lòng đăng nhập trước!', 'error');
+            const oldPass = document.getElementById('cp-old-pass').value;
+            const newPass = document.getElementById('cp-new-pass').value;
+            const confirmPass = document.getElementById('cp-confirm-pass').value;
+
+            const oldHash = hashPassword(oldPass);
+            if (user.passwordHash && user.passwordHash !== oldHash) {
+                return showToast('Mật khẩu hiện tại không đúng!', 'error');
+            }
+            if (newPass.length < 4) {
+                return showToast('Mật khẩu mới phải có tối thiểu 4 ký tự!', 'error');
+            }
+            if (newPass !== confirmPass) {
+                return showToast('Mật khẩu mới nhập lại không khớp!', 'error');
+            }
+
+            const newHash = hashPassword(newPass);
+            const updatedUsers = loadUsers().map(u =>
+                u.uid === user.uid || u.email === user.email ? { ...u, passwordHash: newHash } : u
+            );
+            window.cloudUsersCache = updatedUsers;
+            saveUsers(updatedUsers);
+            e.target.reset();
+            showToast('✅ Đã đổi mật khẩu thành công!');
+        });
+
         document.getElementById('customer-logout-btn').addEventListener('click', () => {
             sessionStorage.removeItem(CURRENT_USER_KEY);
             syncCustomerUI();
@@ -1637,11 +1669,36 @@
                     <td class="py-2.5 pr-3 text-slate-300">${u.phone || '-'}</td>
                     <td class="py-2.5 pr-3 text-cyan-200">${u.email}</td>
                     <td class="py-2.5 pr-3 text-slate-400">${u.createdAt || '-'}</td>
-                    <td class="py-2.5 text-right"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300">${u.status}</span></td>
+                    <td class="py-2.5 text-right whitespace-nowrap space-x-1.5">
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300">${u.status}</span>
+                        <button type="button" onclick="deleteUser('${u.uid}')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 text-rose-300 font-semibold text-[11px] transition">🗑️ Xóa</button>
+                    </td>
                 </tr>
             `).join('') : `<tr><td colspan="6" class="py-6 text-center text-slate-400">Chưa có tài khoản khách hàng nào trong Database.</td></tr>`;
         }
         window.renderAdminUsersTable = renderAdminUsersTable;
+
+        window.deleteUser = async function(uid) {
+            if (!uid) return;
+            const currentList = loadUsers();
+            const target = currentList.find(u => u.uid === uid);
+            const nextList = currentList.filter(u => u.uid !== uid);
+            window.cloudUsersCache = nextList;
+            localStorage.setItem(USERS_KEY, JSON.stringify(nextList));
+
+            if (target && (sessionStorage.getItem(CURRENT_USER_KEY) || '').toLowerCase() === (target.email || '').toLowerCase()) {
+                sessionStorage.removeItem(CURRENT_USER_KEY);
+            }
+            if (window.isCloudReady && window.cloudSyncAPI?.deleteUserDoc) {
+                await window.cloudSyncAPI.deleteUserDoc(uid);
+            }
+
+            renderAdminUsersTable();
+            renderAdminTable();
+            syncCustomerUI();
+            syncPaymentVerifyBox();
+            showToast(`🗑️ Đã xóa tài khoản ${target?.email || uid}!`, 'info');
+        };
 
         function renderAdminTable() {
             const q = (document.getElementById('admin-search').value || '').toLowerCase();
@@ -1790,7 +1847,6 @@
             };
             const lv = levelLabels[level] || 'Mọi cấp bậc';
 
-            // 1. Tính nhanh phép toán đơn giản
             const mathMatch = q.match(/([0-9]+(?:\.[0-9]+)?\s*[+\-*/()]\s*[0-9.\s+\-*/()]+)/);
             if (mathMatch && /^[0-9+\-*/().\s]+$/.test(mathMatch[1])) {
                 try {
@@ -1802,13 +1858,11 @@
                 } catch {}
             }
 
-            // 2. Hỏi giờ / ngày
             if (q.includes('mấy giờ') || q.includes('ngày mấy') || q.includes('hôm nay')) {
                 const now = new Date();
                 return `🕒 Bây giờ là **${now.toLocaleTimeString('vi-VN')}** ngày **${now.toLocaleDateString('vi-VN')}** nha!`;
             }
 
-            // 3. Chào hỏi & Xã giao tự nhiên
             if (/^(chào|hello|hi|hey|alo|ê|ơi)\b/.test(q)) {
                 return `Chào bạn nha! 😊 Mình là **Trợ lý AI LETUCHIENGION PRO**. Hôm nay bạn muốn mình dịch giúp câu gì, hỏi ngữ pháp tiếng Anh hay chỉ tám chuyện một chút cho đỡ căng thẳng?`;
             }
@@ -1816,12 +1870,10 @@
                 return `Không có gì đâu bạn! Cần dịch bài dài, hỏi từ vựng hay tư vấn gói cước cứ ới mình nhé! 🚀`;
             }
 
-            // 4. Hỏi giá gói cước & thanh toán QR
             if (q.includes('giá') || q.includes('gói') || q.includes('thanh toán') || q.includes('qr') || q.includes('vip')) {
                 return `💳 **Bảng 9 Gói Cước (Tất cả đều tính ký tự theo ngày):**\n• **9k (Khởi Đầu):** 15.000/ngày\n• **19k (Cơ Bản):** 40.000/ngày\n• **39k (Sinh Viên):** 100.000/ngày\n• **59k (Tiêu Chuẩn):** 200.000/ngày\n• **99k (Chuyên Nghiệp):** 500.000/ngày\n• **199k (Doanh Nghiệp):** 3.000.000/ngày + AI\n• **299k (Cao Cấp):** 5.000.000/ngày + AI\n• **399k (Siêu Cấp):** 6.000.000/ngày + AI\n• **499k (VIP):** 20.000.000/ngày + API + AI\n\nThanh toán qua **VietQR BIDV ('8828255483' - LE NGOC TU)** ngay ở mục Đăng Ký Gói phía dưới nha!`;
             }
 
-            // 5. Ngữ pháp & Từ vựng
             if (q.includes('12 thì') || q.includes('tenses') || q.includes('thì tiếng anh')) {
                 return `📘 **Tóm tắt 12 thì Tiếng Anh (${lv}):**\n1. **Hiện tại đơn:** S + V(s/es) — thói quen, sự thật.\n2. **Hiện tại tiếp diễn:** S + am/is/are + V-ing — đang xảy ra.\n3. **Hiện tại hoàn thành:** S + have/has + V3/ed.\n4. **Quá khứ đơn:** S + V2/ed.\n5. **Tương lai đơn:** S + will + V.\n*(Mẹo: Tiếp diễn luôn có V-ing, Hoàn thành luôn có have/has/had + V3/ed!)*`;
             }
@@ -1839,7 +1891,6 @@
         }
 
         async function askTutorAI(question, level, topic, lang) {
-            // Dịch nhanh ngay trong khung chat nếu người dùng gõ "dịch <nội dung> sang tiếng ..."
             const transMatch = question.match(/^dịch\s+(.+?)\s+sang\s+(?:tiếng\s+)?(anh|việt|nhật|hàn|trung|pháp|đức)/i);
             if (transMatch) {
                 const textToTrans = transMatch[1].trim();
@@ -1970,7 +2021,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const USERS_KEY = 'lvp_users_db';
         const DB_KEY = 'lvp_orders_db';
@@ -2012,6 +2063,10 @@
                             if (!o || !o.id) continue;
                             try { await setDoc(doc(ordersCol, o.id), o, { merge: true }); } catch (e) { console.error(e); }
                         }
+                    },
+                    async deleteUserDoc(uid) {
+                        if (!uid) return;
+                        try { await deleteDoc(doc(usersCol, uid)); } catch (e) { console.error('Lỗi xóa user Cloud:', e); }
                     }
                 };
                 window.cloudSyncAPI = syncAPI;
