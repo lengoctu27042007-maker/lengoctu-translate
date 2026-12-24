@@ -12,17 +12,21 @@
         :root { color-scheme: dark; }
         body {
             font-family: 'Inter', sans-serif;
-            background: #040712;
-            color: #e2e8f0;
+            background: radial-gradient(circle at top center, #2a070b 0%, #0d0407 52%, #050205 100%);
+            color: #fef3c7;
             overflow-x: hidden;
         }
         .font-display { font-family: 'Space Grotesk', sans-serif; }
         .glass {
-            background: rgba(15, 23, 42, 0.65);
+            background: rgba(34, 9, 14, 0.72);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(251, 191, 36, 0.25);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+        }
+        @keyframes spinSlow {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
         }
         .watermark-layer {
             position: fixed;
@@ -32,7 +36,7 @@
             pointer-events: none;
             z-index: 1;
             transform: rotate(-28deg);
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='220'%3E%3Ctext x='20' y='110' fill='rgba(56,189,248,0.065)' font-family='Inter,sans-serif' font-size='14' font-weight='700' letter-spacing='1'%3E%C2%A9 L%C3%8A NG%E1%BB%8CC T%C3%9A | CNTT PHENIKAA | B%E1%BA%A2N QUY%E1%BB%80N S%C3%81NG T%E1%BA%A0O%3C/text%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='220'%3E%3Ctext x='20' y='110' fill='rgba(251,191,36,0.06)' font-family='Inter,sans-serif' font-size='13' font-weight='700' letter-spacing='1'%3E%C2%A9 L%C3%8A NG%E1%BB%8CC T%C3%9A | CON R%E1%BB%92NG CH%C3%81U TI%C3%8AN | CNTT PHENIKAA%3C/text%3E%3C/svg%3E");
         }
         #bg-canvas {
             position: fixed;
@@ -44,29 +48,161 @@
         }
         .aurora {
             position: fixed;
-            inset: 0;
+            inset: -20%;
+            width: 140%;
+            height: 140%;
             z-index: 0;
             pointer-events: none;
             background:
-                radial-gradient(600px circle at 15% 15%, rgba(6, 182, 212, 0.16), transparent 60%),
-                radial-gradient(650px circle at 85% 20%, rgba(99, 102, 241, 0.18), transparent 60%),
-                radial-gradient(500px circle at 50% 90%, rgba(16, 185, 129, 0.12), transparent 60%);
+                radial-gradient(680px circle at 18% 18%, rgba(220, 38, 38, 0.34), transparent 58%),
+                radial-gradient(660px circle at 82% 20%, rgba(245, 158, 11, 0.30), transparent 58%),
+                radial-gradient(600px circle at 50% 85%, rgba(185, 28, 28, 0.28), transparent 60%),
+                radial-gradient(480px circle at 70% 60%, rgba(251, 191, 36, 0.16), transparent 60%);
+            animation: auroraFlow8K 18s ease-in-out infinite alternate;
+            will-change: transform, opacity;
+        }
+        @keyframes auroraFlow8K {
+            0% { transform: translate3d(-4%, -3%, 0) scale(1); opacity: 0.85; }
+            50% { transform: translate3d(4%, 3%, 0) scale(1.08); opacity: 1; }
+            100% { transform: translate3d(-2%, 5%, 0) scale(1.03); opacity: 0.9; }
         }
         .tilt-card {
             transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
         .tilt-card:hover {
             transform: translateY(-4px);
-            border-color: rgba(34, 211, 238, 0.45);
-            box-shadow: 0 24px 60px rgba(6, 182, 212, 0.18);
+            border-color: rgba(251, 191, 36, 0.65);
+            box-shadow: 0 24px 60px rgba(220, 38, 38, 0.24);
+        }
+        /* Nền chuyển động điện ảnh 8K trực tiếp từ 4 ảnh thật */
+        #cinematic-bg {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        #cinematic-bg .cine-layer {
+            position: absolute;
+            inset: -6%;
+            width: 112%;
+            height: 112%;
+            object-fit: cover;
+            opacity: 0;
+            filter: saturate(1.25) contrast(1.12) brightness(0.88);
+            animation: cineSlide8K 24s ease-in-out infinite;
+            will-change: transform, opacity;
+            mix-blend-mode: lighten;
+        }
+        #cinematic-bg .cine-layer.drum-spin {
+            inset: auto;
+            top: 50%;
+            left: 50%;
+            width: min(980px, 145vw);
+            height: min(980px, 145vw);
+            border-radius: 9999px;
+            object-fit: cover;
+            transform: translate(-50%, -50%);
+            filter: sepia(0.8) hue-rotate(-10deg) saturate(2.1) brightness(1.05);
+            mix-blend-mode: screen;
+            animation: drumCine8K 24s ease-in-out infinite, spinSlow 65s linear infinite;
+        }
+        @keyframes drumCine8K {
+            0% { opacity: 0; }
+            8% { opacity: 0.42; }
+            24% { opacity: 0.36; }
+            34% { opacity: 0; }
+            100% { opacity: 0; }
+        }
+        #cinematic-bg .cine-layer:nth-child(1) { animation-delay: 0s; }
+        #cinematic-bg .cine-layer:nth-child(2) { animation-delay: 6s; }
+        #cinematic-bg .cine-layer:nth-child(3) { animation-delay: 12s, 0s; }
+        #cinematic-bg .cine-layer:nth-child(4) { animation-delay: 18s; }
+        @keyframes cineSlide8K {
+            0% { opacity: 0; transform: scale(1.0) translate3d(-1.5%, 0.5%, 0); }
+            8% { opacity: 0.85; }
+            24% { opacity: 0.78; transform: scale(1.08) translate3d(1.5%, -1%, 0); }
+            34% { opacity: 0; transform: scale(1.12) translate3d(2.5%, -1.5%, 0); }
+            100% { opacity: 0; }
+        }
+        #cinematic-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at center, rgba(20, 4, 8, 0.14) 0%, rgba(8, 2, 4, 0.72) 100%),
+                linear-gradient(to bottom, rgba(12, 3, 6, 0.55) 0%, transparent 18%, transparent 82%, rgba(10, 2, 5, 0.8) 100%);
+        }
+        .dragon-aura-wave {
+            position: fixed;
+            inset: -10%;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse 60% 24% at 50% 18%, rgba(251, 191, 36, 0.22), transparent 70%),
+                radial-gradient(ellipse 55% 22% at 50% 82%, rgba(220, 38, 38, 0.25), transparent 70%);
+            animation: dragonWave 9s ease-in-out infinite alternate;
+        }
+        @keyframes dragonWave {
+            0% { transform: scale(1) translateY(-1.5%); opacity: 0.7; }
+            100% { transform: scale(1.06) translateY(1.5%); opacity: 1; }
+        }
+        /* Thanh bản quyền tác giả tối giản, sang trọng (Minimal Gold Glass) */
+        .copyright-topbar {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(90deg, rgba(12, 4, 7, 0.65) 0%, rgba(28, 10, 14, 0.75) 50%, rgba(12, 4, 7, 0.65) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(253, 224, 71, 0.16);
+        }
+        .copyright-topbar::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -30%;
+            width: 30%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(253, 224, 71, 0.75), transparent);
+            animation: topbarGoldLine 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes topbarGoldLine {
+            0% { left: -30%; }
+            100% { left: 100%; }
         }
     </style>
 </head>
 <body class="min-h-screen relative">
-    <!-- Background Layers -->
+    <!-- Background Layers: Dùng trực tiếp 4 ảnh thật của bạn + nền ánh sáng đỏ-vàng sạch sẽ -->
+    <div id="cinematic-bg" aria-hidden="true">
+        <img src="vua hùng_4.jpg" alt="Vua Hùng" class="cine-layer" />
+        <img src="rồng_4.jpg" alt="Rồng Việt Nam" class="cine-layer" />
+        <img src="trống đồng_4.jpg" alt="Trống đồng Đông Sơn" class="cine-layer drum-spin" />
+        <img src="cờ vn_4.jpg" alt="Cờ Việt Nam" class="cine-layer" />
+    </div>
+    <div id="cinematic-overlay" aria-hidden="true"></div>
+    <div class="dragon-aura-wave" aria-hidden="true"></div>
     <canvas id="bg-canvas"></canvas>
     <div class="aurora"></div>
     <div class="watermark-layer" aria-hidden="true"></div>
+
+    <!-- Top Copyright Banner (Tối giản, sang trọng) -->
+    <div class="copyright-topbar relative z-40 w-full px-4 py-2.5 text-center">
+        <div class="relative z-10 max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[11px] tracking-wide">
+            <span class="px-2 py-0.5 rounded-full bg-amber-400/10 border border-amber-300/25 text-amber-200 font-semibold text-[10px] tracking-wider uppercase">
+                © 2026 Lê Ngọc Tú
+            </span>
+            <span class="text-amber-100/80 font-normal">LETUCHIENGION PRO</span>
+            <span class="text-amber-400/35">•</span>
+            <span class="text-slate-300/85 font-normal">Học viên An ninh mạng &amp; Hệ thống thông tin — Trường CNTT, ĐH Phenikaa</span>
+            <span class="hidden sm:inline text-amber-400/35">•</span>
+            <span class="hidden sm:inline text-amber-300/80 text-[10px] tracking-[0.14em] uppercase font-medium">All Rights Reserved</span>
+        </div>
+    </div>
 
     <!-- Main Wrapper -->
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
@@ -109,12 +245,11 @@
 
         <!-- Hero Section -->
         <section id="top" class="pt-10 pb-8 text-center space-y-4">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass text-[11px] font-semibold text-cyan-300 border border-cyan-400/25">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                Bản quyền sáng tạo &amp; sáng chế: Lê Ngọc Tú — Học viên An ninh mạng &amp; Hệ thống thông tin, Trường CNTT Phenikaa
+            <div class="inline-flex items-center px-3.5 py-1 rounded-full bg-amber-400/10 border border-amber-300/25 text-amber-200 text-[11px] font-medium tracking-wide backdrop-blur-md">
+                © 2026 LETUCHIENGION PRO — Nghiên cứu &amp; phát triển bởi Lê Ngọc Tú (CNTT Phenikaa)
             </div>
             <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white max-w-4xl mx-auto leading-tight">
-                Nền Tảng Dịch Thuật Đa Ngôn Ngữ <span class="bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400 bg-clip-text text-transparent">Thế Hệ Mới</span>
+                Nền Tảng Dịch Thuật <span class="bg-gradient-to-r from-amber-300 via-yellow-400 to-red-400 bg-clip-text text-transparent">Trí Tuệ Việt</span> Vươn Tầm Thế Giới
             </h1>
             <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
                 Dịch nhanh 10+ ngôn ngữ toàn cầu, đa nguồn tự động dự phòng (Google GTX → Clients5 → MyMemory → Lingva), tốc độ đệm &lt;0.2ms, dịch ảnh AI &amp; 9 gói cước tính ký tự theo ngày từ 9.000đ.
@@ -411,6 +546,8 @@
                     <div class="flex flex-wrap gap-2">
                         <button id="ejs-save-btn" type="button" class="px-4 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">💾 Lưu &amp; Bật Gmail Tự Động</button>
                         <button id="ejs-test-btn" type="button" class="px-4 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 font-semibold text-xs transition">🧪 Gửi Email Test</button>
+                        <button id="ejs-promo-all-btn" type="button" class="px-4 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 font-semibold text-xs transition">📣 Gửi Gmail Quảng Cáo Gói</button>
+                        <button id="ejs-expire-check-btn" type="button" class="px-4 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 text-rose-300 font-semibold text-xs transition">⏰ Nhắc Gia Hạn/Hết Hạn</button>
                     </div>
                 </div>
 
@@ -467,8 +604,8 @@
 
         <!-- Footer -->
         <footer class="text-center text-xs text-slate-400 space-y-1 pt-6 border-t border-white/10">
-            <p class="font-semibold text-slate-200">© Bản quyền sáng tạo &amp; sáng chế: Lê Ngọc Tú</p>
-            <p>Học viên An ninh mạng &amp; Học viên Hệ thống thông tin — Trường CNTT Phenikaa, Đại học Phenikaa</p>
+            <p class="font-semibold text-slate-200">© 2026 LETUCHIENGION PRO — Nghiên cứu &amp; phát triển bởi Lê Ngọc Tú</p>
+            <p>Học viên An ninh mạng &amp; Hệ thống thông tin — Trường CNTT, Đại học Phenikaa • Bảo lưu mọi quyền sở hữu trí tuệ</p>
             <p>Ngân hàng hỗ trợ: BIDV (CN Thành Vinh) • STK: <span class="text-cyan-300 font-mono">8828255483</span> • Chủ TK: <span class="text-white">LE NGOC TU</span></p>
         </footer>
     </div>
@@ -557,14 +694,15 @@
                     <input id="login-email" type="email" required placeholder="Email đăng nhập" class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-400" />
                     <input id="login-password" type="password" required placeholder="Mật khẩu" class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-400" />
                     <button type="submit" class="w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition">Đăng Nhập</button>
+                    <button id="forgot-password-btn" type="button" class="w-full text-[11px] text-amber-300 hover:text-amber-200 underline transition">Quên mật khẩu? Cấp lại qua Gmail tự động</button>
                 </form>
 
                 <form id="customer-register-form" class="hidden space-y-3">
-                    <input id="cust-reg-name" type="text" required placeholder="Họ và tên đầy đủ" class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400" />
+                    <input id="cust-reg-name" type="text" required placeholder="Họ và tên" class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400" />
                     <input id="cust-reg-phone" type="tel" required placeholder="Số điện thoại" class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400" />
                     <input id="cust-reg-email" type="email" required placeholder="Email (Gmail nhận thông báo)" class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400" />
                     <input id="cust-reg-password" type="password" required minlength="4" placeholder="Mật khẩu (tối thiểu 4 ký tự)" class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400" />
-                    <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">Tạo Tài Khoản</button>
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">✨ Tạo Tài Khoản Miễn Phí</button>
                 </form>
             </div>
         </div>
@@ -572,21 +710,47 @@
 
     <script>
         // ============================================================
-        // 1. CẤU HÌNH HỆ THỐNG & 9 GÓI CƯỚC THEO NGÀY
+        // 1. CẤU HÌNH HỆ THỐNG & TIỆN ÍCH CƠ BẢN
         // ============================================================
-        const ADMIN_PASS = 'LNT@2026';
-        const DB_KEY = 'lvp_orders_db';
         const USERS_KEY = 'lvp_users_db';
-        const CURRENT_USER_KEY = 'lvp_current_user_session';
-        const EMAIL_LOG_KEY = 'lvp_sent_emails_log';
+        const DB_KEY = 'lvp_orders_db';
+        const CURRENT_USER_KEY = 'lvp_current_user_email';
         const ADMIN_SESSION_KEY = 'lvp_admin_unlocked';
+        const ADMIN_PASS = 'LNT@2026';
+        const EMAIL_LOG_KEY = 'lvp_email_logs';
         const EMAILJS_STORAGE_KEY = 'lvp_emailjs_config';
         const FB_CONFIG_KEY = 'lvp_firebase_config';
         const GEMINI_KEY_STORAGE = 'lvp_gemini_api_key';
         const OPENAI_KEY_STORAGE = 'lvp_openai_api_key';
         const CLAUDE_KEY_STORAGE = 'lvp_claude_api_key';
-        const TUTOR_PROVIDER_STORAGE = 'lvp_tutor_provider';
-        const TUTOR_HISTORY_KEY = 'lvp_tutor_chat_history';
+
+        let toastTimer;
+        function showToast(msg, type = 'success') {
+            const el = document.getElementById('toast');
+            if (!el) return;
+            el.textContent = msg;
+            el.className = 'fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl glass text-sm text-white shadow-2xl border ' +
+                (type === 'error' ? 'border-rose-400/60 bg-rose-950/80' : type === 'info' ? 'border-amber-400/60 bg-amber-950/80' : 'border-emerald-400/60 bg-emerald-950/80');
+            el.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add('hidden'), 3800);
+        }
+
+        function copyText(text, successMsg = 'Đã sao chép!') {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch {
+                showToast('Không thể sao chép tự động.', 'error');
+            }
+            document.body.removeChild(ta);
+        }
 
         function getGeminiEndpoint() {
             const key = (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
@@ -599,13 +763,18 @@
             } catch { return null; }
         }
         function getEmailJSConfig() {
+            const DEFAULT_EMAILJS = {
+                serviceId: 'service_cjlt3ff',
+                templateId: 'template_9prnskn',
+                publicKey: 'Jjf2weB_9qu-qHrmD'
+            };
             try {
                 const saved = JSON.parse(localStorage.getItem(EMAILJS_STORAGE_KEY) || 'null');
                 if (saved && saved.serviceId && saved.templateId && saved.publicKey) {
                     return { enabled: true, ...saved };
                 }
             } catch {}
-            return { enabled: false, serviceId: '', templateId: '', publicKey: '' };
+            return { enabled: true, ...DEFAULT_EMAILJS };
         }
 
         const PLANS = [
@@ -633,69 +802,64 @@
             { code: 'th', name: 'Tiếng Thái (ไทย)' }
         ];
 
-        // ============================================================
-        // 2. TIỆN ÍCH CHUNG & NỀN HẠT 4D
-        // ============================================================
-        let toastTimer;
-        function showToast(msg, type = 'success') {
-            const el = document.getElementById('toast');
-            if (!el) return;
-            el.textContent = msg;
-            el.className = `fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl glass text-sm text-white shadow-2xl border ${
-                type === 'error' ? 'border-rose-400/50' : type === 'info' ? 'border-amber-400/50' : 'border-cyan-400/50'
-            }`;
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => el.classList.add('hidden'), 3500);
-        }
-
-        window.copyText = function(text, msg = 'Đã sao chép!') {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-            showToast(msg);
-        };
-
-        function stripVietnamese(str = '') {
-            return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase();
-        }
-
-        // Canvas Background Animation
+        // Canvas Background Animation (Golden Embers + Network)
         (function initCanvas() {
             const canvas = document.getElementById('bg-canvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
-            let w, h, pts = [];
+            let w, h, pts = [], embers = [];
             function resize() {
                 w = canvas.width = window.innerWidth;
                 h = canvas.height = window.innerHeight;
-                pts = Array.from({ length: Math.min(60, Math.floor(w / 22)) }, () => ({
+                pts = Array.from({ length: Math.min(65, Math.floor(w / 20)) }, () => ({
                     x: Math.random() * w,
                     y: Math.random() * h,
-                    vx: (Math.random() - 0.5) * 0.4,
-                    vy: (Math.random() - 0.5) * 0.4
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: (Math.random() - 0.5) * 0.45
+                }));
+                embers = Array.from({ length: Math.min(55, Math.floor(w / 24)) }, () => ({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    r: Math.random() * 2.4 + 0.8,
+                    vy: -(Math.random() * 0.7 + 0.25),
+                    vx: (Math.random() - 0.5) * 0.35,
+                    alpha: Math.random() * 0.7 + 0.25,
+                    hue: Math.random() > 0.35 ? 42 : 8
                 }));
             }
             window.addEventListener('resize', resize);
             resize();
             function tick() {
                 ctx.clearRect(0, 0, w, h);
+                for (let i = 0; i < embers.length; i++) {
+                    const e = embers[i];
+                    e.x += e.vx;
+                    e.y += e.vy;
+                    if (e.y < -10) { e.y = h + 10; e.x = Math.random() * w; }
+                    if (e.x < -10) e.x = w + 10;
+                    if (e.x > w + 10) e.x = -10;
+                    const grad = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, e.r * 3.5);
+                    grad.addColorStop(0, `hsla(${e.hue}, 95%, 65%, ${e.alpha})`);
+                    grad.addColorStop(1, `hsla(${e.hue}, 95%, 50%, 0)`);
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(e.x, e.y, e.r * 3.5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
                 for (let i = 0; i < pts.length; i++) {
                     const p = pts[i];
                     p.x += p.vx; p.y += p.vy;
                     if (p.x < 0 || p.x > w) p.vx *= -1;
                     if (p.y < 0 || p.y > h) p.vy *= -1;
-                    ctx.fillStyle = 'rgba(56,189,248,0.65)';
+                    ctx.fillStyle = 'rgba(251,191,36,0.72)';
                     ctx.beginPath();
-                    ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2);
+                    ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2);
                     ctx.fill();
                     for (let j = i + 1; j < pts.length; j++) {
                         const q = pts[j];
                         const dist = Math.hypot(p.x - q.x, p.y - q.y);
-                        if (dist < 130) {
-                            ctx.strokeStyle = `rgba(99,102,241,${0.18 * (1 - dist / 130)})`;
+                        if (dist < 135) {
+                            ctx.strokeStyle = `rgba(245,158,11,${0.2 * (1 - dist / 135)})`;
                             ctx.beginPath();
                             ctx.moveTo(p.x, p.y);
                             ctx.lineTo(q.x, q.y);
@@ -709,7 +873,7 @@
         })();
 
         // ============================================================
-        // 3. STUDIO DỊCH THUẬT (CACHE 2 TẦNG + 3 LUỒNG + 4 NGUỒN DỰ PHÒNG)
+        // 3. STUDIO DỊCH THUẬT ĐA LUỒNG & ĐA NGUỒN
         // ============================================================
         const srcLangEl = document.getElementById('src-lang');
         const dstLangEl = document.getElementById('dst-lang');
@@ -1182,6 +1346,18 @@
             return PLANS.find(p => p.id === regPlanSelect.value) || PLANS[0];
         }
 
+        function stripVietnamese(str = '') {
+            return String(str)
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/đ/g, 'd')
+                .replace(/Đ/g, 'D')
+                .replace(/[^a-zA-Z0-9\s]/g, '')
+                .replace(/\s+/g, ' ')
+                .trim()
+                .toUpperCase();
+        }
+
         function buildMemo() {
             const p = getSelectedPlan();
             const name = stripVietnamese(document.getElementById('reg-name').value.trim() || 'KHACH HANG');
@@ -1220,9 +1396,9 @@
             const tInput = document.getElementById('ejs-template');
             const pInput = document.getElementById('ejs-public');
             if (!badge) return;
-            if (sInput) sInput.value = cfg.serviceId || '';
-            if (tInput) tInput.value = cfg.templateId || '';
-            if (pInput) pInput.value = cfg.publicKey || '';
+            if (sInput) sInput.value = cfg.serviceId || 'service_cjlt3ff';
+            if (tInput) tInput.value = cfg.templateId || 'template_9prnskn';
+            if (pInput) pInput.value = cfg.publicKey || 'Jjf2weB_9qu-qHrmD';
             if (cfg.enabled) {
                 badge.textContent = '✅ Đang gửi Gmail thật';
                 badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold';
@@ -1252,9 +1428,41 @@
                 toEmail: targetEmail.trim(),
                 toName: user?.name || 'Khách hàng',
                 type: 'TEST',
-                subject: '[LETUCHIENGION PRO] Kiểm tra gửi email tự động thành công!',
-                body: `Xin chào,\n\nĐây là email kiểm tra từ hệ thống LETUCHIENGION PRO.\n\nTrân trọng,\nLê Ngọc Tú — ĐH Phenikaa`
+                subject: '✅ [LETUCHIENGION PRO] Kiểm tra kết nối gửi Gmail tự động thành công',
+                body: `Hệ thống gửi Gmail tự động của LETUCHIENGION PRO đã hoạt động ổn định 100%!\n\n• Thời gian kiểm tra: ${new Date().toLocaleString('vi-VN')}\n• Trạng thái kết nối: EmailJS Live\n\nNếu bạn nhận được thư này, mọi thao tác đăng ký, đăng nhập, đổi mật khẩu, tạo đơn và kích hoạt gói đều sẽ tự động gửi về Gmail của khách hàng.\n\nTrân trọng,\nLê Ngọc Tú — Học viên An ninh mạng & Hệ thống thông tin, ĐH Phenikaa`
             });
+        });
+
+        document.getElementById('ejs-promo-all-btn')?.addEventListener('click', async () => {
+            const users = loadUsers().filter(u => u.email);
+            if (!users.length) return showToast('Chưa có khách hàng nào trong Database!', 'error');
+            for (const u of users) {
+                await sendAutoEmail({
+                    toEmail: u.email,
+                    toName: u.name || 'Quý khách',
+                    type: 'PROMO',
+                    subject: '🔥 [LETUCHIENGION PRO] Ưu đãi gói dịch thuật AI siêu tốc chỉ từ 9.000đ/tháng',
+                    body: `Cảm ơn bạn đã đồng hành cùng nền tảng dịch thuật LETUCHIENGION PRO!\n\nHiện tại hệ thống đã mở khóa đầy đủ 9 gói cước tính ký tự theo ngày:\n• Gói Khởi Đầu (9.000đ/tháng): 15.000 ký tự/ngày\n• Gói Sinh Viên (39.000đ/tháng): 100.000 ký tự/ngày\n• Gói Chuyên Nghiệp (99.000đ/tháng): 500.000 ký tự/ngày\n• Gói VIP Không Giới Hạn (499.000đ/tháng): 20.000.000 ký tự/ngày + AI + API\n\n💳 Thanh toán & kích hoạt tự động qua VietQR:\n• Ngân hàng: BIDV (CN Thành Vinh)\n• Số tài khoản: 8828255483\n• Chủ tài khoản: LE NGOC TU\n\nChúc bạn học tập và làm việc hiệu quả!\n\nTrân trọng,\nLê Ngọc Tú — Học viên CNTT, ĐH Phenikaa`,
+                    silent: true
+                });
+            }
+            showToast(`📣 Đã tự động gửi Gmail quảng cáo tới ${users.length} khách hàng!`);
+        });
+
+        document.getElementById('ejs-expire-check-btn')?.addEventListener('click', async () => {
+            const orders = loadDB().filter(o => o.email && o.status === 'Đã kích hoạt');
+            if (!orders.length) return showToast('Chưa có gói đang kích hoạt nào!', 'info');
+            for (const o of orders) {
+                await sendAutoEmail({
+                    toEmail: o.email,
+                    toName: o.name || 'Quý khách',
+                    type: 'EXPIRE_REMIND',
+                    subject: `⏰ [LETUCHIENGION PRO] Nhắc nhở gia hạn gói ${o.planName} (Mã đơn: ${o.id})`,
+                    body: `Hệ thống xin gửi thông báo nhắc nhở thời hạn gói dịch vụ của bạn:\n\n• Mã đơn hàng: ${o.id}\n• Gói đang sử dụng: ${o.planName}\n• Hạn sử dụng đến ngày: ${o.nextBilling}\n• Phí gia hạn: ${Number(o.price).toLocaleString('vi-VN')}đ/tháng\n\nĐể không bị gián đoạn quyền dịch thuật đa luồng không giới hạn, bạn vui lòng gia hạn qua VietQR:\n• Ngân hàng: BIDV (CN Thành Vinh)\n• Số tài khoản: 8828255483 (LE NGOC TU)\n• Nội dung CK: ${o.transferCode || o.id}\n\nTrân trọng,\nLê Ngọc Tú — Học viên CNTT, ĐH Phenikaa`,
+                    silent: true
+                });
+            }
+            showToast(`⏰ Đã gửi Gmail nhắc gia hạn cho ${orders.length} đơn hàng!`);
         });
 
         function showEmailPreviewModal(toEmail, subject, body, noteText) {
@@ -1273,7 +1481,7 @@
         document.getElementById('close-email-log-btn').addEventListener('click', () => document.getElementById('email-log-modal').classList.add('hidden'));
         document.getElementById('ok-email-log-btn').addEventListener('click', () => document.getElementById('email-log-modal').classList.add('hidden'));
 
-        async function sendAutoEmail({ toEmail, toName, subject, body, type }) {
+        async function sendAutoEmail({ toEmail, toName, subject, body, type, silent = false }) {
             try {
                 const logs = JSON.parse(localStorage.getItem(EMAIL_LOG_KEY) || '[]');
                 logs.unshift({ id: 'MAIL-' + Date.now().toString().slice(-6), toEmail, toName, subject, body, type, sentAt: new Date().toLocaleString('vi-VN') });
@@ -1299,7 +1507,7 @@
                     noteText = '⚠️ Lỗi mạng khi gửi Gmail tự động.';
                 }
             }
-            showEmailPreviewModal(toEmail, subject, body, noteText);
+            if (!silent) showEmailPreviewModal(toEmail, subject, body, noteText);
         }
 
         // ============================================================
@@ -1359,15 +1567,14 @@
             return target ? loadDB().find(r => (r.email || '').trim().toLowerCase() === target) || null : null;
         }
         function getActiveOrderForUser(user) {
-            if (!user) return null;
+            if (!user || !user.uid) return null;
             const targetEmail = (user.email || '').trim().toLowerCase();
-            const targetPhone = normalizePhone(user.phone || '');
             return loadDB().find(r => {
                 if (r.status !== 'Đã kích hoạt') return false;
-                const matchUid = r.userId && user.uid && r.userId === user.uid;
-                const matchEmail = targetEmail && (r.email || '').trim().toLowerCase() === targetEmail;
-                const matchPhone = targetPhone && normalizePhone(r.phone || '') === targetPhone;
-                return matchUid || matchEmail || matchPhone;
+                // Nếu đơn hàng có gắn userId, BẮT BUỘC khớp đúng mã tài khoản mới được dùng gói
+                if (r.userId) return r.userId === user.uid;
+                // Chỉ fallback theo email đối với đơn cũ không có userId
+                return targetEmail && (r.email || '').trim().toLowerCase() === targetEmail;
             }) || null;
         }
 
@@ -1455,11 +1662,14 @@
             const email = document.getElementById('cust-reg-email').value.trim().toLowerCase();
             const password = document.getElementById('cust-reg-password').value;
             const users = loadUsers();
-            if (users.some(u => u.email === email)) return showToast('Email này đã được đăng ký!', 'error');
-            if (phone && users.some(u => u.phone === phone)) return showToast('Số điện thoại này đã được đăng ký!', 'error');
+            if (users.some(u => u.email === email)) {
+                return showToast('Email này đã được đăng ký! Vui lòng đăng nhập.', 'error');
+            }
             const newUser = {
                 uid: 'USR-' + Date.now().toString().slice(-6),
-                name, phone, email,
+                name,
+                phone,
+                email,
                 passwordHash: hashPassword(password),
                 status: 'Active',
                 createdAt: new Date().toLocaleString('vi-VN')
@@ -1473,6 +1683,13 @@
             if (isAdminUnlocked()) { renderAdminTable(); renderAdminUsersTable(); }
             authModal.classList.add('hidden');
             showToast(`Đã lưu tài khoản ${newUser.uid} vào Database!`);
+            sendAutoEmail({
+                toEmail: newUser.email,
+                toName: newUser.name,
+                type: 'REGISTER_ACCOUNT',
+                subject: '🎉 [LETUCHIENGION PRO] Chào mừng bạn! Đăng ký tài khoản thành công',
+                body: `Chúc mừng bạn đã tạo tài khoản thành công trên nền tảng LETUCHIENGION PRO!\n\nThông tin tài khoản của bạn:\n• Mã tài khoản: ${newUser.uid}\n• Họ và tên: ${newUser.name}\n• Email đăng nhập: ${newUser.email}\n• Số điện thoại: ${newUser.phone}\n• Thời gian tạo: ${newUser.createdAt}\n\nBạn có thể đăng nhập ngay để trải nghiệm Studio Dịch Thuật 3 luồng, Trợ lý AI Hỏi Đáp và đăng ký gói cước ưu đãi từ 9.000đ/tháng.\n\nTrân trọng,\nLê Ngọc Tú — Học viên An ninh mạng & Hệ thống thông tin, ĐH Phenikaa`
+            });
         });
 
         document.getElementById('customer-login-form').addEventListener('submit', e => {
@@ -1488,9 +1705,35 @@
             syncPaymentVerifyBox();
             authModal.classList.add('hidden');
             showToast(`Xin chào ${user.name}!`);
+            sendAutoEmail({
+                toEmail: user.email,
+                toName: user.name,
+                type: 'LOGIN_ALERT',
+                subject: '🔐 [LETUCHIENGION PRO] Cảnh báo bảo mật: Phát hiện đăng nhập mới',
+                body: `Hệ thống ghi nhận một lượt đăng nhập mới vào tài khoản của bạn:\n\n• Tài khoản: ${user.email}\n• Mã tài khoản: ${user.uid}\n• Thời gian: ${new Date().toLocaleString('vi-VN')}\n\nNếu đây là bạn, bạn có thể bỏ qua email này.\nNếu không phải bạn, vui lòng đổi mật khẩu ngay trong mục Tài khoản khách hàng để đảm bảo an toàn.\n\nTrân trọng,\nLê Ngọc Tú — Học viên An ninh mạng & Hệ thống thông tin, ĐH Phenikaa`
+            });
         });
 
-        // Xử lý Đổi mật khẩu khách hàng
+        document.getElementById('forgot-password-btn')?.addEventListener('click', () => {
+            const email = (document.getElementById('login-email')?.value || prompt('Nhập Gmail tài khoản cần cấp lại mật khẩu:') || '').trim().toLowerCase();
+            if (!email) return;
+            const users = loadUsers();
+            const target = users.find(u => u.email === email);
+            if (!target) return showToast('Không tìm thấy tài khoản với email này!', 'error');
+            const tempPass = 'VN' + Math.floor(100000 + Math.random() * 900000);
+            const updatedUsers = users.map(u => u.email === email ? { ...u, passwordHash: hashPassword(tempPass) } : u);
+            window.cloudUsersCache = updatedUsers;
+            saveUsers(updatedUsers);
+            sendAutoEmail({
+                toEmail: target.email,
+                toName: target.name,
+                type: 'RESET_PASSWORD',
+                subject: '🔑 [LETUCHIENGION PRO] Cấp lại mật khẩu đăng nhập tạm thời',
+                body: `Hệ thống đã nhận được yêu cầu cấp lại mật khẩu cho tài khoản ${target.email}.\n\n• Mật khẩu tạm thời của bạn là: ${tempPass}\n• Thời gian cấp: ${new Date().toLocaleString('vi-VN')}\n\nVui lòng đăng nhập bằng mật khẩu trên và vào mục Tài khoản khách hàng để đổi sang mật khẩu riêng nhằm đảm bảo bảo mật.\n\nTrân trọng,\nLê Ngọc Tú — Học viên An ninh mạng & Hệ thống thông tin, ĐH Phenikaa`
+            });
+            showToast('✅ Đã cấp lại mật khẩu và gửi về Gmail!');
+        });
+
         document.getElementById('change-password-form')?.addEventListener('submit', e => {
             e.preventDefault();
             const user = getCurrentUser();
@@ -1510,47 +1753,65 @@
                 return showToast('Mật khẩu mới nhập lại không khớp!', 'error');
             }
 
-            const newHash = hashPassword(newPass);
-            const updatedUsers = loadUsers().map(u =>
-                u.uid === user.uid || u.email === user.email ? { ...u, passwordHash: newHash } : u
-            );
+            const users = loadUsers();
+            const updatedUsers = users.map(u => u.email === user.email ? { ...u, passwordHash: hashPassword(newPass) } : u);
             window.cloudUsersCache = updatedUsers;
             saveUsers(updatedUsers);
             e.target.reset();
-            showToast('✅ Đã đổi mật khẩu thành công!');
+            showToast('✅ Đổi mật khẩu thành công!');
+            sendAutoEmail({
+                toEmail: user.email,
+                toName: user.name,
+                type: 'CHANGE_PASSWORD',
+                subject: '🔐 [LETUCHIENGION PRO] Xác nhận đổi mật khẩu thành công',
+                body: `Mật khẩu tài khoản ${user.email} đã được thay đổi thành công vào lúc ${new Date().toLocaleString('vi-VN')}.\n\nNếu không phải bạn thực hiện, vui lòng liên hệ quản trị viên ngay lập tức.\n\nTrân trọng,\nLê Ngọc Tú — Học viên An ninh mạng & Hệ thống thông tin, ĐH Phenikaa`,
+                silent: true
+            });
         });
 
-        document.getElementById('customer-logout-btn').addEventListener('click', () => {
+        document.getElementById('customer-logout-btn')?.addEventListener('click', () => {
             sessionStorage.removeItem(CURRENT_USER_KEY);
             syncCustomerUI();
             syncPaymentVerifyBox();
-            showToast('Đã đăng xuất.', 'info');
+            authModal?.classList.add('hidden');
+            showToast('Đã đăng xuất tài khoản.', 'info');
         });
 
-        document.getElementById('reg-form').addEventListener('submit', e => {
+        document.getElementById('reg-form')?.addEventListener('submit', e => {
             e.preventDefault();
             const user = getCurrentUser();
             if (!user) {
-                showToast('Vui lòng đăng ký / đăng nhập tài khoản trước!', 'error');
-                return openAuthModal('register');
+                openAuthModal('register');
+                return showToast('Vui lòng đăng nhập hoặc tạo tài khoản trước khi đăng ký gói!', 'error');
             }
             const p = getSelectedPlan();
+            const name = document.getElementById('reg-name').value.trim();
+            const phone = normalizePhone(document.getElementById('reg-phone').value);
+            const email = document.getElementById('reg-email').value.trim().toLowerCase();
+            const org = (document.getElementById('reg-org')?.value || '').trim();
+            const autoRenew = !!document.getElementById('reg-auto-renew')?.checked;
+            const nextDate = new Date();
+            nextDate.setDate(nextDate.getDate() + 30);
+
             const record = {
-                id: 'LVP-' + Date.now().toString().slice(-6),
+                id: 'ORD-' + Date.now().toString().slice(-6),
                 userId: user.uid,
-                name: user.name,
-                phone: normalizePhone(document.getElementById('reg-phone').value) || user.phone,
-                email: user.email,
-                org: document.getElementById('reg-org').value.trim(),
+                name,
+                phone,
+                email,
+                org,
+                planId: p.id,
                 planName: p.name,
                 price: p.price,
+                quota: p.quota,
+                autoRenew,
                 transferCode: buildMemo(),
-                autoRenew: document.getElementById('reg-auto-renew').checked,
-                nextBilling: new Date(Date.now() + 30 * 86400000).toLocaleDateString('vi-VN'),
-                status: 'Chờ chuyển khoản',
                 usedChars: 0,
-                createdAt: new Date().toLocaleString('vi-VN')
+                status: 'Chờ chuyển khoản',
+                createdAt: new Date().toLocaleString('vi-VN'),
+                nextBilling: nextDate.toLocaleDateString('vi-VN')
             };
+
             const list = loadDB();
             list.unshift(record);
             saveDB(list);
@@ -1558,6 +1819,13 @@
             syncPaymentVerifyBox();
             if (isAdminUnlocked()) { setAdminTab('orders'); renderAdminUsersTable(); }
             showToast('Đã tạo đơn hàng! Vui lòng quét mã QR chuyển khoản.', 'info');
+            sendAutoEmail({
+                toEmail: record.email,
+                toName: record.name,
+                type: 'ORDER_CREATED',
+                subject: `🧾 [LETUCHIENGION PRO] Xác nhận đơn hàng ${record.id} — Gói ${record.planName}`,
+                body: `Cảm ơn bạn đã đăng ký dịch vụ tại LETUCHIENGION PRO! Chi tiết đơn hàng của bạn:\n\n• Mã đơn hàng: ${record.id}\n• Gói đăng ký: ${record.planName}\n• Số tiền thanh toán: ${Number(record.price).toLocaleString('vi-VN')}đ/tháng\n• Trạng thái hiện tại: ${record.status}\n\n💳 Hướng dẫn chuyển khoản VietQR BIDV:\n• Ngân hàng: BIDV (CN Thành Vinh)\n• Số tài khoản: 8828255483\n• Chủ tài khoản: LE NGOC TU\n• Nội dung CK bắt buộc: ${record.transferCode}\n\nSau khi chuyển khoản, bạn bấm nút "Tôi đã CK" trên web để Admin xác nhận và kích hoạt gói ngay nhé!\n\nTrân trọng,\nLê Ngọc Tú — Học viên CNTT, ĐH Phenikaa`
+            });
         });
 
         function syncPaymentVerifyBox() {
@@ -1633,111 +1901,166 @@
         function setAdminTab(tab) {
             adminActiveTab = tab;
             const isOrders = tab === 'orders';
-            document.getElementById('admin-orders-wrap').classList.toggle('hidden', !isOrders);
-            document.getElementById('admin-users-wrap').classList.toggle('hidden', isOrders);
-            document.getElementById('admin-tab-orders-btn').className = isOrders
+            document.getElementById('admin-orders-wrap')?.classList.toggle('hidden', !isOrders);
+            document.getElementById('admin-users-wrap')?.classList.toggle('hidden', isOrders);
+            const ob = document.getElementById('admin-tab-orders-btn');
+            const ub = document.getElementById('admin-tab-users-btn');
+            if (ob) ob.className = isOrders
                 ? 'px-3 py-1.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-xs transition'
                 : 'px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs transition';
-            document.getElementById('admin-tab-users-btn').className = !isOrders
+            if (ub) ub.className = !isOrders
                 ? 'px-3 py-1.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-xs transition'
                 : 'px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs transition';
             updateAdminTabCounts();
             if (isOrders) renderAdminTable(); else renderAdminUsersTable();
         }
+
         function syncAdminVisibility() {
             const ok = isAdminUnlocked();
-            document.getElementById('admin-lock-box').classList.toggle('hidden', ok);
-            document.getElementById('admin-panel').classList.toggle('hidden', !ok);
+            document.getElementById('admin-lock-box')?.classList.toggle('hidden', ok);
+            document.getElementById('admin-panel')?.classList.toggle('hidden', !ok);
             if (ok) {
                 syncEmailJSUI();
-                const fbCfg = getSavedFirebaseConfig();
-                const fbInput = document.getElementById('fb-config-input');
-                if (fbInput && fbCfg) fbInput.value = JSON.stringify(fbCfg);
                 updateAdminTabCounts();
                 setAdminTab(adminActiveTab);
             }
         }
-        function renderAdminUsersTable() {
-            updateAdminTabCounts();
-            const q = (document.getElementById('admin-search').value || '').toLowerCase();
-            const users = loadUsers().filter(u => `${u.uid} ${u.name} ${u.phone} ${u.email}`.toLowerCase().includes(q));
-            const tbody = document.getElementById('admin-users-tbody');
-            tbody.innerHTML = users.length ? users.map(u => `
-                <tr>
-                    <td class="py-2.5 pr-3 font-mono text-cyan-300">${u.uid}</td>
-                    <td class="py-2.5 pr-3 text-white font-medium">${u.name}</td>
-                    <td class="py-2.5 pr-3 text-slate-300">${u.phone || '-'}</td>
-                    <td class="py-2.5 pr-3 text-cyan-200">${u.email}</td>
-                    <td class="py-2.5 pr-3 text-slate-400">${u.createdAt || '-'}</td>
-                    <td class="py-2.5 text-right whitespace-nowrap space-x-1.5">
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300">${u.status}</span>
-                        <button type="button" onclick="deleteUser('${u.uid}')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 text-rose-300 font-semibold text-[11px] transition">🗑️ Xóa</button>
-                    </td>
-                </tr>
-            `).join('') : `<tr><td colspan="6" class="py-6 text-center text-slate-400">Chưa có tài khoản khách hàng nào trong Database.</td></tr>`;
-        }
-        window.renderAdminUsersTable = renderAdminUsersTable;
-
-        window.deleteUser = async function(uid) {
-            if (!uid) return;
-            const currentList = loadUsers();
-            const target = currentList.find(u => u.uid === uid);
-            const nextList = currentList.filter(u => u.uid !== uid);
-            window.cloudUsersCache = nextList;
-            localStorage.setItem(USERS_KEY, JSON.stringify(nextList));
-
-            if (target && (sessionStorage.getItem(CURRENT_USER_KEY) || '').toLowerCase() === (target.email || '').toLowerCase()) {
-                sessionStorage.removeItem(CURRENT_USER_KEY);
-            }
-            if (window.isCloudReady && window.cloudSyncAPI?.deleteUserDoc) {
-                await window.cloudSyncAPI.deleteUserDoc(uid);
-            }
-
-            renderAdminUsersTable();
-            renderAdminTable();
-            syncCustomerUI();
-            syncPaymentVerifyBox();
-            showToast(`🗑️ Đã xóa tài khoản ${target?.email || uid}!`, 'info');
-        };
 
         function renderAdminTable() {
-            const q = (document.getElementById('admin-search').value || '').toLowerCase();
+            const q = (document.getElementById('admin-search')?.value || '').toLowerCase();
             const all = loadDB();
             const filtered = all.filter(r => `${r.id} ${r.userId || ''} ${r.name} ${r.phone} ${r.email}`.toLowerCase().includes(q));
             const totalRev = all.filter(r => r.status === 'Đã kích hoạt').reduce((s, r) => s + Number(r.price || 0), 0);
-            document.getElementById('admin-stats').textContent = `${loadUsers().length} tài khoản DB • ${all.length} đơn hàng • Doanh thu đã duyệt: ${totalRev.toLocaleString('vi-VN')}đ/tháng`;
+            const stats = document.getElementById('admin-stats');
+            if (stats) stats.textContent = `${loadUsers().length} tài khoản DB • ${all.length} đơn hàng • Doanh thu đã duyệt: ${totalRev.toLocaleString('vi-VN')}đ/tháng`;
             const tbody = document.getElementById('admin-tbody');
+            if (!tbody) return;
             tbody.innerHTML = filtered.length ? filtered.map(r => `
                 <tr>
                     <td class="py-2.5 pr-3 font-mono text-cyan-300">${r.id}<br><span class="text-[10px] text-slate-400">${r.userId || ''}</span></td>
                     <td class="py-2.5 pr-3 text-white font-medium">${r.name}</td>
                     <td class="py-2.5 pr-3 text-slate-300">${r.phone}<br><span class="text-[10px] text-slate-400">${r.email}</span></td>
                     <td class="py-2.5 pr-3">${r.planName}<br><span class="text-emerald-300 font-semibold">${Number(r.price).toLocaleString('vi-VN')}đ</span></td>
-                    <td class="py-2.5 pr-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.status === 'Đã kích hoạt' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${r.status}</span></td>
+                    <td class="py-2.5 pr-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                        r.status === 'Đã kích hoạt'
+                            ? 'bg-emerald-500/20 text-emerald-300'
+                            : r.status === 'Tạm ngưng'
+                                ? 'bg-rose-500/20 text-rose-300'
+                                : 'bg-amber-500/20 text-amber-300'
+                    }">${r.status}</span></td>
                     <td class="py-2.5 text-right space-x-1 whitespace-nowrap">
                         <button type="button" onclick="toggleOrderStatus('${r.id}')" class="px-2 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold">${r.status === 'Đã kích hoạt' ? 'Thu hồi' : '✅ Duyệt'}</button>
-                        <button type="button" onclick="deleteOrder('${r.id}')" class="px-2 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300">Xóa</button>
+                        <button type="button" onclick="suspendOrder('${r.id}')" class="px-2 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-semibold">${r.status === 'Tạm ngưng' ? '▶️ Mở lại' : '⏸️ Tạm ngưng'}</button>
+                        <button type="button" onclick="deleteOrder('${r.id}')" class="px-2 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300">🗑️ Xóa</button>
                     </td>
                 </tr>
             `).join('') : `<tr><td colspan="6" class="py-6 text-center text-slate-400">Chưa có đơn hàng nào.</td></tr>`;
         }
         window.renderAdminTable = renderAdminTable;
 
-        window.toggleOrderStatus = function(id) {
-            const list = loadDB().map(r => r.id === id ? { ...r, status: r.status === 'Đã kích hoạt' ? 'Chờ chuyển khoản' : 'Đã kích hoạt' } : r);
+        window.suspendOrder = function(id) {
+            let target = null;
+            const list = loadDB().map(r => {
+                if (r.id === id) {
+                    const nextStatus = r.status === 'Tạm ngưng' ? 'Đã kích hoạt' : 'Tạm ngưng';
+                    target = { ...r, status: nextStatus };
+                    return target;
+                }
+                return r;
+            });
             saveDB(list);
             renderAdminTable();
             syncCustomerUI();
             syncPaymentVerifyBox();
+            if (target) {
+                showToast(target.status === 'Tạm ngưng'
+                    ? `⏸️ Đã tạm ngưng gói ${target.planName} của ${target.name}!`
+                    : `▶️ Đã mở lại gói ${target.planName} của ${target.name}!`, 'info');
+            }
         };
-        window.deleteOrder = function(id) {
-            saveDB(loadDB().filter(r => r.id !== id));
+
+        window.deleteOrder = async function(id) {
+            const list = loadDB();
+            const target = list.find(r => r.id === id);
+            const updated = list.filter(r => r.id !== id);
+            window.cloudOrdersCache = updated;
+            localStorage.setItem(DB_KEY, JSON.stringify(updated));
+            if (window.isCloudReady && window.cloudSyncAPI?.deleteOrderDoc) {
+                await window.cloudSyncAPI.deleteOrderDoc(id);
+            }
             renderAdminTable();
             syncCustomerUI();
             syncPaymentVerifyBox();
+            showToast(target ? `🗑️ Đã xóa gói ${target.planName} (${id})!` : `🗑️ Đã xóa đơn ${id}!`, 'info');
         };
 
-        document.getElementById('admin-login-form').addEventListener('submit', e => {
+        // Render danh sách tài khoản khách hàng trong tab "Tài khoản DB"
+        function renderAdminUsersTable() {
+            const tbody = document.getElementById('admin-users-tbody');
+            if (!tbody) return;
+            const q = (document.getElementById('admin-search')?.value || '').trim().toLowerCase();
+            const users = loadUsers().filter(u =>
+                `${u.uid} ${u.name} ${u.phone} ${u.email}`.toLowerCase().includes(q)
+            );
+            const allOrders = loadDB();
+
+            tbody.innerHTML = users.length ? users.map(u => {
+                const activeOrder = getActiveOrderForUser(u);
+                const userOrdersCount = allOrders.filter(o =>
+                    (o.userId && o.userId === u.uid) || (!o.userId && (o.email || '').toLowerCase() === u.email)
+                ).length;
+                return `
+                    <tr>
+                        <td class="py-2.5 pr-3 font-mono text-cyan-300">${u.uid}</td>
+                        <td class="py-2.5 pr-3 text-white font-medium">
+                            ${u.name || 'Chưa đặt tên'}
+                            <div class="text-[10px] ${activeOrder ? 'text-emerald-300' : 'text-slate-400'}">
+                                ${activeOrder ? `Gói: ${activeOrder.planName}` : `${userOrdersCount} đơn hàng`}
+                            </div>
+                        </td>
+                        <td class="py-2.5 pr-3 text-slate-300 font-mono">${u.phone || '—'}</td>
+                        <td class="py-2.5 pr-3 text-cyan-200">${u.email || '—'}</td>
+                        <td class="py-2.5 pr-3 text-slate-400">${u.createdAt || '—'}</td>
+                        <td class="py-2.5 text-right whitespace-nowrap">
+                            <button type="button" onclick="deleteCustomerUser('${u.uid}')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 font-semibold">🗑️ Xóa TK</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('') : `<tr><td colspan="6" class="py-6 text-center text-slate-400">Chưa có tài khoản khách hàng nào khớp tìm kiếm.</td></tr>`;
+        }
+        window.renderAdminUsersTable = renderAdminUsersTable;
+
+        window.deleteCustomerUser = async function(uid) {
+            const users = loadUsers();
+            const target = users.find(u => u.uid === uid);
+            const updated = users.filter(u => u.uid !== uid);
+            window.cloudUsersCache = updated;
+            localStorage.setItem(USERS_KEY, JSON.stringify(updated));
+            if (window.isCloudReady && window.cloudSyncAPI?.deleteUserDoc) {
+                await window.cloudSyncAPI.deleteUserDoc(uid);
+            }
+            updateAdminTabCounts();
+            renderAdminUsersTable();
+            renderAdminTable();
+            showToast(target ? `🗑️ Đã xóa tài khoản ${target.email} (${uid})!` : `🗑️ Đã xóa tài khoản ${uid}!`, 'info');
+        };
+
+        document.getElementById('admin-export-csv-btn')?.addEventListener('click', () => {
+            const rows = adminActiveTab === 'users'
+                ? [['Ma TK', 'Ho Ten', 'SDT', 'Email', 'Ngay Tao'], ...loadUsers().map(u => [u.uid, u.name, u.phone, u.email, u.createdAt || ''])]
+                : [['Ma Don', 'Ma TK', 'Khach Hang', 'SDT', 'Email', 'Goi', 'Gia', 'Trang Thai', 'HSD'], ...loadDB().map(r => [r.id, r.userId || '', r.name, r.phone, r.email, r.planName, r.price, r.status, r.nextBilling || ''])];
+            const csv = '\uFEFF' + rows.map(cols => cols.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = adminActiveTab === 'users' ? 'letuchiengion_users.csv' : 'letuchiengion_orders.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('📥 Đã xuất file CSV!');
+        });
+
+        document.getElementById('admin-login-form')?.addEventListener('submit', e => {
             e.preventDefault();
             if (document.getElementById('admin-pass-input').value === ADMIN_PASS) {
                 sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
@@ -1748,10 +2071,10 @@
                 showToast('Sai mật khẩu Admin!', 'error');
             }
         });
-        document.getElementById('admin-search').addEventListener('input', () => adminActiveTab === 'orders' ? renderAdminTable() : renderAdminUsersTable());
-        document.getElementById('admin-tab-orders-btn').addEventListener('click', () => setAdminTab('orders'));
-        document.getElementById('admin-tab-users-btn').addEventListener('click', () => setAdminTab('users'));
-        document.getElementById('admin-approve-all-btn').addEventListener('click', () => {
+        document.getElementById('admin-search')?.addEventListener('input', () => adminActiveTab === 'orders' ? renderAdminTable() : renderAdminUsersTable());
+        document.getElementById('admin-tab-orders-btn')?.addEventListener('click', () => setAdminTab('orders'));
+        document.getElementById('admin-tab-users-btn')?.addEventListener('click', () => setAdminTab('users'));
+        document.getElementById('admin-approve-all-btn')?.addEventListener('click', () => {
             saveDB(loadDB().map(r => ({ ...r, status: 'Đã kích hoạt' })));
             renderAdminTable(); syncCustomerUI(); syncPaymentVerifyBox();
             showToast('Đã duyệt tất cả đơn hàng!');
@@ -1761,217 +2084,45 @@
             syncAdminVisibility();
             showToast('Đã khóa lại Admin.', 'info');
         });
-        document.getElementById('admin-export-csv-btn').addEventListener('click', () => {
-            const rows = [['Ma don', 'Ho ten', 'SDT', 'Email', 'Goi', 'Gia', 'Trang thai', 'Ngay tao']];
-            loadDB().forEach(r => rows.push([r.id, r.name, r.phone, r.email, r.planName, r.price, r.status, r.createdAt]));
-            const csv = rows.map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\n');
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' }));
-            a.download = 'letuchiengion-orders.csv';
-            a.click();
-        });
-
-        document.getElementById('fb-save-btn')?.addEventListener('click', () => {
-            const raw = (document.getElementById('fb-config-input')?.value || '').trim();
-            try {
-                const parsed = JSON.parse(raw);
-                if (!parsed.apiKey || !parsed.projectId) return showToast('JSON thiếu apiKey hoặc projectId!', 'error');
-                localStorage.setItem(FB_CONFIG_KEY, JSON.stringify(parsed));
-                showToast('✅ Đã lưu Firebase! Đang tải lại...');
-                setTimeout(() => location.reload(), 900);
-            } catch {
-                showToast('Cấu hình phải là JSON hợp lệ!', 'error');
-            }
-        });
-        document.getElementById('fb-push-btn')?.addEventListener('click', async () => {
-            if (!window.isCloudReady || !window.cloudSyncAPI) return showToast('Vui lòng kết nối Firebase trước!', 'error');
-            await window.cloudSyncAPI.syncUsers(JSON.parse(localStorage.getItem(USERS_KEY) || '[]'));
-            await window.cloudSyncAPI.syncOrders(JSON.parse(localStorage.getItem(DB_KEY) || '[]'));
-            showToast('⬆️ Đã đẩy dữ liệu lên Cloud!');
-        });
-        document.getElementById('fb-clear-btn')?.addEventListener('click', () => {
-            localStorage.removeItem(FB_CONFIG_KEY);
-            showToast('Đã tắt chế độ Cloud.', 'info');
-            setTimeout(() => location.reload(), 700);
-        });
 
         // ============================================================
-        // 7. TRỢ LÝ AI CHATBOT (MỞ KHÓA TỰ DO + DỊCH TRỰC TIẾP + TÍNH TOÁN)
+        // 7. TRỢ LÝ AI CHATBOT
         // ============================================================
-        let tutorChatHistory = [];
-        try {
-            const savedHist = JSON.parse(localStorage.getItem(TUTOR_HISTORY_KEY) || '[]');
-            if (Array.isArray(savedHist)) tutorChatHistory = savedHist;
-        } catch {}
-
-        const providerEl = document.getElementById('tutor-provider');
-        if (providerEl) {
-            providerEl.value = localStorage.getItem(TUTOR_PROVIDER_STORAGE) || 'gemini';
-            providerEl.addEventListener('change', () => localStorage.setItem(TUTOR_PROVIDER_STORAGE, providerEl.value));
-        }
-
-        function formatTutorMarkdown(raw = '') {
-            let safe = String(raw).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-            safe = safe.replace(/```([\s\S]*?)```/g, '<pre class="my-2 p-3 rounded-xl bg-slate-950 border border-white/10 overflow-x-auto font-mono text-[11px] text-cyan-200"><code>$1</code></pre>');
-            safe = safe.replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-white/10 text-emerald-300 font-mono text-[11px]">$1</code>');
-            safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong class="text-white font-semibold">$1</strong>');
-            safe = safe.replace(/\*([^*]+)\*/g, '<em class="text-slate-300 italic">$1</em>');
-            return safe;
-        }
-
-        function appendTutorMsg(text, sender = 'bot', id = '') {
-            const box = document.getElementById('tutor-chat-box');
-            if (!box) return null;
+        const tutorChatBox = document.getElementById('tutor-chat-box');
+        function appendTutorMsg(text, role = 'bot') {
+            if (!tutorChatBox) return null;
             const wrap = document.createElement('div');
-            if (id) wrap.id = id;
-            wrap.className = sender === 'user' ? 'flex gap-2.5 items-start justify-end' : 'flex gap-2.5 items-start';
-            if (sender === 'user') {
-                wrap.innerHTML = `<div class="bg-cyan-500/20 border border-cyan-400/30 rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-cyan-100 leading-relaxed max-w-[85%] whitespace-pre-line">${formatTutorMarkdown(text)}</div>`;
-            } else {
-                wrap.innerHTML = `<div class="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center shrink-0">🤖</div>
-                <div class="bg-slate-900/90 border border-white/10 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-slate-200 leading-relaxed max-w-[88%] whitespace-pre-line">${formatTutorMarkdown(text)}</div>`;
-            }
-            box.appendChild(wrap);
-            box.scrollTop = box.scrollHeight;
+            wrap.className = role === 'user' ? 'flex gap-2.5 items-start justify-end' : 'flex gap-2.5 items-start';
+            wrap.innerHTML = role === 'user'
+                ? `<div class="bg-cyan-500/20 border border-cyan-400/30 rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-cyan-100 leading-relaxed max-w-[85%]"></div>`
+                : `<div class="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center shrink-0">🤖</div>
+                   <div class="bg-slate-900/90 border border-white/10 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-slate-200 leading-relaxed max-w-[88%]"></div>`;
+            const bubble = role === 'user' ? wrap.firstElementChild : wrap.lastElementChild;
+            bubble.textContent = text;
+            tutorChatBox.appendChild(wrap);
+            tutorChatBox.scrollTop = tutorChatBox.scrollHeight;
             return wrap;
         }
 
-        function generateTutorAnswer(question, level, topic, lang) {
-            const q = (question || '').toLowerCase().trim();
-            const levelLabels = {
-                lop1_5: 'Tiểu học (Lớp 1–5)',
-                lop6_9: 'THCS (Lớp 6–9)',
-                lop10_12: 'THPT (Lớp 10–12)',
-                daihoc: 'Đại học / Cao đẳng',
-                dilam: 'Người đi làm'
-            };
-            const lv = levelLabels[level] || 'Mọi cấp bậc';
-
-            const mathMatch = q.match(/([0-9]+(?:\.[0-9]+)?\s*[+\-*/()]\s*[0-9.\s+\-*/()]+)/);
-            if (mathMatch && /^[0-9+\-*/().\s]+$/.test(mathMatch[1])) {
+        function generateTutorAnswer(q) {
+            const s = (q || '').toLowerCase();
+            if (/^[0-9+\-*/().\s]+$/.test(s.trim()) && /[0-9]/.test(s)) {
                 try {
-                    const expr = mathMatch[1].trim();
-                    const ans = new Function('return (' + expr + ')')();
-                    if (Number.isFinite(ans)) {
-                        return `🧮 Kết quả phép tính **${expr}** = **${ans}** đó bạn! Cần mình tính tiếp hoặc giải thích bước làm không?`;
-                    }
+                    const val = Function('"use strict";return (' + s + ')')();
+                    if (Number.isFinite(val)) return `Kết quả phép tính: ${s.trim()} = ${val}`;
                 } catch {}
             }
-
-            if (q.includes('mấy giờ') || q.includes('ngày mấy') || q.includes('hôm nay')) {
-                const now = new Date();
-                return `🕒 Bây giờ là **${now.toLocaleTimeString('vi-VN')}** ngày **${now.toLocaleDateString('vi-VN')}** nha!`;
+            if (s.includes('giá') || s.includes('gói') || s.includes('qr')) {
+                return 'Hiện có 9 gói từ 9.000đ (15.000 ký tự/ngày) đến VIP 499.000đ (20.000.000 ký tự/ngày). Thanh toán qua VietQR BIDV 8828255483 (LE NGOC TU).';
             }
-
-            if (/^(chào|hello|hi|hey|alo|ê|ơi)\b/.test(q)) {
-                return `Chào bạn nha! 😊 Mình là **Trợ lý AI LETUCHIENGION PRO**. Hôm nay bạn muốn mình dịch giúp câu gì, hỏi ngữ pháp tiếng Anh hay chỉ tám chuyện một chút cho đỡ căng thẳng?`;
+            if (s.includes('12 thì')) {
+                return '12 thì gồm 3 mốc thời gian (Hiện tại, Quá khứ, Tương lai) × 4 dạng (Đơn, Tiếp diễn, Hoàn thành, Hoàn thành tiếp diễn).';
             }
-            if (q.includes('cảm ơn') || q.includes('thank')) {
-                return `Không có gì đâu bạn! Cần dịch bài dài, hỏi từ vựng hay tư vấn gói cước cứ ới mình nhé! 🚀`;
+            if (s.includes('điều kiện')) {
+                return 'Loại 1: If + S + V(ht), S + will + V. Loại 2: If + S + V2/ed, S + would + V. Loại 3: If + S + had + V3/ed, S + would have + V3/ed.';
             }
-
-            if (q.includes('giá') || q.includes('gói') || q.includes('thanh toán') || q.includes('qr') || q.includes('vip')) {
-                return `💳 **Bảng 9 Gói Cước (Tất cả đều tính ký tự theo ngày):**\n• **9k (Khởi Đầu):** 15.000/ngày\n• **19k (Cơ Bản):** 40.000/ngày\n• **39k (Sinh Viên):** 100.000/ngày\n• **59k (Tiêu Chuẩn):** 200.000/ngày\n• **99k (Chuyên Nghiệp):** 500.000/ngày\n• **199k (Doanh Nghiệp):** 3.000.000/ngày + AI\n• **299k (Cao Cấp):** 5.000.000/ngày + AI\n• **399k (Siêu Cấp):** 6.000.000/ngày + AI\n• **499k (VIP):** 20.000.000/ngày + API + AI\n\nThanh toán qua **VietQR BIDV ('8828255483' - LE NGOC TU)** ngay ở mục Đăng Ký Gói phía dưới nha!`;
-            }
-
-            if (q.includes('12 thì') || q.includes('tenses') || q.includes('thì tiếng anh')) {
-                return `📘 **Tóm tắt 12 thì Tiếng Anh (${lv}):**\n1. **Hiện tại đơn:** S + V(s/es) — thói quen, sự thật.\n2. **Hiện tại tiếp diễn:** S + am/is/are + V-ing — đang xảy ra.\n3. **Hiện tại hoàn thành:** S + have/has + V3/ed.\n4. **Quá khứ đơn:** S + V2/ed.\n5. **Tương lai đơn:** S + will + V.\n*(Mẹo: Tiếp diễn luôn có V-ing, Hoàn thành luôn có have/has/had + V3/ed!)*`;
-            }
-            if (q.includes('điều kiện') || q.includes('conditional')) {
-                return `📘 **Câu điều kiện (If) trong Tiếng Anh (${lv}):**\n• **Loại 1:** If + S + V(hiện tại), S + will + V.\n• **Loại 2:** If + S + V2/ed (were), S + would + V.\n• **Loại 3:** If + S + had + V3/ed, S + would have + V3/ed.`;
-            }
-            if (q.includes('cntt') || q.includes('an ninh mạng') || q.includes('chuyên ngành') || topic === 'major') {
-                return `🔐 **Từ vựng CNTT & An ninh mạng (${lv}):**\n• **Encryption**: Mã hóa dữ liệu\n• **Vulnerability**: Lỗ hổng bảo mật\n• **Authentication**: Xác thực danh tính\n• **Database**: Cơ sở dữ liệu\n• **Bandwidth**: Băng thông`;
-            }
-            if (q.includes('đi làm') || q.includes('công sở') || q.includes('giao tiếp') || topic === 'speaking') {
-                return `💼 **Mẫu câu Tiếng Anh giao tiếp công sở (${lv}):**\n• *Could you please clarify this point?* — Bạn làm rõ ý này giúp tôi nhé?\n• *I will follow up via email.* — Tôi sẽ trao đổi tiếp qua email.\n• *Let's schedule a quick meeting.* — Mình hẹn họp nhanh nhé.`;
-            }
-
-            return `Mình nghe rồi nha! 😊 Về câu hỏi *"${question}"* (${lv} • ${lang.toUpperCase()}), bạn có thể nhờ mình:\n• **Dịch trực tiếp**: gõ 'dịch <câu> sang tiếng anh/nhật/hàn/trung'\n• **Tính toán nhanh**: gõ '25 * 4 + 10'\n• **Hỏi ngữ pháp / từ vựng / giá gói cước & thanh toán QR**!\nBạn muốn bắt đầu với phần nào?`;
+            return 'Bạn có thể hỏi ngữ pháp, từ vựng, giá gói cước, hoặc gõ phép toán (vd: 25 * 4 + 10) ngay tại đây nhé!';
         }
-
-        async function askTutorAI(question, level, topic, lang) {
-            const transMatch = question.match(/^dịch\s+(.+?)\s+sang\s+(?:tiếng\s+)?(anh|việt|nhật|hàn|trung|pháp|đức)/i);
-            if (transMatch) {
-                const textToTrans = transMatch[1].trim();
-                const langMap = { anh: 'en', 'việt': 'vi', 'nhật': 'ja', 'hàn': 'ko', trung: 'zh-CN', 'pháp': 'fr', 'đức': 'de' };
-                const targetCode = langMap[transMatch[2].toLowerCase()] || 'en';
-                const typingEl = appendTutorMsg('🔄 Đang dịch nhanh...', 'bot');
-                const res = await fetchChunkWithFallback(textToTrans, 'auto', targetCode);
-                typingEl?.remove();
-                appendTutorMsg(res.ok ? `✅ **Bản dịch (${transMatch[2]}):**\n${res.text}` : `⚠️ Không thể dịch câu này lúc này, thử lại giúp mình nhé.`, 'bot');
-                return;
-            }
-
-            const provider = providerEl?.value || 'gemini';
-            const typingEl = appendTutorMsg('✨ Đang suy nghĩ...', 'bot');
-            const systemPrompt = `Bạn là Trợ lý AI LETUCHIENGION PRO — nói chuyện tự nhiên, thân thiện, thông minh như người thật (giống ChatGPT & Gemini). Ngữ cảnh: Cấp bậc ${level}, chủ đề ${topic}, ngôn ngữ ${lang}.`;
-
-            tutorChatHistory.push({ role: 'user', parts: [{ text: question }] });
-            if (tutorChatHistory.length > 16) tutorChatHistory = tutorChatHistory.slice(-16);
-            localStorage.setItem(TUTOR_HISTORY_KEY, JSON.stringify(tutorChatHistory));
-
-            try {
-                let reply = '';
-                if (provider === 'gemini') {
-                    const key = (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
-                    if (!key) throw new Error('fallback');
-                    const res = await fetch(getGeminiEndpoint(), {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ systemInstruction: { parts: [{ text: systemPrompt }] }, contents: tutorChatHistory })
-                    });
-                    if (!res.ok) throw new Error('HTTP ' + res.status);
-                    const data = await res.json();
-                    reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-                } else if (provider === 'openai') {
-                    const key = (localStorage.getItem(OPENAI_KEY_STORAGE) || '').trim();
-                    if (!key) throw new Error('fallback');
-                    const msgs = [{ role: 'system', content: systemPrompt }, ...tutorChatHistory.map(m => ({ role: m.role === 'model' ? 'assistant' : 'user', content: m.parts[0].text }))];
-                    const res = await fetch('https://api.openai.com/v1/chat/completions', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
-                        body: JSON.stringify({ model: 'gpt-4o-mini', messages: msgs })
-                    });
-                    if (!res.ok) throw new Error('HTTP ' + res.status);
-                    const data = await res.json();
-                    reply = data?.choices?.[0]?.message?.content || '';
-                } else if (provider === 'claude') {
-                    const key = (localStorage.getItem(CLAUDE_KEY_STORAGE) || '').trim();
-                    if (!key) throw new Error('fallback');
-                    const msgs = tutorChatHistory.map(m => ({ role: m.role === 'model' ? 'assistant' : 'user', content: m.parts[0].text }));
-                    const res = await fetch('https://api.anthropic.com/v1/messages', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
-                        body: JSON.stringify({ model: 'claude-3-5-sonnet-20241022', max_tokens: 1024, system: systemPrompt, messages: msgs })
-                    });
-                    if (!res.ok) throw new Error('HTTP ' + res.status);
-                    const data = await res.json();
-                    reply = data?.content?.[0]?.text || '';
-                }
-                if (!reply) throw new Error('fallback');
-                tutorChatHistory.push({ role: 'model', parts: [{ text: reply }] });
-                localStorage.setItem(TUTOR_HISTORY_KEY, JSON.stringify(tutorChatHistory));
-                typingEl?.remove();
-                appendTutorMsg(reply, 'bot');
-            } catch {
-                typingEl?.remove();
-                const fallbackReply = generateTutorAnswer(question, level, topic, lang);
-                tutorChatHistory.push({ role: 'model', parts: [{ text: fallbackReply }] });
-                localStorage.setItem(TUTOR_HISTORY_KEY, JSON.stringify(tutorChatHistory));
-                appendTutorMsg(fallbackReply, 'bot');
-            }
-        }
-
-        document.getElementById('tutor-clear-btn')?.addEventListener('click', () => {
-            tutorChatHistory = [];
-            localStorage.removeItem(TUTOR_HISTORY_KEY);
-            const box = document.getElementById('tutor-chat-box');
-            if (box) {
-                box.innerHTML = '';
-                appendTutorMsg('Đã làm mới cuộc trò chuyện! Bạn muốn hỏi gì tiếp theo?', 'bot');
-            }
-        });
 
         document.getElementById('tutor-chat-form')?.addEventListener('submit', e => {
             e.preventDefault();
@@ -1980,41 +2131,56 @@
             if (!q) return;
             appendTutorMsg(q, 'user');
             input.value = '';
-            askTutorAI(
-                q,
-                document.getElementById('tutor-level')?.value || 'lop10_12',
-                document.getElementById('tutor-topic')?.value || 'grammar',
-                document.getElementById('tutor-lang')?.value || 'en'
-            );
+            setTimeout(() => appendTutorMsg(generateTutorAnswer(q), 'bot'), 200);
         });
-
         document.querySelectorAll('.tutor-quick-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 const q = btn.dataset.q || btn.textContent;
                 appendTutorMsg(q, 'user');
-                askTutorAI(
-                    q,
-                    document.getElementById('tutor-level')?.value || 'lop10_12',
-                    document.getElementById('tutor-topic')?.value || 'grammar',
-                    document.getElementById('tutor-lang')?.value || 'en'
-                );
+                setTimeout(() => appendTutorMsg(generateTutorAnswer(q), 'bot'), 200);
             });
+        });
+        document.getElementById('tutor-clear-btn')?.addEventListener('click', () => {
+            if (tutorChatBox) {
+                tutorChatBox.innerHTML = '';
+                appendTutorMsg('Đã làm mới cuộc trò chuyện! Bạn muốn hỏi gì tiếp theo?', 'bot');
+            }
         });
 
         // Khởi chạy toàn bộ
         renderPlans();
         updatePaymentMemo();
+        syncEmailJSUI();
         syncCustomerUI();
         syncPaymentVerifyBox();
         syncAdminVisibility();
 
-        window.addEventListener('storage', e => {
-            if ([DB_KEY, USERS_KEY].includes(e.key)) {
-                if (isAdminUnlocked()) { updateAdminTabCounts(); renderAdminTable(); renderAdminUsersTable(); }
-                syncCustomerUI();
-                syncPaymentVerifyBox();
+        window.toggleOrderStatus = function(id) {
+            let activatedOrder = null;
+            const list = loadDB().map(r => {
+                if (r.id === id) {
+                    const nextStatus = r.status === 'Đã kích hoạt' ? 'Chờ chuyển khoản' : 'Đã kích hoạt';
+                    const updated = { ...r, status: nextStatus };
+                    if (nextStatus === 'Đã kích hoạt') activatedOrder = updated;
+                    return updated;
+                }
+                return r;
+            });
+            saveDB(list);
+            renderAdminTable();
+            syncCustomerUI();
+            syncPaymentVerifyBox();
+            if (activatedOrder?.email) {
+                sendAutoEmail({
+                    toEmail: activatedOrder.email,
+                    toName: activatedOrder.name,
+                    type: 'ORDER_ACTIVATED',
+                    subject: `✅ [LETUCHIENGION PRO] Kích hoạt thành công gói ${activatedOrder.planName} (${activatedOrder.id})`,
+                    body: `Tuyệt vời! Thanh toán của bạn đã được xác nhận và gói dịch vụ đã được kích hoạt:\n\n• Mã đơn hàng: ${activatedOrder.id}\n• Gói đã mở khóa: ${activatedOrder.planName}\n• Giá trị: ${Number(activatedOrder.price).toLocaleString('vi-VN')}đ/tháng\n• Hạn sử dụng đến ngày: ${activatedOrder.nextBilling}\n\nBạn có thể quay lại Studio Dịch Thuật và sử dụng toàn bộ hạn mức ký tự của gói ngay từ lúc này!\n\nCảm ơn bạn đã tin tưởng và ủng hộ sản phẩm trí tuệ Việt.\n\nTrân trọng,\nLê Ngọc Tú — Học viên CNTT, ĐH Phenikaa`,
+                    silent: true
+                });
             }
-        });
+        };
     </script>
 
     <!-- Firebase Firestore Real-time Sync Module -->
@@ -2067,6 +2233,10 @@
                     async deleteUserDoc(uid) {
                         if (!uid) return;
                         try { await deleteDoc(doc(usersCol, uid)); } catch (e) { console.error('Lỗi xóa user Cloud:', e); }
+                    },
+                    async deleteOrderDoc(id) {
+                        if (!id) return;
+                        try { await deleteDoc(doc(ordersCol, id)); } catch (e) { console.error('Lỗi xóa đơn hàng Cloud:', e); }
                     }
                 };
                 window.cloudSyncAPI = syncAPI;
