@@ -716,29 +716,53 @@
 
         let transTimer;
         const translationCache = new Map();
+        const PERSIST_CACHE_KEY = 'lvp_persistent_trans_cache_v1';
+        const chunkCache = new Map();
+
+        // Nạp cache bền vững từ localStorage để tải lại trang vẫn dịch <0.2ms
+        try {
+            const savedCache = JSON.parse(localStorage.getItem(PERSIST_CACHE_KEY) || '[]');
+            if (Array.isArray(savedCache)) {
+                savedCache.slice(-300).forEach(([k, v]) => {
+                    if (k && v) translationCache.set(k, v);
+                });
+            }
+        } catch {}
+
+        function persistTranslationCache(key, value) {
+            if (!key || !value) return;
+            translationCache.set(key, value);
+            if (translationCache.size > 350) {
+                const oldestKey = translationCache.keys().next().value;
+                translationCache.delete(oldestKey);
+            }
+            try {
+                const entries = Array.from(translationCache.entries()).slice(-250);
+                localStorage.setItem(PERSIST_CACHE_KEY, JSON.stringify(entries));
+            } catch {}
+        }
 
         function getPlanQuotaLimit(planName) {
-            const limits = {
-                'Khởi Đầu': 15000,
-                'Cơ Bản': 40000,
-                'Sinh Viên': 100000,
-                'Tiêu Chuẩn': 200000,
-                'Chuyên Nghiệp': 500000,
-                'Doanh Nghiệp': 3000000,
-                'Cao Cấp': 5000000,
-                'Siêu Cấp': 6000000,
-                'VIP Không Giới Hạn': 20000000
-            };
-            return limits[planName] ?? 15000;
+            const name = (planName || '').toLowerCase();
+            if (name.includes('vip')) return 20000000;
+            if (name.includes('siêu cấp')) return 6000000;
+            if (name.includes('cao cấp')) return 5000000;
+            if (name.includes('doanh nghiệp')) return 3000000;
+            if (name.includes('chuyên nghiệp')) return 500000;
+            if (name.includes('tiêu chuẩn')) return 200000;
+            if (name.includes('sinh viên')) return 100000;
+            if (name.includes('cơ bản')) return 40000;
+            if (name.includes('khởi đầu')) return 15000;
+            return 15000;
         }
 
         function addUsedCharsToOrder(orderId, count) {
             if (!orderId || !count) return;
-            const list = loadDB().map(r => r.id === orderId ? { ...r, usedChars: Number(r.usedChars || 0) + count } : r);
+            const list = loadDB().map(r => r.id === orderId ? { ...r, usedChars: Number(r.usedChars || 0) + Number(count) } : r);
             saveDB(list);
         }
 
-        function splitTextIntoChunks(text, maxLen = 450) {
+        function splitTextIntoChunks(text, maxLen = 1400) {
             const chunks = [];
             const paragraphs = text.split(/(\n+)/);
             let current = '';
@@ -753,8 +777,8 @@
                         let rest = part;
                         while (rest.length > maxLen) {
                             let cut = rest.lastIndexOf('. ', maxLen);
-                            if (cut < 100) cut = rest.lastIndexOf(' ', maxLen);
-                            if (cut < 50) cut = maxLen;
+                            if (cut < 120) cut = rest.lastIndexOf(' ', maxLen);
+                            if (cut < 60) cut = maxLen;
                             chunks.push(rest.slice(0, cut + 1));
                             rest = rest.slice(cut + 1);
                         }
@@ -780,39 +804,72 @@
 
         async function fetchChunkWithFallback(chunk, src, dst) {
             if (!chunk.trim()) return { text: chunk, ok: true };
-            const srcBase = src.split('-')[0];
-            const dstBase = dst.split('-')[0];
-
-            // Nguồn 1: Google GTX (Nhanh & chuẩn Unicode)
-            for (let attempt = 0; attempt < 2; attempt++) {
-                try {
-                    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(src)}&tl=${encodeURIComponent(dst)}&dt=t&q=${encodeURIComponent(chunk)}`;
-                    const res = await fetchWithTimeout(url, 7000);
-                    const data = await res.json();
-                    const translated = Array.isArray(data?.[0]) ? data[0].map(seg => seg?.[0] || '').join('') : '';
-                    if (translated && translated.trim()) return { text: translated, ok: true };
-                } catch {}
+            const chunkKey = `${src}|${dst}::${chunk}`;
+            if (chunkCache.has(chunkKey)) {
+                return { text: chunkCache.get(chunkKey), ok: true, cached: true };
             }
 
-            // Nguồn 2: MyMemory API
-            try {
-                const pair = `${src}|${dst}`;
-                const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk)}&langpair=${encodeURIComponent(pair)}`;
-                const res = await fetchWithTimeout(url, 8000);
-                const data = await res.json();
-                const translated = data?.responseData?.translatedText;
-                if (translated && !translated.includes('MYMEMORY WARNING')) return { text: translated, ok: true };
-            } catch {}
+            const srcBase = src.split('-')[0];
+            const dstBase = dst.split('-')[0];
+            let lastErr = '';
 
-            // Nguồn 3: Lingva Translate (Dự phòng)
-            try {
-                const url = `https://lingva.ml/api/v1/${encodeURIComponent(srcBase)}/${encodeURIComponent(dstBase)}/${encodeURIComponent(chunk)}`;
-                const res = await fetchWithTimeout(url, 8000);
-                const data = await res.json();
-                if (data?.translation && data.translation.trim()) return { text: data.translation, ok: true };
-            } catch {}
+            // Thử 2 vòng với độ trễ backoff nhẹ để triệt tiêu lỗi nghẽn tạm thời
+            for (let attempt = 0; attempt < 2; attempt++) {
+                // Nguồn 1: Google GTX (hỗ trợ tốt 1400+ ký tự/đoạn)
+                try {
+                    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(src)}&tl=${encodeURIComponent(dst)}&dt=t&q=${encodeURIComponent(chunk)}`;
+                    const res = await fetchWithTimeout(url, 9000);
+                    const data = await res.json();
+                    const translated = Array.isArray(data?.[0]) ? data[0].map(seg => seg?.[0] || '').join('') : '';
+                    if (translated && translated.trim()) {
+                        chunkCache.set(chunkKey, translated);
+                        return { text: translated, ok: true };
+                    }
+                } catch (e) { lastErr = 'GTX: ' + (e?.message || e); }
 
-            return { text: chunk, ok: false };
+                // Nguồn 2: Clients5 Google (tốc độ cao, ít bị CORS)
+                try {
+                    const url = `https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=${encodeURIComponent(src)}&tl=${encodeURIComponent(dst)}&q=${encodeURIComponent(chunk)}`;
+                    const res = await fetchWithTimeout(url, 9000);
+                    const data = await res.json();
+                    const translated = Array.isArray(data) ? (typeof data[0] === 'string' ? data[0] : data[0]?.[0]) : '';
+                    if (translated && translated.trim()) {
+                        chunkCache.set(chunkKey, translated);
+                        return { text: translated, ok: true };
+                    }
+                } catch (e) { lastErr = 'G5: ' + (e?.message || e); }
+
+                // Nguồn 3: MyMemory API (chỉ gọi khi đoạn <= 480 ký tự)
+                if (chunk.length <= 480) {
+                    try {
+                        const pair = `${src}|${dst}`;
+                        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk)}&langpair=${encodeURIComponent(pair)}`;
+                        const res = await fetchWithTimeout(url, 9000);
+                        const data = await res.json();
+                        const translated = data?.responseData?.translatedText;
+                        if (translated && !translated.includes('MYMEMORY WARNING')) {
+                            chunkCache.set(chunkKey, translated);
+                            return { text: translated, ok: true };
+                        }
+                    } catch (e) { lastErr = 'MyMemory: ' + (e?.message || e); }
+                }
+
+                // Nguồn 4: Lingva Translate
+                try {
+                    const url = `https://lingva.ml/api/v1/${encodeURIComponent(srcBase)}/${encodeURIComponent(dstBase)}/${encodeURIComponent(chunk)}`;
+                    const res = await fetchWithTimeout(url, 9000);
+                    const data = await res.json();
+                    if (data?.translation && data.translation.trim()) {
+                        chunkCache.set(chunkKey, data.translation);
+                        return { text: data.translation, ok: true };
+                    }
+                } catch (e) { lastErr = 'Lingva: ' + (e?.message || e); }
+
+                if (attempt === 0) await new Promise(r => setTimeout(r, 250));
+            }
+
+            console.warn('Tất cả nguồn dịch đều lỗi:', lastErr);
+            return { text: chunk, ok: false, err: lastErr };
         }
 
         async function doTranslate() {
@@ -849,40 +906,88 @@
                 return;
             }
 
-            try {
-                const chunks = splitTextIntoChunks(text, 450);
-                const results = [];
-                let failedChunks = 0;
-                const BATCH_SIZE = 2;
-
-                for (let i = 0; i < chunks.length; i += BATCH_SIZE) {
-                    const batch = chunks.slice(i, i + BATCH_SIZE);
-                    if (chunks.length > BATCH_SIZE) {
-                        statusEl.textContent = `Đang dịch ${Math.min(i + BATCH_SIZE, chunks.length)}/${chunks.length} đoạn...`;
-                    }
-                    const batchRes = await Promise.all(batch.map(ch => fetchChunkWithFallback(ch, src, dst)));
-                    batchRes.forEach(item => {
-                        if (!item.ok) failedChunks++;
-                        results.push(item.text);
+            // Ưu tiên Gemini AI nếu đã cấu hình Gemini API Key (dịch văn bản dài 1 lần cực nhanh, không bị CORS/429)
+            const geminiKey = (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
+            if (geminiKey) {
+                try {
+                    const targetName = dstLangEl.options[dstLangEl.selectedIndex]?.text || dst;
+                    statusEl.textContent = '✨ Đang dịch siêu tốc bằng Gemini AI...';
+                    const res = await fetch(getGeminiEndpoint(), {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{
+                                role: 'user',
+                                parts: [{ text: `Dịch chính xác toàn bộ văn bản sau sang ngôn ngữ "${targetName}". Giữ nguyên xuống dòng và định dạng, CHỈ trả về bản dịch, không giải thích thêm:\n\n${text}` }]
+                            }]
+                        })
                     });
+                    if (!res.ok) throw new Error('Gemini HTTP ' + res.status);
+                    const data = await res.json();
+                    const aiTranslated = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+                    if (aiTranslated) {
+                        persistTranslationCache(cacheKey, aiTranslated);
+                        dstTextEl.value = aiTranslated;
+                        const ms = (performance.now() - t0).toFixed(0);
+                        if (active) {
+                            addUsedCharsToOrder(active.id, text.length);
+                            syncStudioAccess();
+                            statusEl.textContent = `✨ ${ms}ms • Gemini AI (${active.planName})`;
+                        } else {
+                            statusEl.textContent = `✨ ${ms}ms • Gemini AI (Cache)`;
+                        }
+                        return;
+                    }
+                } catch (e) {
+                    console.warn('Gemini translate fallback:', e);
                 }
+            }
+
+            try {
+                const chunks = splitTextIntoChunks(text, 1400);
+                const results = new Array(chunks.length);
+                let failedChunks = 0;
+                let completedChunks = 0;
+                let lastErrMsg = '';
+                const CONCURRENCY = 3; // Chạy song song 3 luồng ổn định (nhanh gấp 3 lần mà không bị HTTP 429)
+
+                let cursor = 0;
+                async function worker() {
+                    while (cursor < chunks.length) {
+                        const idx = cursor++;
+                        const ch = chunks[idx];
+                        const item = await fetchChunkWithFallback(ch, src, dst);
+                        results[idx] = item.text;
+                        if (!item.ok) {
+                            failedChunks++;
+                            if (item.err) lastErrMsg = item.err;
+                        }
+                        completedChunks++;
+                        if (chunks.length > 1) {
+                            statusEl.textContent = `⚡ Đang dịch song song ${completedChunks}/${chunks.length} đoạn...`;
+                        }
+                    }
+                }
+
+                const workers = Array.from({ length: Math.min(CONCURRENCY, chunks.length) }, () => worker());
+                await Promise.all(workers);
 
                 const finalResult = results.join('');
                 dstTextEl.value = finalResult;
                 const ms = (performance.now() - t0).toFixed(0);
 
-                // Chỉ lưu Cache & trừ ký tự khi dịch thành công 100%
+                // Chỉ lưu Cache bền vững & trừ ký tự khi dịch thành công 100%
                 if (failedChunks === 0) {
-                    translationCache.set(cacheKey, finalResult);
+                    persistTranslationCache(cacheKey, finalResult);
                     if (active) {
                         addUsedCharsToOrder(active.id, text.length);
                         syncStudioAccess();
-                        statusEl.textContent = `⚡ ${ms}ms • Đã dịch (${active.planName})`;
+                        statusEl.textContent = `⚡ ${ms}ms • Siêu tốc 3 luồng (${active.planName})`;
                     } else {
-                        statusEl.textContent = `⚡ ${ms}ms • Lần sau <0.5ms (Cache)`;
+                        statusEl.textContent = `⚡ ${ms}ms • Siêu tốc 3 luồng (Cache)`;
                     }
                 } else {
-                    statusEl.textContent = `⚠️ ${failedChunks}/${chunks.length} đoạn tạm nghẽn (không trừ ký tự)`;
+                    statusEl.textContent = `⚠️ ${failedChunks}/${chunks.length} đoạn lỗi (${lastErrMsg || 'không trừ ký tự'})`;
                     showToast(`Mạng/API dịch tạm nghẽn ở ${failedChunks} đoạn — không trừ ký tự của bạn, hãy thử bấm Dịch ngay lại!`, 'error');
                 }
             } catch {
