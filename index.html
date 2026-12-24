@@ -83,7 +83,7 @@
             <nav class="hidden md:flex items-center gap-5 text-xs font-medium text-slate-300">
                 <a href="#translator" class="hover:text-cyan-300 transition">Dịch Thuật</a>
                 <a href="#ai-tutor" class="hover:text-emerald-300 transition">Hỏi Đáp AI</a>
-                <a href="#pricing" class="hover:text-cyan-300 transition">8 Gói Cước</a>
+                <a href="#pricing" class="hover:text-cyan-300 transition">9 Gói Cước</a>
                 <a href="#register" class="hover:text-cyan-300 transition">Thanh Toán QR</a>
                 <button type="button" onclick="openAdminDirect()" class="hover:text-amber-300 transition font-semibold">🔒 Admin</button>
             </nav>
@@ -101,7 +101,7 @@
             <nav class="flex md:hidden w-full items-center gap-2 overflow-x-auto pt-2 border-t border-white/10 text-[11px] font-medium text-slate-300">
                 <a href="#translator" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 whitespace-nowrap">Dịch Thuật</a>
                 <a href="#ai-tutor" class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 whitespace-nowrap">🤖 Hỏi Đáp AI</a>
-                <a href="#pricing" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 whitespace-nowrap">8 Gói Cước</a>
+                <a href="#pricing" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 whitespace-nowrap">9 Gói Cước</a>
                 <a href="#register" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 whitespace-nowrap">Thanh Toán QR</a>
                 <button type="button" onclick="openAdminDirect()" class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 whitespace-nowrap font-semibold">🔒 Admin</button>
             </nav>
@@ -117,7 +117,7 @@
                 Nền Tảng Dịch Thuật Đa Ngôn Ngữ <span class="bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400 bg-clip-text text-transparent">Thế Hệ Mới</span>
             </h1>
             <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
-                Dịch nhanh 15+ ngôn ngữ toàn cầu, tốc độ đệm &lt;0.5ms, dịch trực tiếp hình ảnh AI, tự động hóa đăng ký gói từ 9.000đ và thanh toán VietQR BIDV.
+                Dịch nhanh 10+ ngôn ngữ toàn cầu, đa nguồn tự động dự phòng (Google GTX → MyMemory → Lingva), tốc độ đệm &lt;0.5ms, dịch ảnh AI &amp; 9 gói cước tính ký tự theo ngày từ 9.000đ.
             </p>
 
             <!-- Prominent Top Account Onboarding Card -->
@@ -145,7 +145,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <h2 class="font-display text-xl font-bold text-white">Studio Dịch Thuật Thông Minh</h2>
-                        <p class="text-xs text-slate-400">Siêu tốc &lt;0.5ms với bộ nhớ đệm Cache, hỗ trợ dịch hình ảnh AI, đọc phát âm (TTS) và sao chép 1 chạm.</p>
+                        <p class="text-xs text-slate-400">Siêu tốc &lt;0.5ms với Cache, cắt đoạn an toàn 450 ký tự, dự phòng 3 nguồn API chống nghẽn khi dịch bài dài.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 text-xs">
                         <span id="studio-plan-badge" class="px-2.5 py-1 rounded-full bg-slate-800 border border-white/10 text-slate-300 font-semibold">Chưa kích hoạt gói</span>
@@ -195,20 +195,25 @@
             </div>
         </section>
 
-        <!-- AI Language Tutor & Q&A Chatbot Section (199k+ Unlocked + Free Quick Preview) -->
+        <!-- AI Language Tutor & Q&A Chatbot Section -->
         <section id="ai-tutor" class="mb-14">
             <div class="glass rounded-3xl p-5 sm:p-7 space-y-5 border border-emerald-400/20">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <h2 class="font-display text-xl font-bold text-white flex items-center gap-2">
                             🤖 Trợ Lý AI Hỏi Đáp Ngôn Ngữ &amp; Ngữ Pháp
-                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold border border-emerald-400/30">Mở khóa từ 199k+</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold border border-emerald-400/30">Mở khóa tự do</span>
                         </h2>
-                        <p class="text-xs text-slate-400">Tư duy phân tích sâu như GPT-5 / Claude AI, nhớ mạch hội thoại nhiều lượt &amp; hiển thị Markdown đẹp mắt.</p>
+                        <p class="text-xs text-slate-400">Giao tiếp tự nhiên, dịch câu ngay trong chat, tính nhanh phép toán, nhớ mạch hội thoại &amp; hỗ trợ Markdown.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <span id="tutor-access-badge" class="px-3 py-1 rounded-full bg-slate-800 border border-white/10 text-slate-300 text-xs font-semibold">Xem thử miễn phí</span>
-                        <button id="tutor-key-btn" type="button" title="Cài đặt Gemini API Key để AI trả lời không giới hạn như GPT-5/Claude" class="px-2.5 py-1 rounded-full bg-indigo-500/20 hover:bg-indigo-500/35 border border-indigo-400/30 text-indigo-200 text-[11px] transition">🔑 API Key</button>
+                        <span id="tutor-access-badge" class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-semibold">✅ Sẵn sàng trò chuyện</span>
+                        <select id="tutor-provider" class="rounded-full bg-slate-900/90 border border-white/10 px-3 py-1 text-[11px] text-white focus:outline-none focus:border-emerald-400">
+                            <option value="gemini">✨ Gemini</option>
+                            <option value="openai">🟢 OpenAI GPT</option>
+                            <option value="claude">🟠 Claude</option>
+                        </select>
+                        <button id="tutor-key-btn" type="button" title="Tùy chọn: Gắn API Key riêng của Gemini / GPT / Claude" class="px-2.5 py-1 rounded-full bg-indigo-500/20 hover:bg-indigo-500/35 border border-indigo-400/30 text-indigo-200 text-[11px] transition">🔑 API Key</button>
                         <button id="tutor-clear-btn" type="button" title="Xóa lịch sử trò chuyện" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-rose-500/20 hover:text-rose-300 border border-white/10 text-slate-300 text-[11px] transition">🗑️ Làm mới</button>
                     </div>
                 </div>
@@ -252,7 +257,7 @@
                     <button type="button" data-q="Cấu trúc câu điều kiện loại 1, 2, 3" class="tutor-quick-btn px-3 py-1.5 rounded-full bg-white/10 hover:bg-emerald-500/20 hover:text-emerald-200 border border-white/10 text-slate-200 transition">📘 Câu điều kiện 1-2-3</button>
                     <button type="button" data-q="Từ vựng chuyên ngành CNTT & An ninh mạng" class="tutor-quick-btn px-3 py-1.5 rounded-full bg-white/10 hover:bg-emerald-500/20 hover:text-emerald-200 border border-white/10 text-slate-200 transition">🔐 Từ vựng CNTT &amp; ANM</button>
                     <button type="button" data-q="Mẫu câu tiếng Anh giao tiếp cho người đi làm" class="tutor-quick-btn px-3 py-1.5 rounded-full bg-white/10 hover:bg-emerald-500/20 hover:text-emerald-200 border border-white/10 text-slate-200 transition">💼 Tiếng Anh đi làm</button>
-                    <button type="button" data-q="Mẹo học từ vựng tiếng Anh cho học sinh lớp 1-5" class="tutor-quick-btn px-3 py-1.5 rounded-full bg-white/10 hover:bg-emerald-500/20 hover:text-emerald-200 border border-white/10 text-slate-200 transition">🎒 Học sinh lớp 1-5</button>
+                    <button type="button" data-q="Giá các gói dịch thuật và cách thanh toán QR" class="tutor-quick-btn px-3 py-1.5 rounded-full bg-white/10 hover:bg-emerald-500/20 hover:text-emerald-200 border border-white/10 text-slate-200 transition">💳 Giá gói &amp; Thanh toán</button>
                 </div>
 
                 <!-- Chat Messages Area -->
@@ -260,30 +265,26 @@
                     <div class="flex gap-2.5 items-start">
                         <div class="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center shrink-0">🤖</div>
                         <div class="bg-slate-900/90 border border-white/10 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-slate-200 leading-relaxed max-w-[88%]">
-                            Xin chào! Mình là <strong>Trợ lý AI LETUCHIENGION PRO</strong>. Mình có thể giải đáp cấu trúc ngữ pháp, từ vựng và kiến thức chuyên ngành (đặc biệt <strong>Tiếng Anh</strong>) từ <strong>Lớp 1–12, Đại học/Cao đẳng đến Người đi làm</strong>.<br />
-                            <span class="text-emerald-300">💡 Bấm các nút câu hỏi mẫu miễn phí phía trên, hoặc đăng ký gói từ <strong>199.000đ/tháng</strong> để chat tự do không giới hạn!</span>
+                            Chào bạn! Mình là <strong>Trợ lý AI LETUCHIENGION PRO</strong>. Mình nói chuyện tự nhiên, trả lời câu hỏi, tính nhanh phép toán (vd: <code>25 * 4 + 10</code>), dịch trực tiếp (vd: <code>dịch xin chào sang tiếng anh</code>), và tư vấn gói cước ngay tại đây!
                         </div>
                     </div>
                 </div>
 
                 <!-- Chat Input Form -->
                 <form id="tutor-chat-form" class="flex flex-col sm:flex-row gap-2">
-                    <input id="tutor-input" type="text" placeholder="Nhập câu hỏi về ngữ pháp, từ vựng, chuyên ngành..." class="flex-1 rounded-xl bg-slate-900/90 border border-white/10 px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
-                    <div class="flex gap-2">
-                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-bold text-xs transition whitespace-nowrap">Gửi câu hỏi</button>
-                        <button id="tutor-upgrade-btn" type="button" class="px-4 py-2.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 text-amber-300 border border-amber-400/30 font-semibold text-xs transition whitespace-nowrap">Nâng cấp 199k+</button>
-                    </div>
+                    <input id="tutor-input" type="text" placeholder="Nhắn tin tự nhiên, hỏi ngữ pháp, dịch câu hoặc tính toán..." class="flex-1 rounded-xl bg-slate-900/90 border border-white/10 px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-bold text-xs transition whitespace-nowrap">Gửi câu hỏi</button>
                 </form>
             </div>
         </section>
 
-        <!-- Pricing Section (8 Tiers) -->
+        <!-- Pricing Section (9 Tiers) -->
         <section id="pricing" class="mb-14 space-y-6">
             <div class="text-center space-y-2">
-                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">8 Gói Dịch Vụ Tự Động Gia Hạn</h2>
-                <p class="text-xs sm:text-sm text-slate-400">Chọn gói phù hợp — thanh toán VietQR động BIDV &amp; tự động kích hoạt sau khi xác nhận.</p>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">9 Gói Dịch Vụ — Hạn Mức Ký Tự Theo Ngày</h2>
+                <p class="text-xs sm:text-sm text-slate-400">Toàn bộ 9 gói (9k đến 499k) đều tính ký tự theo ngày — thanh toán VietQR động BIDV &amp; tự động kích hoạt.</p>
             </div>
-            <div id="plans-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+            <div id="plans-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </section>
 
         <!-- Registration & Dynamic VietQR Payment Section -->
@@ -328,7 +329,7 @@
                 <div class="rounded-2xl bg-slate-950/70 border border-cyan-400/20 p-5 space-y-4 text-center">
                     <div class="text-xs font-bold text-cyan-300">QUÉT MÃ VIETQR ĐỘNG — TỰ ĐIỀN SỐ TIỀN &amp; NỘI DUNG</div>
                     <div class="bg-white rounded-2xl p-3 max-w-[240px] mx-auto shadow-xl">
-                        <img id="bidv-qr-img" src="qrcode.jpg" alt="QR BIDV 8828255483" class="w-full h-auto rounded-lg" />
+                        <img id="bidv-qr-img" src="https://img.vietqr.io/image/BIDV-8828255483-compact2.png?amount=9000&accountName=LE%20NGOC%20TU" alt="QR BIDV 8828255483" class="w-full h-auto rounded-lg" onerror="this.src='https://placehold.co/240x240/e2e8f0/0f172a?text=QR+BIDV'" />
                     </div>
                     <div class="text-xs text-slate-300 space-y-1 text-left bg-slate-900/80 rounded-xl p-3 border border-white/5">
                         <div class="flex justify-between"><span class="text-slate-400">Ngân hàng:</span><strong class="text-white">BIDV (CN Thành Vinh)</strong></div>
@@ -362,7 +363,6 @@
 
         <!-- Admin Database Section (Password Protected) -->
         <section id="admin" class="mb-10">
-            <!-- Locked View -->
             <div id="admin-lock-box" class="glass rounded-3xl p-6 max-w-md mx-auto text-center space-y-4 border border-amber-400/25">
                 <div class="text-3xl">🔒</div>
                 <div>
@@ -375,7 +375,6 @@
                 </form>
             </div>
 
-            <!-- Unlocked View -->
             <div id="admin-panel" class="hidden glass rounded-3xl p-6 space-y-5 border border-emerald-400/25">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div>
@@ -395,12 +394,12 @@
                     </div>
                 </div>
 
-                <!-- EmailJS Config Panel for Real Gmail Sending -->
+                <!-- EmailJS Config Panel -->
                 <div class="rounded-2xl bg-slate-950/70 border border-cyan-400/20 p-4 space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <h3 class="text-xs font-bold text-cyan-300">✉️ Cấu hình gửi Email tự động về Gmail khách hàng (EmailJS)</h3>
-                            <p class="text-[11px] text-slate-400">Nhập key từ <strong>emailjs.com</strong> để hệ thống tự động bắn mail thật — khách không cần gửi chay.</p>
+                            <p class="text-[11px] text-slate-400">Nhập key từ <strong>emailjs.com</strong> để hệ thống tự động bắn mail thật.</p>
                         </div>
                         <span id="emailjs-status-badge" class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold">Chế độ xem trước</span>
                     </div>
@@ -415,14 +414,14 @@
                     </div>
                 </div>
 
-                <!-- Cloud Database (Firebase Firestore) Real-time Sync Panel -->
+                <!-- Cloud Database (Firebase Firestore) Panel -->
                 <div class="rounded-2xl bg-slate-950/70 border border-emerald-400/25 p-4 space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <h3 class="text-xs font-bold text-emerald-300">☁️ Đồng bộ Database đám mây Real-time (Firebase Firestore)</h3>
-                            <p class="text-[11px] text-slate-400">Dán JSON <code class="text-cyan-300">firebaseConfig</code> từ <strong>console.firebase.google.com</strong> để khách đăng ký trên điện thoại / máy khác là Admin thấy ngay!</p>
+                            <p class="text-[11px] text-slate-400">Dán JSON <code class="text-cyan-300">firebaseConfig</code> nếu muốn đổi dự án Cloud.</p>
                         </div>
-                        <span id="fb-status-badge" class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold">Chế độ cục bộ (localStorage)</span>
+                        <span id="fb-status-badge" class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold">Đang kết nối...</span>
                     </div>
                     <textarea id="fb-config-input" rows="3" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}' class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3 py-2 text-[11px] font-mono text-white focus:outline-none focus:border-emerald-400"></textarea>
                     <div class="flex flex-wrap gap-2">
@@ -477,6 +476,32 @@
     <!-- Toast Notification -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl glass border border-cyan-400/40 text-sm text-white shadow-2xl"></div>
 
+    <!-- AI API Key Modal (Optional) -->
+    <div id="ai-key-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass rounded-3xl w-full max-w-md p-6 space-y-4 border border-indigo-400/30 relative">
+            <button id="close-ai-key-btn" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 text-sm">✕</button>
+            <div>
+                <h3 class="font-display text-lg font-bold text-white">🔑 Cài Đặt API Key (Tùy chọn)</h3>
+                <p class="text-[11px] text-slate-400">Không bắt buộc! Nếu bạn muốn dùng Dịch ảnh AI hoặc gọi API trực tiếp từ Gemini / OpenAI / Claude, hãy dán key cá nhân vào đây (chỉ lưu trên trình duyệt của bạn).</p>
+            </div>
+            <div class="space-y-3 text-xs">
+                <div class="space-y-1">
+                    <label class="text-cyan-300 font-semibold">✨ Google Gemini API Key (Dùng cho cả Dịch ảnh AI)</label>
+                    <input id="key-gemini-input" type="password" placeholder="AIzaSy..." class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400" />
+                </div>
+                <div class="space-y-1">
+                    <label class="text-emerald-300 font-semibold">🟢 OpenAI GPT API Key</label>
+                    <input id="key-openai-input" type="password" placeholder="sk-..." class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-400" />
+                </div>
+                <div class="space-y-1">
+                    <label class="text-amber-300 font-semibold">🟠 Anthropic Claude API Key</label>
+                    <input id="key-claude-input" type="password" placeholder="sk-ant-..." class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+                </div>
+            </div>
+            <button id="save-ai-keys-btn" type="button" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-bold text-xs transition">💾 Lưu Cấu Hình API Key</button>
+        </div>
+    </div>
+
     <!-- Email Auto-Notification Viewer Modal -->
     <div id="email-log-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="glass rounded-3xl w-full max-w-lg p-6 space-y-4 border border-emerald-400/30 relative">
@@ -501,7 +526,6 @@
         <div class="glass rounded-3xl w-full max-w-md p-6 space-y-4 relative border border-cyan-400/25">
             <button id="close-auth-btn" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 text-sm">✕</button>
 
-            <!-- Logged-in Profile View -->
             <div id="auth-profile-view" class="hidden space-y-4">
                 <h3 class="font-display text-lg font-bold text-white">Tài Khoản Khách Hàng</h3>
                 <div class="rounded-2xl bg-slate-950/70 border border-white/10 p-4 text-xs space-y-2">
@@ -513,7 +537,6 @@
                 <button id="customer-logout-btn" type="button" class="w-full py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 font-bold text-xs transition">Đăng xuất tài khoản</button>
             </div>
 
-            <!-- Login / Register Forms View -->
             <div id="auth-forms-view" class="space-y-4">
                 <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-900/90 text-xs font-bold">
                     <button id="tab-login-btn" type="button" class="py-2 rounded-lg bg-cyan-500 text-slate-950 transition">Đăng Nhập</button>
@@ -539,7 +562,7 @@
 
     <script>
         // ============================================================
-        // 1. CẤU HÌNH HỆ THỐNG & DỮ LIỆU CỐT LÕI
+        // 1. CẤU HÌNH HỆ THỐNG & 9 GÓI CƯỚC THEO NGÀY
         // ============================================================
         const ADMIN_PASS = 'LNT@2026';
         const DB_KEY = 'lvp_orders_db';
@@ -550,19 +573,21 @@
         const EMAILJS_STORAGE_KEY = 'lvp_emailjs_config';
         const FB_CONFIG_KEY = 'lvp_firebase_config';
         const GEMINI_KEY_STORAGE = 'lvp_gemini_api_key';
+        const OPENAI_KEY_STORAGE = 'lvp_openai_api_key';
+        const CLAUDE_KEY_STORAGE = 'lvp_claude_api_key';
+        const TUTOR_PROVIDER_STORAGE = 'lvp_tutor_provider';
+        const TUTOR_HISTORY_KEY = 'lvp_tutor_chat_history';
 
         function getGeminiEndpoint() {
             const key = (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
             return `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`;
         }
-
         function getSavedFirebaseConfig() {
             try {
                 const raw = localStorage.getItem(FB_CONFIG_KEY);
                 return raw ? JSON.parse(raw) : null;
             } catch { return null; }
         }
-
         function getEmailJSConfig() {
             try {
                 const saved = JSON.parse(localStorage.getItem(EMAILJS_STORAGE_KEY) || 'null');
@@ -574,14 +599,15 @@
         }
 
         const PLANS = [
-            { id: '9k', name: 'Khởi Đầu', price: 9000, quota: '15.000 ký tự/tháng', badge: 'Rẻ nhất' },
-            { id: '19k', name: 'Cơ Bản', price: 19000, quota: '40.000 ký tự/tháng', badge: 'Tiết kiệm' },
-            { id: '39k', name: 'Sinh Viên', price: 39000, quota: '100.000 ký tự/tháng', badge: 'Phổ biến' },
-            { id: '59k', name: 'Tiêu Chuẩn', price: 59000, quota: '200.000 ký tự/tháng', badge: 'Đề xuất' },
-            { id: '99k', name: 'Chuyên Nghiệp', price: 99000, quota: '500.000 ký tự/tháng', badge: 'Hot' },
-            { id: '199k', name: 'Doanh Nghiệp', price: 199000, quota: '1.500.000 ký tự/tháng + Hỏi đáp AI', badge: 'Team' },
-            { id: '299k', name: 'Cao Cấp', price: 299000, quota: '3.000.000 ký tự/tháng + Hỏi đáp AI', badge: 'Pro' },
-            { id: '499k', name: 'VIP Không Giới Hạn', price: 499000, quota: 'Không giới hạn + API + Hỏi đáp AI', badge: 'VIP' }
+            { id: '9k', name: 'Khởi Đầu', price: 9000, quota: '15.000 ký tự/ngày', badge: 'Rẻ nhất' },
+            { id: '19k', name: 'Cơ Bản', price: 19000, quota: '40.000 ký tự/ngày', badge: 'Tiết kiệm' },
+            { id: '39k', name: 'Sinh Viên', price: 39000, quota: '100.000 ký tự/ngày', badge: 'Phổ biến' },
+            { id: '59k', name: 'Tiêu Chuẩn', price: 59000, quota: '200.000 ký tự/ngày', badge: 'Đề xuất' },
+            { id: '99k', name: 'Chuyên Nghiệp', price: 99000, quota: '500.000 ký tự/ngày', badge: 'Hot' },
+            { id: '199k', name: 'Doanh Nghiệp', price: 199000, quota: '3.000.000 ký tự/ngày + Công cụ AI', badge: 'Team' },
+            { id: '299k', name: 'Cao Cấp', price: 299000, quota: '5.000.000 ký tự/ngày + Công cụ AI', badge: 'Pro' },
+            { id: '399k', name: 'Siêu Cấp', price: 399000, quota: '6.000.000 ký tự/ngày + Công cụ AI', badge: 'Ultra' },
+            { id: '499k', name: 'VIP Không Giới Hạn', price: 499000, quota: '20.000.000 ký tự/ngày + API + AI', badge: 'VIP' }
         ];
 
         const LANGS = [
@@ -673,7 +699,7 @@
         })();
 
         // ============================================================
-        // 3. STUDIO DỊCH THUẬT (0.5MS CACHE + DỊCH HÌNH ẢNH AI)
+        // 3. STUDIO DỊCH THUẬT (ĐA NGUỒN + CẮT ĐOẠN 450 KÝ TỰ + CHỐNG CACHE SAI)
         // ============================================================
         const srcLangEl = document.getElementById('src-lang');
         const dstLangEl = document.getElementById('dst-lang');
@@ -690,6 +716,7 @@
 
         let transTimer;
         const translationCache = new Map();
+
         function getPlanQuotaLimit(planName) {
             const limits = {
                 'Khởi Đầu': 15000,
@@ -697,16 +724,95 @@
                 'Sinh Viên': 100000,
                 'Tiêu Chuẩn': 200000,
                 'Chuyên Nghiệp': 500000,
-                'Doanh Nghiệp': 1500000,
-                'Cao Cấp': 3000000,
-                'VIP Không Giới Hạn': Infinity
+                'Doanh Nghiệp': 3000000,
+                'Cao Cấp': 5000000,
+                'Siêu Cấp': 6000000,
+                'VIP Không Giới Hạn': 20000000
             };
             return limits[planName] ?? 15000;
         }
+
         function addUsedCharsToOrder(orderId, count) {
             if (!orderId || !count) return;
             const list = loadDB().map(r => r.id === orderId ? { ...r, usedChars: Number(r.usedChars || 0) + count } : r);
             saveDB(list);
+        }
+
+        function splitTextIntoChunks(text, maxLen = 450) {
+            const chunks = [];
+            const paragraphs = text.split(/(\n+)/);
+            let current = '';
+            for (const part of paragraphs) {
+                if ((current + part).length <= maxLen) {
+                    current += part;
+                } else {
+                    if (current) chunks.push(current);
+                    if (part.length <= maxLen) {
+                        current = part;
+                    } else {
+                        let rest = part;
+                        while (rest.length > maxLen) {
+                            let cut = rest.lastIndexOf('. ', maxLen);
+                            if (cut < 100) cut = rest.lastIndexOf(' ', maxLen);
+                            if (cut < 50) cut = maxLen;
+                            chunks.push(rest.slice(0, cut + 1));
+                            rest = rest.slice(cut + 1);
+                        }
+                        current = rest;
+                    }
+                }
+            }
+            if (current) chunks.push(current);
+            return chunks;
+        }
+
+        async function fetchWithTimeout(url, timeoutMs = 8000) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            try {
+                const res = await fetch(url, { signal: controller.signal });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res;
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        async function fetchChunkWithFallback(chunk, src, dst) {
+            if (!chunk.trim()) return { text: chunk, ok: true };
+            const srcBase = src.split('-')[0];
+            const dstBase = dst.split('-')[0];
+
+            // Nguồn 1: Google GTX (Nhanh & chuẩn Unicode)
+            for (let attempt = 0; attempt < 2; attempt++) {
+                try {
+                    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(src)}&tl=${encodeURIComponent(dst)}&dt=t&q=${encodeURIComponent(chunk)}`;
+                    const res = await fetchWithTimeout(url, 7000);
+                    const data = await res.json();
+                    const translated = Array.isArray(data?.[0]) ? data[0].map(seg => seg?.[0] || '').join('') : '';
+                    if (translated && translated.trim()) return { text: translated, ok: true };
+                } catch {}
+            }
+
+            // Nguồn 2: MyMemory API
+            try {
+                const pair = `${src}|${dst}`;
+                const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk)}&langpair=${encodeURIComponent(pair)}`;
+                const res = await fetchWithTimeout(url, 8000);
+                const data = await res.json();
+                const translated = data?.responseData?.translatedText;
+                if (translated && !translated.includes('MYMEMORY WARNING')) return { text: translated, ok: true };
+            } catch {}
+
+            // Nguồn 3: Lingva Translate (Dự phòng)
+            try {
+                const url = `https://lingva.ml/api/v1/${encodeURIComponent(srcBase)}/${encodeURIComponent(dstBase)}/${encodeURIComponent(chunk)}`;
+                const res = await fetchWithTimeout(url, 8000);
+                const data = await res.json();
+                if (data?.translation && data.translation.trim()) return { text: data.translation, ok: true };
+            } catch {}
+
+            return { text: chunk, ok: false };
         }
 
         async function doTranslate() {
@@ -716,7 +822,6 @@
             const user = getCurrentUser();
             const active = getActiveOrderForUser(user);
 
-            // Chưa có gói kích hoạt -> chỉ cho dịch thử tối đa 150 ký tự
             if (!active) {
                 if (text.length > 150) {
                     statusEl.textContent = '⚠️ Vượt quá 150 ký tự dùng thử';
@@ -727,16 +832,16 @@
                 const limit = getPlanQuotaLimit(active.planName);
                 const used = Number(active.usedChars || 0);
                 if (limit !== Infinity && used + text.length > limit) {
-                    statusEl.textContent = '⚠️ Hết hạn mức ký tự gói';
-                    return showToast(`Gói ${active.planName} đã hết hạn mức ký tự tháng này!`, 'error');
+                    statusEl.textContent = '⚠️ Hết hạn mức ký tự hôm nay';
+                    return showToast(`Gói ${active.planName} đã hết hạn mức ${limit.toLocaleString('vi-VN')} ký tự/ngày!`, 'error');
                 }
             }
 
-            const pair = `${srcLangEl.value}|${dstLangEl.value}`;
-            const cacheKey = `${pair}::${text}`;
+            const src = srcLangEl.value;
+            const dst = dstLangEl.value;
+            const cacheKey = `${src}|${dst}::${text}`;
             const t0 = performance.now();
 
-            // Trả về siêu tốc ~0.1ms - 0.5ms nếu đã có trong bộ nhớ đệm
             if (translationCache.has(cacheKey)) {
                 dstTextEl.value = translationCache.get(cacheKey);
                 const ms = Math.max(0.1, performance.now() - t0).toFixed(2);
@@ -745,73 +850,65 @@
             }
 
             try {
-                // Tự động cắt nhỏ văn bản <= 450 ký tự để tránh lỗi giới hạn 500 ký tự của API MyMemory
-                const chunks = [];
-                const paragraphs = text.split(/(\n+)/);
-                let current = '';
-                for (const part of paragraphs) {
-                    if ((current + part).length <= 450) {
-                        current += part;
-                    } else {
-                        if (current) chunks.push(current);
-                        if (part.length <= 450) {
-                            current = part;
-                        } else {
-                            let rest = part;
-                            while (rest.length > 450) {
-                                let cut = rest.lastIndexOf('. ', 450);
-                                if (cut < 100) cut = rest.lastIndexOf(' ', 450);
-                                if (cut < 50) cut = 450;
-                                chunks.push(rest.slice(0, cut + 1));
-                                rest = rest.slice(cut + 1);
-                            }
-                            current = rest;
-                        }
-                    }
-                }
-                if (current) chunks.push(current);
-
+                const chunks = splitTextIntoChunks(text, 450);
                 const results = [];
-                for (let i = 0; i < chunks.length; i++) {
-                    const chunk = chunks[i];
-                    if (!chunk.trim()) { results.push(chunk); continue; }
-                    if (chunks.length > 1) {
-                        statusEl.textContent = `Đang dịch phần ${i + 1}/${chunks.length}...`;
+                let failedChunks = 0;
+                const BATCH_SIZE = 2;
+
+                for (let i = 0; i < chunks.length; i += BATCH_SIZE) {
+                    const batch = chunks.slice(i, i + BATCH_SIZE);
+                    if (chunks.length > BATCH_SIZE) {
+                        statusEl.textContent = `Đang dịch ${Math.min(i + BATCH_SIZE, chunks.length)}/${chunks.length} đoạn...`;
                     }
-                    const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk)}&langpair=${encodeURIComponent(pair)}`);
-                    if (!res.ok) throw new Error('HTTP ' + res.status);
-                    const data = await res.json();
-                    const translated = data?.responseData?.translatedText;
-                    if (!translated) throw new Error('No translation');
-                    results.push(translated);
+                    const batchRes = await Promise.all(batch.map(ch => fetchChunkWithFallback(ch, src, dst)));
+                    batchRes.forEach(item => {
+                        if (!item.ok) failedChunks++;
+                        results.push(item.text);
+                    });
                 }
 
                 const finalResult = results.join('');
-                translationCache.set(cacheKey, finalResult);
                 dstTextEl.value = finalResult;
                 const ms = (performance.now() - t0).toFixed(0);
-                if (active) {
-                    addUsedCharsToOrder(active.id, text.length);
-                    syncStudioAccess();
-                    statusEl.textContent = `⚡ ${ms}ms • Đã dịch (${active.planName})`;
+
+                // Chỉ lưu Cache & trừ ký tự khi dịch thành công 100%
+                if (failedChunks === 0) {
+                    translationCache.set(cacheKey, finalResult);
+                    if (active) {
+                        addUsedCharsToOrder(active.id, text.length);
+                        syncStudioAccess();
+                        statusEl.textContent = `⚡ ${ms}ms • Đã dịch (${active.planName})`;
+                    } else {
+                        statusEl.textContent = `⚡ ${ms}ms • Lần sau <0.5ms (Cache)`;
+                    }
                 } else {
-                    statusEl.textContent = `⚡ ${ms}ms • Lần sau <0.5ms (Cache)`;
+                    statusEl.textContent = `⚠️ ${failedChunks}/${chunks.length} đoạn tạm nghẽn (không trừ ký tự)`;
+                    showToast(`Mạng/API dịch tạm nghẽn ở ${failedChunks} đoạn — không trừ ký tự của bạn, hãy thử bấm Dịch ngay lại!`, 'error');
                 }
             } catch {
-                dstTextEl.value = `[Bản dịch mẫu] ${text}`;
-                statusEl.textContent = active ? `Chế độ ngoại tuyến (${active.planName})` : 'Chế độ ngoại tuyến';
+                statusEl.textContent = '⚠️ Mất kết nối API dịch (không trừ ký tự)';
+                showToast('Không thể kết nối máy chủ dịch thuật lúc này, vui lòng thử lại.', 'error');
             }
         }
 
+        // Modal API Key (Tùy chọn)
+        const aiKeyModal = document.getElementById('ai-key-modal');
         document.getElementById('tutor-key-btn')?.addEventListener('click', () => {
-            const current = localStorage.getItem(GEMINI_KEY_STORAGE) || '';
-            const next = prompt('Nhập Gemini API Key của bạn (lấy miễn phí tại aistudio.google.com) để bật Dịch ảnh AI & Chatbot GPT-5/Claude không giới hạn:', current);
-            if (next === null) return;
-            localStorage.setItem(GEMINI_KEY_STORAGE, next.trim());
-            showToast(next.trim() ? '✅ Đã lưu Gemini API Key!' : 'Đã xóa Gemini API Key (dùng chế độ dự phòng).');
+            document.getElementById('key-gemini-input').value = localStorage.getItem(GEMINI_KEY_STORAGE) || '';
+            document.getElementById('key-openai-input').value = localStorage.getItem(OPENAI_KEY_STORAGE) || '';
+            document.getElementById('key-claude-input').value = localStorage.getItem(CLAUDE_KEY_STORAGE) || '';
+            aiKeyModal?.classList.remove('hidden');
+        });
+        document.getElementById('close-ai-key-btn')?.addEventListener('click', () => aiKeyModal?.classList.add('hidden'));
+        document.getElementById('save-ai-keys-btn')?.addEventListener('click', () => {
+            localStorage.setItem(GEMINI_KEY_STORAGE, document.getElementById('key-gemini-input').value.trim());
+            localStorage.setItem(OPENAI_KEY_STORAGE, document.getElementById('key-openai-input').value.trim());
+            localStorage.setItem(CLAUDE_KEY_STORAGE, document.getElementById('key-claude-input').value.trim());
+            aiKeyModal?.classList.add('hidden');
+            showToast('✅ Đã lưu cấu hình API Key!');
         });
 
-        // Dịch trực tiếp nội dung từ hình ảnh (OCR / Gemini Vision)
+        // Dịch trực tiếp từ hình ảnh (Gemini Vision)
         const imgTranslateInput = document.getElementById('img-translate-input');
         document.getElementById('img-translate-btn')?.addEventListener('click', () => imgTranslateInput?.click());
         imgTranslateInput?.addEventListener('change', async e => {
@@ -820,7 +917,8 @@
             const key = (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
             if (!key) {
                 e.target.value = '';
-                return showToast('Bấm nút "🔑 API Key" trong mục Hỏi Đáp AI để dán Gemini API Key trước khi dịch ảnh!', 'info');
+                document.getElementById('tutor-key-btn')?.click();
+                return showToast('Dịch ảnh AI cần Gemini API Key — vui lòng dán key vào hộp thoại!', 'info');
             }
             statusEl.textContent = '📷 Đang đọc & dịch ảnh...';
             try {
@@ -844,7 +942,7 @@
                         }]
                     })
                 });
-                if (!res.ok) throw new Error('Vision API error ' + res.status);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
                 const data = await res.json();
                 const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
                 const parts = raw.split('[DỊCH]');
@@ -857,9 +955,9 @@
                 document.getElementById('char-count').textContent = `${srcTextEl.value.length} ký tự`;
                 statusEl.textContent = '📷 Đã dịch ảnh hoàn tất ✓';
                 showToast('Đã trích xuất và dịch văn bản từ ảnh!');
-            } catch {
-                statusEl.textContent = 'Không thể dịch ảnh lúc này';
-                showToast('Kiểm tra lại Gemini API Key hoặc kết nối mạng.', 'error');
+            } catch (err) {
+                statusEl.textContent = 'Lỗi dịch ảnh: ' + (err?.message || 'Kiểm tra lại API Key');
+                showToast('Không thể dịch ảnh: ' + (err?.message || 'Kiểm tra lại Gemini API Key'), 'error');
             } finally {
                 e.target.value = '';
             }
@@ -869,7 +967,7 @@
             document.getElementById('char-count').textContent = `${srcTextEl.value.length} ký tự`;
             if (document.getElementById('auto-translate-toggle').checked) {
                 clearTimeout(transTimer);
-                transTimer = setTimeout(doTranslate, 150);
+                transTimer = setTimeout(doTranslate, 350);
             }
         });
         document.getElementById('translate-btn').addEventListener('click', doTranslate);
@@ -886,7 +984,7 @@
             if (dstTextEl.value) copyText(dstTextEl.value, 'Đã sao chép bản dịch!');
         });
 
-        // Danh sách giọng nói Text-to-Speech đa dạng
+        // Text-to-Speech
         const voiceSelectEl = document.getElementById('voice-select');
         const voiceRateEl = document.getElementById('voice-rate');
         const voiceRateLabel = document.getElementById('voice-rate-label');
@@ -923,7 +1021,6 @@
         voiceRateEl?.addEventListener('input', () => {
             if (voiceRateLabel) voiceRateLabel.textContent = `${Number(voiceRateEl.value).toFixed(1)}x`;
         });
-
         document.getElementById('speak-dst-btn').addEventListener('click', () => {
             if (!dstTextEl.value || !window.speechSynthesis) return;
             window.speechSynthesis.cancel();
@@ -939,7 +1036,7 @@
         });
 
         // ============================================================
-        // 4. RENDER 8 GÓI CƯỚC & VIETQR ĐỘNG BIDV
+        // 4. RENDER 9 GÓI CƯỚC & VIETQR ĐỘNG BIDV
         // ============================================================
         const plansGrid = document.getElementById('plans-grid');
         const regPlanSelect = document.getElementById('reg-plan');
@@ -948,7 +1045,7 @@
             plansGrid.innerHTML = '';
             regPlanSelect.innerHTML = '';
             PLANS.forEach(p => {
-                regPlanSelect.add(new Option(`${p.name} — ${p.price.toLocaleString('vi-VN')}đ/tháng`, p.id));
+                regPlanSelect.add(new Option(`${p.name} — ${p.price.toLocaleString('vi-VN')}đ/tháng (${p.quota})`, p.id));
                 const card = document.createElement('div');
                 card.className = 'glass tilt-card rounded-3xl p-5 flex flex-col justify-between space-y-4';
                 card.innerHTML = `
@@ -958,7 +1055,7 @@
                             <span class="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-semibold">${p.badge}</span>
                         </div>
                         <div class="text-2xl font-display font-bold text-emerald-300">${p.price.toLocaleString('vi-VN')}đ<span class="text-xs text-slate-400 font-normal">/tháng</span></div>
-                        <p class="text-xs text-slate-300">• ${p.quota}</p>
+                        <p class="text-xs text-cyan-200 font-medium">• ${p.quota}</p>
                         <p class="text-xs text-slate-400">• Tự động gia hạn &amp; email nhắc hạn</p>
                     </div>
                     <button type="button" data-plan="${p.id}" class="select-plan-btn w-full py-2.5 rounded-xl bg-white/10 hover:bg-cyan-500 hover:text-slate-950 text-white text-xs font-bold transition">Chọn gói này</button>
@@ -993,7 +1090,7 @@
             document.getElementById('qr-memo-label').textContent = memo;
             const qrUrl = `https://img.vietqr.io/image/BIDV-8828255483-compact2.png?amount=${p.price}&addInfo=${encodeURIComponent(memo)}&accountName=LE%20NGOC%20TU`;
             const img = document.getElementById('bidv-qr-img');
-            img.src = qrUrl;
+            if (img) img.src = qrUrl;
         }
 
         ['reg-name', 'reg-phone', 'reg-plan'].forEach(id => {
@@ -1007,7 +1104,7 @@
         });
 
         // ============================================================
-        // 5. HỆ THỐNG EMAIL TỰ ĐỘNG (WEB + GMAIL CÁ NHÂN)
+        // 5. HỆ THỐNG EMAIL TỰ ĐỘNG (WEB + EMAILJS)
         // ============================================================
         function syncEmailJSUI() {
             const cfg = getEmailJSConfig();
@@ -1028,35 +1125,30 @@
             }
         }
 
-        const ejsSaveBtn = document.getElementById('ejs-save-btn');
-        if (ejsSaveBtn) {
-            ejsSaveBtn.addEventListener('click', () => {
-                const serviceId = document.getElementById('ejs-service').value.trim();
-                const templateId = document.getElementById('ejs-template').value.trim();
-                const publicKey = document.getElementById('ejs-public').value.trim();
-                if (!serviceId || !templateId || !publicKey) {
-                    return showToast('Vui lòng nhập đủ Service ID, Template ID và Public Key!', 'error');
-                }
-                localStorage.setItem(EMAILJS_STORAGE_KEY, JSON.stringify({ serviceId, templateId, publicKey }));
-                syncEmailJSUI();
-                showToast('✅ Đã lưu & bật gửi tự động về Gmail cá nhân khách hàng!');
+        document.getElementById('ejs-save-btn')?.addEventListener('click', () => {
+            const serviceId = document.getElementById('ejs-service').value.trim();
+            const templateId = document.getElementById('ejs-template').value.trim();
+            const publicKey = document.getElementById('ejs-public').value.trim();
+            if (!serviceId || !templateId || !publicKey) {
+                return showToast('Vui lòng nhập đủ Service ID, Template ID và Public Key!', 'error');
+            }
+            localStorage.setItem(EMAILJS_STORAGE_KEY, JSON.stringify({ serviceId, templateId, publicKey }));
+            syncEmailJSUI();
+            showToast('✅ Đã lưu & bật gửi tự động về Gmail cá nhân khách hàng!');
+        });
+
+        document.getElementById('ejs-test-btn')?.addEventListener('click', () => {
+            const user = getCurrentUser();
+            const targetEmail = user?.email || prompt('Nhập Gmail nhận email test:');
+            if (!targetEmail) return;
+            sendAutoEmail({
+                toEmail: targetEmail.trim(),
+                toName: user?.name || 'Khách hàng',
+                type: 'TEST',
+                subject: '[LETUCHIENGION PRO] Kiểm tra gửi email tự động thành công!',
+                body: `Xin chào,\n\nĐây là email kiểm tra từ hệ thống LETUCHIENGION PRO.\n\nTrân trọng,\nLê Ngọc Tú — ĐH Phenikaa`
             });
-        }
-        const ejsTestBtn = document.getElementById('ejs-test-btn');
-        if (ejsTestBtn) {
-            ejsTestBtn.addEventListener('click', () => {
-                const user = getCurrentUser();
-                const targetEmail = user?.email || prompt('Nhập Gmail nhận email test:');
-                if (!targetEmail) return;
-                sendAutoEmail({
-                    toEmail: targetEmail.trim(),
-                    toName: user?.name || 'Khách hàng',
-                    type: 'TEST',
-                    subject: '[LETUCHIENGION PRO] Kiểm tra gửi email tự động thành công!',
-                    body: `Xin chào,\n\nĐây là email kiểm tra từ hệ thống LETUCHIENGION PRO.\nNếu bạn nhận được email này, tính năng tự động gửi mail cho khách hàng đã hoạt động hoàn hảo!\n\nTrân trọng,\nLê Ngọc Tú — ĐH Phenikaa`
-                });
-            });
-        }
+        });
 
         function showEmailPreviewModal(toEmail, subject, body, noteText) {
             const modal = document.getElementById('email-log-modal');
@@ -1095,13 +1187,9 @@
                             template_params: { to_email: toEmail, to_name: toName, subject, message: body }
                         })
                     });
-                    if (res.ok) {
-                        noteText = `✅ Đã gửi tự động về Gmail cá nhân (${toEmail})!`;
-                    } else {
-                        noteText = '⚠️ Gửi qua EmailJS thất bại — kiểm tra lại key hoặc dùng nút Mở Gmail.';
-                    }
+                    noteText = res.ok ? `✅ Đã gửi tự động về Gmail (${toEmail})!` : '⚠️ Gửi qua EmailJS thất bại.';
                 } catch {
-                    noteText = '⚠️ Lỗi mạng khi gửi Gmail tự động — bạn có thể dùng nút Mở Gmail.';
+                    noteText = '⚠️ Lỗi mạng khi gửi Gmail tự động.';
                 }
             }
             showEmailPreviewModal(toEmail, subject, body, noteText);
@@ -1110,10 +1198,10 @@
         // ============================================================
         // 6. TÀI KHOẢN KHÁCH HÀNG & DATABASE ĐƠN HÀNG
         // ============================================================
-        let cloudUsersCache = [];
-        let cloudOrdersCache = [];
-        let isCloudReady = false;
-        let cloudSyncAPI = null;
+        window.cloudUsersCache = [];
+        window.cloudOrdersCache = [];
+        window.isCloudReady = false;
+        window.cloudSyncAPI = null;
 
         function normalizePhone(phone = '') {
             return String(phone).replace(/\D/g, '');
@@ -1128,7 +1216,7 @@
         }
         function loadUsers() {
             try {
-                const source = (isCloudReady && cloudUsersCache.length) ? cloudUsersCache : JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+                const source = (window.isCloudReady && window.cloudUsersCache.length) ? window.cloudUsersCache : JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
                 return Array.isArray(source) ? source.map((u, idx) => ({
                     uid: u.uid || `USR-${1000 + idx}`,
                     name: (u.name || '').trim(),
@@ -1142,16 +1230,16 @@
         }
         function saveUsers(u) {
             localStorage.setItem(USERS_KEY, JSON.stringify(u));
-            if (isCloudReady && cloudSyncAPI) cloudSyncAPI.syncUsers(u);
+            if (window.isCloudReady && window.cloudSyncAPI) window.cloudSyncAPI.syncUsers(u);
         }
         function loadDB() {
             try {
-                return (isCloudReady && cloudOrdersCache.length) ? cloudOrdersCache : JSON.parse(localStorage.getItem(DB_KEY) || '[]');
+                return (window.isCloudReady && window.cloudOrdersCache.length) ? window.cloudOrdersCache : JSON.parse(localStorage.getItem(DB_KEY) || '[]');
             } catch { return []; }
         }
         function saveDB(l) {
             localStorage.setItem(DB_KEY, JSON.stringify(l));
-            if (isCloudReady && cloudSyncAPI) cloudSyncAPI.syncOrders(l);
+            if (window.isCloudReady && window.cloudSyncAPI) window.cloudSyncAPI.syncOrders(l);
         }
 
         function getCurrentUser() {
@@ -1168,31 +1256,24 @@
             const targetEmail = (user.email || '').trim().toLowerCase();
             const targetPhone = normalizePhone(user.phone || '');
             return loadDB().find(r => {
-                const isApproved = r.status === 'Đã kích hoạt';
-                if (!isApproved) return false;
+                if (r.status !== 'Đã kích hoạt') return false;
                 const matchUid = r.userId && user.uid && r.userId === user.uid;
                 const matchEmail = targetEmail && (r.email || '').trim().toLowerCase() === targetEmail;
                 const matchPhone = targetPhone && normalizePhone(r.phone || '') === targetPhone;
                 return matchUid || matchEmail || matchPhone;
             }) || null;
         }
+
         function syncStudioAccess() {
             const badge = document.getElementById('studio-plan-badge');
-            const status = document.getElementById('translate-status');
             if (!badge) return;
             const user = getCurrentUser();
             const active = getActiveOrderForUser(user);
             if (active) {
                 const limit = getPlanQuotaLimit(active.planName);
                 const used = Number(active.usedChars || 0);
-                const usageText = limit === Infinity
-                    ? `Đã dùng ${used.toLocaleString('vi-VN')} ký tự • Không giới hạn`
-                    : `Đã dùng ${used.toLocaleString('vi-VN')}/${limit.toLocaleString('vi-VN')} ký tự`;
-                badge.textContent = `✅ Đang dùng gói: ${active.planName} (${usageText} • HSD: ${active.nextBilling})`;
+                badge.textContent = `✅ Đang dùng gói: ${active.planName} (Đã dùng ${used.toLocaleString('vi-VN')}/${limit.toLocaleString('vi-VN')} ký tự/ngày • HSD: ${active.nextBilling})`;
                 badge.className = 'px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-semibold';
-                if (status && (status.textContent === 'Sẵn sàng' || status.textContent.startsWith('Sẵn sàng •'))) {
-                    status.textContent = `Sẵn sàng • Đã mở khóa ${active.planName}`;
-                }
             } else if (user) {
                 const latest = getLatestOrderForUser(user.email);
                 badge.textContent = latest ? `⏳ Gói ${latest.planName}: ${latest.status} (dùng thử ≤150 ký tự)` : 'Chưa đăng ký gói (dùng thử ≤150 ký tự)';
@@ -1201,44 +1282,43 @@
                 badge.textContent = 'Chế độ khách (dùng thử ≤150 ký tự)';
                 badge.className = 'px-2.5 py-1 rounded-full bg-slate-800 border border-white/10 text-slate-300 font-semibold';
             }
-            if (typeof syncTutorAccess === 'function') syncTutorAccess();
         }
 
         const authModal = document.getElementById('auth-modal');
-        const headerBtn = document.getElementById('open-auth-btn');
-
         function syncCustomerUI() {
             const user = getCurrentUser();
+            const headerBtnEl = document.getElementById('open-auth-btn');
             if (user) {
                 const latest = getLatestOrderForUser(user.email);
                 const active = getActiveOrderForUser(user);
                 const statusText = active
                     ? `${active.planName} (Đã kích hoạt • HSD: ${active.nextBilling})`
                     : latest ? `${latest.planName} (${latest.status})` : 'Chưa đăng ký gói';
-                headerBtn.textContent = `👤 ${user.name.split(' ').slice(-1)[0]}`;
-                document.getElementById('reg-user-banner').classList.remove('hidden');
-                document.getElementById('reg-guest-banner').classList.add('hidden');
+                if (headerBtnEl) headerBtnEl.textContent = `👤 ${user.name.split(' ').slice(-1)[0]}`;
+                document.getElementById('reg-user-banner')?.classList.remove('hidden');
+                document.getElementById('reg-guest-banner')?.classList.add('hidden');
                 document.getElementById('reg-user-label').textContent = `${user.name} • ${user.uid} (${user.email})`;
                 document.getElementById('reg-user-plan-status').textContent = statusText;
                 document.getElementById('reg-name').value = user.name;
                 document.getElementById('reg-phone').value = user.phone;
                 document.getElementById('reg-email').value = user.email;
                 updatePaymentMemo();
-                document.getElementById('auth-profile-view').classList.remove('hidden');
-                document.getElementById('auth-forms-view').classList.add('hidden');
+                document.getElementById('auth-profile-view')?.classList.remove('hidden');
+                document.getElementById('auth-forms-view')?.classList.add('hidden');
                 document.getElementById('prof-name').textContent = `${user.name} (${user.uid})`;
                 document.getElementById('prof-phone').textContent = user.phone;
                 document.getElementById('prof-email').textContent = user.email;
                 document.getElementById('prof-plan').textContent = statusText;
             } else {
-                headerBtn.textContent = '👤 Tài Khoản';
-                document.getElementById('reg-user-banner').classList.add('hidden');
-                document.getElementById('reg-guest-banner').classList.remove('hidden');
-                document.getElementById('auth-profile-view').classList.add('hidden');
-                document.getElementById('auth-forms-view').classList.remove('hidden');
+                if (headerBtnEl) headerBtnEl.textContent = '✨ Tạo TK / Đăng Nhập';
+                document.getElementById('reg-user-banner')?.classList.add('hidden');
+                document.getElementById('reg-guest-banner')?.classList.remove('hidden');
+                document.getElementById('auth-profile-view')?.classList.add('hidden');
+                document.getElementById('auth-forms-view')?.classList.remove('hidden');
             }
             syncStudioAccess();
         }
+        window.syncCustomerUI = syncCustomerUI;
 
         function openAuthModal(tab = 'login') {
             if (!authModal) return;
@@ -1256,7 +1336,7 @@
         }
         window.openAuthModal = openAuthModal;
 
-        headerBtn?.addEventListener('click', () => openAuthModal('login'));
+        document.getElementById('open-auth-btn')?.addEventListener('click', () => openAuthModal('login'));
         document.getElementById('close-auth-btn')?.addEventListener('click', () => authModal?.classList.add('hidden'));
         document.getElementById('tab-login-btn')?.addEventListener('click', () => openAuthModal('login'));
         document.getElementById('tab-register-btn')?.addEventListener('click', () => openAuthModal('register'));
@@ -1268,17 +1348,11 @@
             const email = document.getElementById('cust-reg-email').value.trim().toLowerCase();
             const password = document.getElementById('cust-reg-password').value;
             const users = loadUsers();
-            if (users.some(u => u.email === email)) {
-                return showToast('Email này đã được đăng ký!', 'error');
-            }
-            if (phone && users.some(u => u.phone === phone)) {
-                return showToast('Số điện thoại này đã được đăng ký!', 'error');
-            }
+            if (users.some(u => u.email === email)) return showToast('Email này đã được đăng ký!', 'error');
+            if (phone && users.some(u => u.phone === phone)) return showToast('Số điện thoại này đã được đăng ký!', 'error');
             const newUser = {
                 uid: 'USR-' + Date.now().toString().slice(-6),
-                name,
-                phone,
-                email,
+                name, phone, email,
                 passwordHash: hashPassword(password),
                 status: 'Active',
                 createdAt: new Date().toLocaleString('vi-VN')
@@ -1289,17 +1363,9 @@
             e.target.reset();
             syncCustomerUI();
             syncPaymentVerifyBox();
-            if (isAdminUnlocked()) {
-                renderAdminTable();
-                renderAdminUsersTable();
-            }
+            if (isAdminUnlocked()) { renderAdminTable(); renderAdminUsersTable(); }
             authModal.classList.add('hidden');
             showToast(`Đã lưu tài khoản ${newUser.uid} vào Database!`);
-            sendAutoEmail({
-                toEmail: email, toName: name, type: 'REGISTER',
-                subject: '[LETUCHIENGION PRO] Chào mừng bạn tạo tài khoản thành công!',
-                body: `Xin chào ${name},\n\nTài khoản của bạn đã được lưu vào hệ thống LETUCHIENGION PRO:\n• Mã TK: ${newUser.uid}\n• Email: ${email}\n• SĐT: ${phone}\n\nLần sau bạn chỉ cần đăng nhập, không cần đăng ký lại.\n\nTrân trọng,\nLê Ngọc Tú — ĐH Phenikaa`
-            });
         });
 
         document.getElementById('customer-login-form').addEventListener('submit', e => {
@@ -1314,19 +1380,14 @@
             syncCustomerUI();
             syncPaymentVerifyBox();
             authModal.classList.add('hidden');
-            showToast(`Xin chào ${user.name}! Đã tải hồ sơ từ Database.`);
-            sendAutoEmail({
-                toEmail: user.email, toName: user.name, type: 'LOGIN',
-                subject: '[LETUCHIENGION PRO] Thông báo đăng nhập tài khoản',
-                body: `Xin chào ${user.name},\n\nTài khoản ${user.uid} (${user.email}) vừa đăng nhập lúc ${new Date().toLocaleString('vi-VN')}.\n\nTrân trọng,\nLê Ngọc Tú — LETUCHIENGION PRO`
-            });
+            showToast(`Xin chào ${user.name}!`);
         });
 
         document.getElementById('customer-logout-btn').addEventListener('click', () => {
             sessionStorage.removeItem(CURRENT_USER_KEY);
             syncCustomerUI();
             syncPaymentVerifyBox();
-            showToast('Đã đăng xuất phiên hiện tại (tài khoản vẫn được giữ trong Database).', 'info');
+            showToast('Đã đăng xuất.', 'info');
         });
 
         document.getElementById('reg-form').addEventListener('submit', e => {
@@ -1350,6 +1411,7 @@
                 autoRenew: document.getElementById('reg-auto-renew').checked,
                 nextBilling: new Date(Date.now() + 30 * 86400000).toLocaleDateString('vi-VN'),
                 status: 'Chờ chuyển khoản',
+                usedChars: 0,
                 createdAt: new Date().toLocaleString('vi-VN')
             };
             const list = loadDB();
@@ -1357,16 +1419,8 @@
             saveDB(list);
             syncCustomerUI();
             syncPaymentVerifyBox();
-            if (isAdminUnlocked()) {
-                setAdminTab('orders');
-                renderAdminUsersTable();
-            }
-            showToast('Đã tạo đơn hàng! Vui lòng chuyển khoản để hệ thống tự động duyệt.', 'info');
-            sendAutoEmail({
-                toEmail: record.email, toName: record.name, type: 'ORDER',
-                subject: `[LETUCHIENGION PRO] Đơn hàng ${record.id} đang chờ chuyển khoản - Gói ${record.planName}`,
-                body: `Xin chào ${record.name},\n\nĐơn hàng của bạn đã được tạo và ĐANG CHỜ CHUYỂN KHOẢN (chưa kích hoạt):\n• Mã TK: ${record.userId}\n• Mã đơn: ${record.id}\n• Gói: ${record.planName} (${p.price.toLocaleString('vi-VN')}đ/tháng)\n• Gia hạn tự động: ${record.autoRenew ? 'BẬT' : 'TẮT'}\n\nCHUYỂN KHOẢN BIDV - CN THÀNH VINH\n• Chủ TK: LE NGOC TU\n• STK: 8828255483\n• Nội dung: ${record.transferCode}\n\nSau khi chuyển khoản thành công, hệ thống sẽ tự động duyệt và gửi email kích hoạt cho bạn.\n\nTrân trọng,\nLê Ngọc Tú — LETUCHIENGION PRO`
-            });
+            if (isAdminUnlocked()) { setAdminTab('orders'); renderAdminUsersTable(); }
+            showToast('Đã tạo đơn hàng! Vui lòng quét mã QR chuyển khoản.', 'info');
         });
 
         function syncPaymentVerifyBox() {
@@ -1378,42 +1432,31 @@
 
             const user = getCurrentUser();
             const latest = user ? getLatestOrderForUser(user.email) : null;
-
             if (!latest) {
                 badge.textContent = 'Chưa tạo đơn';
                 badge.className = 'px-2.5 py-0.5 rounded-full bg-slate-700/60 text-slate-300 font-semibold text-[11px]';
-                desc.innerHTML = 'Hệ thống chỉ duyệt khi <strong class="text-white">đã nhận được tiền</strong> trong tài khoản BIDV. Chưa nhận tiền = Chưa duyệt.';
-                btnReportPaid.disabled = true;
-                btnFailed.disabled = true;
+                desc.innerHTML = 'Hệ thống chỉ duyệt khi <strong class="text-white">đã nhận được tiền</strong> trong tài khoản BIDV.';
+                btnReportPaid.disabled = true; btnFailed.disabled = true;
                 return;
             }
-
             if (latest.status === 'Đã kích hoạt') {
                 badge.textContent = '✅ Đã nhận tiền & kích hoạt';
                 badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold text-[11px]';
-                desc.innerHTML = `Đơn <strong class="text-white">${latest.id}</strong> (${latest.planName}) đã được xác nhận nhận tiền và <strong class="text-emerald-300">kích hoạt thành công</strong>. Hạn tiếp theo: ${latest.nextBilling}.`;
-                btnReportPaid.disabled = true;
-                btnFailed.disabled = true;
+                desc.innerHTML = `Đơn <strong class="text-white">${latest.id}</strong> (${latest.planName}) đã kích hoạt. HSD: ${latest.nextBilling}.`;
+                btnReportPaid.disabled = true; btnFailed.disabled = true;
             } else if (latest.status === 'Chờ Admin xác nhận tiền') {
                 badge.textContent = '⏳ Chờ Admin kiểm tra tiền';
                 badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold text-[11px]';
-                desc.innerHTML = `Bạn đã báo chuyển khoản cho đơn <strong class="text-white">${latest.id}</strong>. Đơn <strong class="text-amber-300">chưa được duyệt</strong> cho tới khi Admin xác nhận đã nhận tiền.`;
-                btnReportPaid.disabled = true;
-                btnFailed.disabled = false;
-            } else if (latest.status === 'CK chưa thành công') {
-                badge.textContent = '❌ Chưa nhận tiền / Lỗi CK';
-                badge.className = 'px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 font-semibold text-[11px]';
-                desc.innerHTML = `Đơn <strong class="text-white">${latest.id}</strong> chưa ghi nhận tiền về nên <strong class="text-rose-300">chưa được duyệt</strong>. Vui lòng chuyển khoản đúng nội dung rồi báo lại.`;
-                btnReportPaid.disabled = false;
-                btnFailed.disabled = false;
+                desc.innerHTML = `Đơn <strong class="text-white">${latest.id}</strong> đang chờ Admin xác nhận nhận tiền.`;
+                btnReportPaid.disabled = true; btnFailed.disabled = false;
             } else {
                 badge.textContent = '⏳ Chờ chuyển khoản';
                 badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold text-[11px]';
-                desc.innerHTML = `Đơn <strong class="text-white">${latest.id}</strong> (${latest.planName}) đang <strong class="text-amber-300">chờ chuyển khoản</strong>. Chưa nhận tiền = Chưa duyệt.`;
-                btnReportPaid.disabled = false;
-                btnFailed.disabled = false;
+                desc.innerHTML = `Đơn <strong class="text-white">${latest.id}</strong> (${latest.planName}) đang chờ chuyển khoản.`;
+                btnReportPaid.disabled = false; btnFailed.disabled = false;
             }
         }
+        window.syncPaymentVerifyBox = syncPaymentVerifyBox;
 
         function handleCustomerPaymentReport(type) {
             const user = getCurrentUser();
@@ -1421,52 +1464,35 @@
             const list = loadDB();
             const idx = list.findIndex(r => (r.email || '').toLowerCase() === user.email.toLowerCase());
             if (idx === -1) return showToast('Chưa tìm thấy đơn hàng nào!', 'error');
-
-            const order = list[idx];
-            if (order.status === 'Đã kích hoạt') {
-                return showToast('Đơn này đã được kích hoạt rồi!', 'info');
-            }
-            if (type === 'REPORTED') {
-                order.status = 'Chờ Admin xác nhận tiền';
-                order.reportedPaidAt = new Date().toLocaleString('vi-VN');
-                saveDB(list);
-                syncCustomerUI();
-                syncPaymentVerifyBox();
-                if (isAdminUnlocked()) renderAdminTable();
-                showToast('Đã báo chuyển khoản! Vui lòng chờ Admin kiểm tra tiền về & duyệt đơn.', 'info');
-            } else {
-                order.status = 'CK chưa thành công';
-                saveDB(list);
-                syncCustomerUI();
-                syncPaymentVerifyBox();
-                if (isAdminUnlocked()) renderAdminTable();
-                showToast('Đã cập nhật trạng thái: Chưa nhận tiền / Lỗi CK.', 'error');
-            }
+            if (list[idx].status === 'Đã kích hoạt') return showToast('Đơn này đã được kích hoạt rồi!', 'info');
+            list[idx].status = type === 'REPORTED' ? 'Chờ Admin xác nhận tiền' : 'CK chưa thành công';
+            saveDB(list);
+            syncCustomerUI();
+            syncPaymentVerifyBox();
+            if (isAdminUnlocked()) renderAdminTable();
+            showToast(type === 'REPORTED' ? 'Đã báo chuyển khoản! Chờ Admin duyệt.' : 'Đã cập nhật: Chưa nhận tiền / Lỗi CK.', 'info');
         }
-
         document.getElementById('btn-report-paid')?.addEventListener('click', () => handleCustomerPaymentReport('REPORTED'));
         document.getElementById('btn-confirm-failed')?.addEventListener('click', () => handleCustomerPaymentReport('FAILED'));
 
         let adminActiveTab = 'orders';
-        function isAdminUnlocked() {
-            return sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
-        }
+        function isAdminUnlocked() { return sessionStorage.getItem(ADMIN_SESSION_KEY) === '1'; }
+        window.isAdminUnlocked = isAdminUnlocked;
         function openAdminDirect() {
-            const adminSec = document.getElementById('admin');
-            if (adminSec) adminSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            if (!isAdminUnlocked()) {
-                setTimeout(() => document.getElementById('admin-pass-input')?.focus(), 350);
-            } else {
-                syncAdminVisibility();
-            }
+            document.getElementById('admin')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (!isAdminUnlocked()) setTimeout(() => document.getElementById('admin-pass-input')?.focus(), 350);
+            else syncAdminVisibility();
         }
         window.openAdminDirect = openAdminDirect;
+
         function updateAdminTabCounts() {
             const oc = document.getElementById('admin-orders-count');
             const uc = document.getElementById('admin-users-count');
             if (oc) oc.textContent = loadDB().length;
             if (uc) uc.textContent = loadUsers().length;
         }
+        window.updateAdminTabCounts = updateAdminTabCounts;
+
         function setAdminTab(tab) {
             adminActiveTab = tab;
             const isOrders = tab === 'orders';
@@ -1494,32 +1520,6 @@
                 setAdminTab(adminActiveTab);
             }
         }
-
-        document.getElementById('fb-save-btn')?.addEventListener('click', () => {
-            const raw = (document.getElementById('fb-config-input')?.value || '').trim();
-            try {
-                const parsed = JSON.parse(raw);
-                if (!parsed.apiKey || !parsed.projectId) {
-                    return showToast('JSON thiếu apiKey hoặc projectId!', 'error');
-                }
-                localStorage.setItem(FB_CONFIG_KEY, JSON.stringify(parsed));
-                showToast('✅ Đã lưu cấu hình Firebase! Đang tải lại để kết nối Real-time...');
-                setTimeout(() => location.reload(), 900);
-            } catch {
-                showToast('Cấu hình phải là JSON hợp lệ (có dấu ngoặc kép "")!', 'error');
-            }
-        });
-        document.getElementById('fb-push-btn')?.addEventListener('click', async () => {
-            if (!isCloudReady || !cloudSyncAPI) return showToast('Vui lòng kết nối Firebase trước!', 'error');
-            await cloudSyncAPI.syncUsers(JSON.parse(localStorage.getItem(USERS_KEY) || '[]'));
-            await cloudSyncAPI.syncOrders(JSON.parse(localStorage.getItem(DB_KEY) || '[]'));
-            showToast('⬆️ Đã đẩy toàn bộ tài khoản & đơn hàng lên Cloud!');
-        });
-        document.getElementById('fb-clear-btn')?.addEventListener('click', () => {
-            localStorage.removeItem(FB_CONFIG_KEY);
-            showToast('Đã tắt chế độ Cloud, quay về localStorage.', 'info');
-            setTimeout(() => location.reload(), 700);
-        });
         function renderAdminUsersTable() {
             updateAdminTabCounts();
             const q = (document.getElementById('admin-search').value || '').toLowerCase();
@@ -1536,13 +1536,14 @@
                 </tr>
             `).join('') : `<tr><td colspan="6" class="py-6 text-center text-slate-400">Chưa có tài khoản khách hàng nào trong Database.</td></tr>`;
         }
+        window.renderAdminUsersTable = renderAdminUsersTable;
+
         function renderAdminTable() {
             const q = (document.getElementById('admin-search').value || '').toLowerCase();
             const all = loadDB();
-            const usersCount = loadUsers().length;
             const filtered = all.filter(r => `${r.id} ${r.userId || ''} ${r.name} ${r.phone} ${r.email}`.toLowerCase().includes(q));
             const totalRev = all.filter(r => r.status === 'Đã kích hoạt').reduce((s, r) => s + Number(r.price || 0), 0);
-            document.getElementById('admin-stats').textContent = `${usersCount} tài khoản DB • ${all.length} đơn hàng • Doanh thu đã duyệt: ${totalRev.toLocaleString('vi-VN')}đ/tháng`;
+            document.getElementById('admin-stats').textContent = `${loadUsers().length} tài khoản DB • ${all.length} đơn hàng • Doanh thu đã duyệt: ${totalRev.toLocaleString('vi-VN')}đ/tháng`;
             const tbody = document.getElementById('admin-tbody');
             tbody.innerHTML = filtered.length ? filtered.map(r => `
                 <tr>
@@ -1552,34 +1553,20 @@
                     <td class="py-2.5 pr-3">${r.planName}<br><span class="text-emerald-300 font-semibold">${Number(r.price).toLocaleString('vi-VN')}đ</span></td>
                     <td class="py-2.5 pr-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.status === 'Đã kích hoạt' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${r.status}</span></td>
                     <td class="py-2.5 text-right space-x-1 whitespace-nowrap">
-                        <button type="button" onclick="toggleOrderStatus('${r.id}')" class="px-2 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold">${r.status === 'Đã kích hoạt' ? 'Thu hồi' : '✅ Đã nhận tiền & Duyệt'}</button>
+                        <button type="button" onclick="toggleOrderStatus('${r.id}')" class="px-2 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold">${r.status === 'Đã kích hoạt' ? 'Thu hồi' : '✅ Duyệt'}</button>
                         <button type="button" onclick="deleteOrder('${r.id}')" class="px-2 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300">Xóa</button>
                     </td>
                 </tr>
             `).join('') : `<tr><td colspan="6" class="py-6 text-center text-slate-400">Chưa có đơn hàng nào.</td></tr>`;
         }
+        window.renderAdminTable = renderAdminTable;
+
         window.toggleOrderStatus = function(id) {
-            let updatedOrder = null;
-            const list = loadDB().map(r => {
-                if (r.id === id) {
-                    const nextStatus = r.status === 'Đã kích hoạt' ? 'Chờ chuyển khoản' : 'Đã kích hoạt';
-                    updatedOrder = { ...r, status: nextStatus };
-                    return updatedOrder;
-                }
-                return r;
-            });
+            const list = loadDB().map(r => r.id === id ? { ...r, status: r.status === 'Đã kích hoạt' ? 'Chờ chuyển khoản' : 'Đã kích hoạt' } : r);
             saveDB(list);
             renderAdminTable();
             syncCustomerUI();
             syncPaymentVerifyBox();
-            if (updatedOrder && updatedOrder.status === 'Đã kích hoạt') {
-                showToast(`Đã duyệt đơn ${updatedOrder.id} và gửi email thông báo!`);
-                sendAutoEmail({
-                    toEmail: updatedOrder.email, toName: updatedOrder.name, type: 'APPROVED',
-                    subject: `[LETUCHIENGION PRO] Admin đã duyệt & kích hoạt gói ${updatedOrder.planName}`,
-                    body: `Xin chào ${updatedOrder.name},\n\nĐơn hàng ${updatedOrder.id} (${updatedOrder.planName}) của bạn đã được Admin DUYỆT & KÍCH HOẠT thành công.\n• Ngày gia hạn tiếp theo: ${updatedOrder.nextBilling}\n\nTrân trọng,\nLê Ngọc Tú — LETUCHIENGION PRO`
-                });
-            }
         };
         window.deleteOrder = function(id) {
             saveDB(loadDB().filter(r => r.id !== id));
@@ -1599,23 +1586,18 @@
                 showToast('Sai mật khẩu Admin!', 'error');
             }
         });
-        document.getElementById('admin-search').addEventListener('input', () => {
-            if (adminActiveTab === 'orders') renderAdminTable();
-            else renderAdminUsersTable();
-        });
+        document.getElementById('admin-search').addEventListener('input', () => adminActiveTab === 'orders' ? renderAdminTable() : renderAdminUsersTable());
         document.getElementById('admin-tab-orders-btn').addEventListener('click', () => setAdminTab('orders'));
         document.getElementById('admin-tab-users-btn').addEventListener('click', () => setAdminTab('users'));
         document.getElementById('admin-approve-all-btn').addEventListener('click', () => {
             saveDB(loadDB().map(r => ({ ...r, status: 'Đã kích hoạt' })));
-            renderAdminTable();
-            syncCustomerUI();
-            syncPaymentVerifyBox();
+            renderAdminTable(); syncCustomerUI(); syncPaymentVerifyBox();
             showToast('Đã duyệt tất cả đơn hàng!');
         });
         document.getElementById('admin-logout-btn')?.addEventListener('click', () => {
             sessionStorage.removeItem(ADMIN_SESSION_KEY);
             syncAdminVisibility();
-            showToast('Đã khóa lại khu vực Admin.', 'info');
+            showToast('Đã khóa lại Admin.', 'info');
         });
         document.getElementById('admin-export-csv-btn').addEventListener('click', () => {
             const rows = [['Ma don', 'Ho ten', 'SDT', 'Email', 'Goi', 'Gia', 'Trang thai', 'Ngay tao']];
@@ -1627,10 +1609,44 @@
             a.click();
         });
 
+        document.getElementById('fb-save-btn')?.addEventListener('click', () => {
+            const raw = (document.getElementById('fb-config-input')?.value || '').trim();
+            try {
+                const parsed = JSON.parse(raw);
+                if (!parsed.apiKey || !parsed.projectId) return showToast('JSON thiếu apiKey hoặc projectId!', 'error');
+                localStorage.setItem(FB_CONFIG_KEY, JSON.stringify(parsed));
+                showToast('✅ Đã lưu Firebase! Đang tải lại...');
+                setTimeout(() => location.reload(), 900);
+            } catch {
+                showToast('Cấu hình phải là JSON hợp lệ!', 'error');
+            }
+        });
+        document.getElementById('fb-push-btn')?.addEventListener('click', async () => {
+            if (!window.isCloudReady || !window.cloudSyncAPI) return showToast('Vui lòng kết nối Firebase trước!', 'error');
+            await window.cloudSyncAPI.syncUsers(JSON.parse(localStorage.getItem(USERS_KEY) || '[]'));
+            await window.cloudSyncAPI.syncOrders(JSON.parse(localStorage.getItem(DB_KEY) || '[]'));
+            showToast('⬆️ Đã đẩy dữ liệu lên Cloud!');
+        });
+        document.getElementById('fb-clear-btn')?.addEventListener('click', () => {
+            localStorage.removeItem(FB_CONFIG_KEY);
+            showToast('Đã tắt chế độ Cloud.', 'info');
+            setTimeout(() => location.reload(), 700);
+        });
+
         // ============================================================
-        // 7. TRỢ LÝ AI HỎI ĐÁP NGÔN NGỮ & NGỮ PHÁP (GÓI TỪ 199K+ • GPT-5 / CLAUDE PRO)
+        // 7. TRỢ LÝ AI CHATBOT (MỞ KHÓA TỰ DO + DỊCH TRỰC TIẾP + TÍNH TOÁN)
         // ============================================================
         let tutorChatHistory = [];
+        try {
+            const savedHist = JSON.parse(localStorage.getItem(TUTOR_HISTORY_KEY) || '[]');
+            if (Array.isArray(savedHist)) tutorChatHistory = savedHist;
+        } catch {}
+
+        const providerEl = document.getElementById('tutor-provider');
+        if (providerEl) {
+            providerEl.value = localStorage.getItem(TUTOR_PROVIDER_STORAGE) || 'gemini';
+            providerEl.addEventListener('change', () => localStorage.setItem(TUTOR_PROVIDER_STORAGE, providerEl.value));
+        }
 
         function formatTutorMarkdown(raw = '') {
             let safe = String(raw).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -1639,27 +1655,6 @@
             safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong class="text-white font-semibold">$1</strong>');
             safe = safe.replace(/\*([^*]+)\*/g, '<em class="text-slate-300 italic">$1</em>');
             return safe;
-        }
-
-        function hasTutorAccess() {
-            const active = getActiveOrderForUser(getCurrentUser());
-            return Boolean(active && Number(active.price || 0) >= 199000);
-        }
-
-        function syncTutorAccess() {
-            const badge = document.getElementById('tutor-access-badge');
-            const upBtn = document.getElementById('tutor-upgrade-btn');
-            if (!badge) return;
-            const active = getActiveOrderForUser(getCurrentUser());
-            if (active && Number(active.price || 0) >= 199000) {
-                badge.textContent = `✅ Đã mở khóa AI (${active.planName})`;
-                badge.className = 'px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-semibold';
-                if (upBtn) upBtn.classList.add('hidden');
-            } else {
-                badge.textContent = '🔒 Chat tự do yêu cầu gói 199k+';
-                badge.className = 'px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold';
-                if (upBtn) upBtn.classList.remove('hidden');
-            }
         }
 
         function appendTutorMsg(text, sender = 'bot', id = '') {
@@ -1680,7 +1675,7 @@
         }
 
         function generateTutorAnswer(question, level, topic, lang) {
-            const q = (question || '').toLowerCase();
+            const q = (question || '').toLowerCase().trim();
             const levelLabels = {
                 lop1_5: 'Tiểu học (Lớp 1–5)',
                 lop6_9: 'THCS (Lớp 6–9)',
@@ -1690,62 +1685,131 @@
             };
             const lv = levelLabels[level] || 'Mọi cấp bậc';
 
+            // 1. Tính nhanh phép toán đơn giản
+            const mathMatch = q.match(/([0-9]+(?:\.[0-9]+)?\s*[+\-*/()]\s*[0-9.\s+\-*/()]+)/);
+            if (mathMatch && /^[0-9+\-*/().\s]+$/.test(mathMatch[1])) {
+                try {
+                    const expr = mathMatch[1].trim();
+                    const ans = new Function('return (' + expr + ')')();
+                    if (Number.isFinite(ans)) {
+                        return `🧮 Kết quả phép tính **${expr}** = **${ans}** đó bạn! Cần mình tính tiếp hoặc giải thích bước làm không?`;
+                    }
+                } catch {}
+            }
+
+            // 2. Hỏi giờ / ngày
+            if (q.includes('mấy giờ') || q.includes('ngày mấy') || q.includes('hôm nay')) {
+                const now = new Date();
+                return `🕒 Bây giờ là **${now.toLocaleTimeString('vi-VN')}** ngày **${now.toLocaleDateString('vi-VN')}** nha!`;
+            }
+
+            // 3. Chào hỏi & Xã giao tự nhiên
+            if (/^(chào|hello|hi|hey|alo|ê|ơi)\b/.test(q)) {
+                return `Chào bạn nha! 😊 Mình là **Trợ lý AI LETUCHIENGION PRO**. Hôm nay bạn muốn mình dịch giúp câu gì, hỏi ngữ pháp tiếng Anh hay chỉ tám chuyện một chút cho đỡ căng thẳng?`;
+            }
+            if (q.includes('cảm ơn') || q.includes('thank')) {
+                return `Không có gì đâu bạn! Cần dịch bài dài, hỏi từ vựng hay tư vấn gói cước cứ ới mình nhé! 🚀`;
+            }
+
+            // 4. Hỏi giá gói cước & thanh toán QR
+            if (q.includes('giá') || q.includes('gói') || q.includes('thanh toán') || q.includes('qr') || q.includes('vip')) {
+                return `💳 **Bảng 9 Gói Cước (Tất cả đều tính ký tự theo ngày):**\n• **9k (Khởi Đầu):** 15.000/ngày\n• **19k (Cơ Bản):** 40.000/ngày\n• **39k (Sinh Viên):** 100.000/ngày\n• **59k (Tiêu Chuẩn):** 200.000/ngày\n• **99k (Chuyên Nghiệp):** 500.000/ngày\n• **199k (Doanh Nghiệp):** 3.000.000/ngày + AI\n• **299k (Cao Cấp):** 5.000.000/ngày + AI\n• **399k (Siêu Cấp):** 6.000.000/ngày + AI\n• **499k (VIP):** 20.000.000/ngày + API + AI\n\nThanh toán qua **VietQR BIDV ('8828255483' - LE NGOC TU)** ngay ở mục Đăng Ký Gói phía dưới nha!`;
+            }
+
+            // 5. Ngữ pháp & Từ vựng
             if (q.includes('12 thì') || q.includes('tenses') || q.includes('thì tiếng anh')) {
-                return `📘 **Tóm tắt 12 thì Tiếng Anh (${lv}):**\n\n1. **Hiện tại đơn:** S + V(s/es) — thói quen, sự thật.\n2. **Hiện tại tiếp diễn:** S + am/is/are + V-ing — đang xảy ra.\n3. **Hiện tại hoàn thành:** S + have/has + V3/ed — vừa xảy ra / kéo dài đến hiện tại.\n4. **Quá khứ đơn:** S + V2/ed — đã kết thúc trong quá khứ.\n5. **Tương lai đơn:** S + will + V — quyết định tức thời.\n6. **Tương lai gần:** S + be going to + V — có kế hoạch.\n*(Mẹo: Nhóm Tiếp diễn luôn có V-ing, Hoàn thành luôn có have/has/had + V3/ed!)*`;
+                return `📘 **Tóm tắt 12 thì Tiếng Anh (${lv}):**\n1. **Hiện tại đơn:** S + V(s/es) — thói quen, sự thật.\n2. **Hiện tại tiếp diễn:** S + am/is/are + V-ing — đang xảy ra.\n3. **Hiện tại hoàn thành:** S + have/has + V3/ed.\n4. **Quá khứ đơn:** S + V2/ed.\n5. **Tương lai đơn:** S + will + V.\n*(Mẹo: Tiếp diễn luôn có V-ing, Hoàn thành luôn có have/has/had + V3/ed!)*`;
             }
             if (q.includes('điều kiện') || q.includes('conditional')) {
-                return `📘 **Câu điều kiện (If) trong Tiếng Anh (${lv}):**\n\n• **Loại 1 (Có thể xảy ra):** If + S + V(hiện tại), S + will + V.\n  VD: If it rains, I will stay home.\n• **Loại 2 (Không có thật ở hiện tại):** If + S + V2/ed (were), S + would + V.\n  VD: If I were you, I would study cybersecurity.\n• **Loại 3 (Không có thật ở quá khứ):** If + S + had + V3/ed, S + would have + V3/ed.`;
+                return `📘 **Câu điều kiện (If) trong Tiếng Anh (${lv}):**\n• **Loại 1:** If + S + V(hiện tại), S + will + V.\n• **Loại 2:** If + S + V2/ed (were), S + would + V.\n• **Loại 3:** If + S + had + V3/ed, S + would have + V3/ed.`;
             }
             if (q.includes('cntt') || q.includes('an ninh mạng') || q.includes('chuyên ngành') || topic === 'major') {
-                return `🔐 **Từ vựng chuyên ngành CNTT & An ninh mạng (${lv}):**\n\n• **Encryption** /ɪnˈkrɪpʃən/: Mã hóa dữ liệu\n• **Vulnerability** /ˌvʌlnərəˈbɪləti/: Lỗ hổng bảo mật\n• **Authentication** /ɔːˌθentɪˈkeɪʃən/: Xác thực danh tính\n• **Database** /ˈdeɪtəbeɪs/: Cơ sở dữ liệu\n• **Algorithm** /ˈælɡərɪðəm/: Thuật toán\n• **Bandwidth** /ˈbændwɪdθ/: Băng thông\n\n*Gợi ý:* Hãy dán đoạn tài liệu tiếng Anh vào Studio Dịch Thuật phía trên để dịch & nghe phát âm chuẩn!`;
+                return `🔐 **Từ vựng CNTT & An ninh mạng (${lv}):**\n• **Encryption**: Mã hóa dữ liệu\n• **Vulnerability**: Lỗ hổng bảo mật\n• **Authentication**: Xác thực danh tính\n• **Database**: Cơ sở dữ liệu\n• **Bandwidth**: Băng thông`;
             }
             if (q.includes('đi làm') || q.includes('công sở') || q.includes('giao tiếp') || topic === 'speaking') {
-                return `💼 **Mẫu câu Tiếng Anh giao tiếp công sở (${lv}):**\n\n• *Could you please clarify this point?* — Bạn có thể làm rõ ý này giúp tôi không?\n• *I will follow up with you via email.* — Tôi sẽ trao đổi tiếp với bạn qua email.\n• *Let's schedule a quick meeting.* — Chúng ta hãy hẹn một buổi họp nhanh nhé.\n• *Thank you for your prompt response.* — Cảm ơn bạn đã phản hồi nhanh chóng.`;
+                return `💼 **Mẫu câu Tiếng Anh giao tiếp công sở (${lv}):**\n• *Could you please clarify this point?* — Bạn làm rõ ý này giúp tôi nhé?\n• *I will follow up via email.* — Tôi sẽ trao đổi tiếp qua email.\n• *Let's schedule a quick meeting.* — Mình hẹn họp nhanh nhé.`;
             }
-            if (q.includes('lớp 1') || q.includes('tiểu học') || q.includes('trẻ em')) {
-                return `🎒 **Phương pháp học Tiếng Anh cho học sinh Lớp 1–5:**\n\n1. Học theo chủ đề gần gũi: Màu sắc, Gia đình, Con vật, Trường học.\n2. Mỗi ngày chỉ cần **5 từ mới**, ghép ngay vào câu ngắn (VD: *This is a blue pen*).\n3. Nghe phát âm trực tiếp bằng nút **🔊 Nghe** trên Studio để luyện phản xạ tự nhiên.`;
-            }
-            return `✅ **Gợi ý giải đáp (${lv} • ${lang.toUpperCase()}):**\n\nVới câu hỏi *"${question}"*, bạn nên chia nhỏ theo 3 bước:\n1. **Xác định cấu trúc chính** (Chủ ngữ + Động từ + Tân ngữ / mẫu câu trọng tâm).\n2. **Ghi nhớ 3–5 từ vựng cốt lõi** kèm ngữ cảnh sử dụng thực tế.\n3. **Thực hành dịch & đọc to** trên Studio Dịch Thuật phía trên để nhớ sâu gấp đôi.\n\n*(Mẹo: Bấm nút **🔑 API Key** ở góc trên khung chat để gắn Gemini API Key và trò chuyện thông minh không giới hạn như GPT-5 / Claude AI!)*`;
+
+            return `Mình nghe rồi nha! 😊 Về câu hỏi *"${question}"* (${lv} • ${lang.toUpperCase()}), bạn có thể nhờ mình:\n• **Dịch trực tiếp**: gõ 'dịch <câu> sang tiếng anh/nhật/hàn/trung'\n• **Tính toán nhanh**: gõ '25 * 4 + 10'\n• **Hỏi ngữ pháp / từ vựng / giá gói cước & thanh toán QR**!\nBạn muốn bắt đầu với phần nào?`;
         }
 
         async function askTutorAI(question, level, topic, lang) {
-            const typingEl = appendTutorMsg('✨ Đang phân tích chuyên sâu...', 'bot', 'tutor-typing-' + Date.now());
-            const systemPrompt = `Bạn là Trợ lý AI LETUCHIENGION PRO — phiên bản gia sư ngôn ngữ & chuyên gia phân tích thông minh bậc nhất (tư duy sâu, chính xác, mạch lạc như GPT-5 và Claude AI).
-Ngữ cảnh học tập hiện tại: Cấp bậc: ${level} | Chủ đề: ${topic} | Ngôn ngữ trọng tâm: ${lang}.
-Nguyên tắc trả lời bắt buộc:
-1. Trả lời thẳng trọng tâm, rõ ràng, logic, dễ hiểu bằng tiếng Việt kèm Markdown đẹp (**in đậm**, *nghiêng*, \`công thức/code\`).
-2. Luôn đưa ví dụ thực tế (kèm dịch nghĩa) và chỉ ra lỗi sai thường gặp để người học nhớ lâu.
-3. Với câu hỏi phức tạp, chia thành các bước ngắn gọn: Bản chất -> Công thức/Quy tắc -> Ví dụ -> Mẹo ghi nhớ.`;
+            // Dịch nhanh ngay trong khung chat nếu người dùng gõ "dịch <nội dung> sang tiếng ..."
+            const transMatch = question.match(/^dịch\s+(.+?)\s+sang\s+(?:tiếng\s+)?(anh|việt|nhật|hàn|trung|pháp|đức)/i);
+            if (transMatch) {
+                const textToTrans = transMatch[1].trim();
+                const langMap = { anh: 'en', 'việt': 'vi', 'nhật': 'ja', 'hàn': 'ko', trung: 'zh-CN', 'pháp': 'fr', 'đức': 'de' };
+                const targetCode = langMap[transMatch[2].toLowerCase()] || 'en';
+                const typingEl = appendTutorMsg('🔄 Đang dịch nhanh...', 'bot');
+                const res = await fetchChunkWithFallback(textToTrans, 'auto', targetCode);
+                typingEl?.remove();
+                appendTutorMsg(res.ok ? `✅ **Bản dịch (${transMatch[2]}):**\n${res.text}` : `⚠️ Không thể dịch câu này lúc này, thử lại giúp mình nhé.`, 'bot');
+                return;
+            }
+
+            const provider = providerEl?.value || 'gemini';
+            const typingEl = appendTutorMsg('✨ Đang suy nghĩ...', 'bot');
+            const systemPrompt = `Bạn là Trợ lý AI LETUCHIENGION PRO — nói chuyện tự nhiên, thân thiện, thông minh như người thật (giống ChatGPT & Gemini). Ngữ cảnh: Cấp bậc ${level}, chủ đề ${topic}, ngôn ngữ ${lang}.`;
 
             tutorChatHistory.push({ role: 'user', parts: [{ text: question }] });
             if (tutorChatHistory.length > 16) tutorChatHistory = tutorChatHistory.slice(-16);
+            localStorage.setItem(TUTOR_HISTORY_KEY, JSON.stringify(tutorChatHistory));
 
             try {
-                const key = (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
-                if (!key) throw new Error('Missing API key');
-                const res = await fetch(getGeminiEndpoint(), {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        systemInstruction: { parts: [{ text: systemPrompt }] },
-                        contents: tutorChatHistory
-                    })
-                });
-                if (!res.ok) throw new Error('Gemini API error ' + res.status);
-                const data = await res.json();
-                const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-                if (!reply) throw new Error('Empty reply');
+                let reply = '';
+                if (provider === 'gemini') {
+                    const key = (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
+                    if (!key) throw new Error('fallback');
+                    const res = await fetch(getGeminiEndpoint(), {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ systemInstruction: { parts: [{ text: systemPrompt }] }, contents: tutorChatHistory })
+                    });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const data = await res.json();
+                    reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                } else if (provider === 'openai') {
+                    const key = (localStorage.getItem(OPENAI_KEY_STORAGE) || '').trim();
+                    if (!key) throw new Error('fallback');
+                    const msgs = [{ role: 'system', content: systemPrompt }, ...tutorChatHistory.map(m => ({ role: m.role === 'model' ? 'assistant' : 'user', content: m.parts[0].text }))];
+                    const res = await fetch('https://api.openai.com/v1/chat/completions', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
+                        body: JSON.stringify({ model: 'gpt-4o-mini', messages: msgs })
+                    });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const data = await res.json();
+                    reply = data?.choices?.[0]?.message?.content || '';
+                } else if (provider === 'claude') {
+                    const key = (localStorage.getItem(CLAUDE_KEY_STORAGE) || '').trim();
+                    if (!key) throw new Error('fallback');
+                    const msgs = tutorChatHistory.map(m => ({ role: m.role === 'model' ? 'assistant' : 'user', content: m.parts[0].text }));
+                    const res = await fetch('https://api.anthropic.com/v1/messages', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+                        body: JSON.stringify({ model: 'claude-3-5-sonnet-20241022', max_tokens: 1024, system: systemPrompt, messages: msgs })
+                    });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const data = await res.json();
+                    reply = data?.content?.[0]?.text || '';
+                }
+                if (!reply) throw new Error('fallback');
                 tutorChatHistory.push({ role: 'model', parts: [{ text: reply }] });
+                localStorage.setItem(TUTOR_HISTORY_KEY, JSON.stringify(tutorChatHistory));
                 typingEl?.remove();
                 appendTutorMsg(reply, 'bot');
             } catch {
                 typingEl?.remove();
-                appendTutorMsg(generateTutorAnswer(question, level, topic, lang), 'bot');
+                const fallbackReply = generateTutorAnswer(question, level, topic, lang);
+                tutorChatHistory.push({ role: 'model', parts: [{ text: fallbackReply }] });
+                localStorage.setItem(TUTOR_HISTORY_KEY, JSON.stringify(tutorChatHistory));
+                appendTutorMsg(fallbackReply, 'bot');
             }
         }
 
         document.getElementById('tutor-clear-btn')?.addEventListener('click', () => {
             tutorChatHistory = [];
+            localStorage.removeItem(TUTOR_HISTORY_KEY);
             const box = document.getElementById('tutor-chat-box');
             if (box) {
                 box.innerHTML = '';
@@ -1758,66 +1822,43 @@ Nguyên tắc trả lời bắt buộc:
             const input = document.getElementById('tutor-input');
             const q = (input?.value || '').trim();
             if (!q) return;
-            if (!hasTutorAccess()) {
-                showToast('Chat AI tự do dành cho gói từ 199.000đ/tháng trở lên! Bạn có thể bấm câu hỏi mẫu miễn phí phía trên.', 'info');
-                appendTutorMsg(q, 'user');
-                appendTutorMsg('🔒 Tính năng chat tự do chuyên sâu dành cho thành viên **Gói Doanh Nghiệp (199k), Cao Cấp (299k) hoặc VIP (499k)**.\nBạn hãy bấm **Nâng cấp 199k+** hoặc chọn các câu hỏi mẫu miễn phí phía trên nhé!', 'bot');
-                input.value = '';
-                return;
-            }
             appendTutorMsg(q, 'user');
             input.value = '';
-            const level = document.getElementById('tutor-level')?.value || 'lop10_12';
-            const topic = document.getElementById('tutor-topic')?.value || 'grammar';
-            const lang = document.getElementById('tutor-lang')?.value || 'en';
-            askTutorAI(q, level, topic, lang);
+            askTutorAI(
+                q,
+                document.getElementById('tutor-level')?.value || 'lop10_12',
+                document.getElementById('tutor-topic')?.value || 'grammar',
+                document.getElementById('tutor-lang')?.value || 'en'
+            );
         });
 
         document.querySelectorAll('.tutor-quick-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 const q = btn.dataset.q || btn.textContent;
                 appendTutorMsg(q, 'user');
-                const level = document.getElementById('tutor-level')?.value || 'lop10_12';
-                const topic = document.getElementById('tutor-topic')?.value || 'grammar';
-                const lang = document.getElementById('tutor-lang')?.value || 'en';
-                askTutorAI(q, level, topic, lang);
+                askTutorAI(
+                    q,
+                    document.getElementById('tutor-level')?.value || 'lop10_12',
+                    document.getElementById('tutor-topic')?.value || 'grammar',
+                    document.getElementById('tutor-lang')?.value || 'en'
+                );
             });
         });
 
-        document.getElementById('tutor-upgrade-btn')?.addEventListener('click', () => {
-            const sel = document.getElementById('reg-plan');
-            if (sel) { sel.value = '199k'; updatePaymentMemo(); }
-            document.getElementById('register')?.scrollIntoView({ behavior: 'smooth' });
-        });
-
-        // Khởi chạy
+        // Khởi chạy toàn bộ
         renderPlans();
         updatePaymentMemo();
         syncCustomerUI();
         syncPaymentVerifyBox();
         syncAdminVisibility();
-        syncTutorAccess();
 
-        // Theo dõi thời gian thực (Real-time) cho Admin
         window.addEventListener('storage', e => {
             if ([DB_KEY, USERS_KEY].includes(e.key)) {
-                if (isAdminUnlocked()) {
-                    updateAdminTabCounts();
-                    renderAdminTable();
-                    renderAdminUsersTable();
-                    showToast('🔄 Dữ liệu khách hàng vừa cập nhật theo thời gian thực!', 'info');
-                }
+                if (isAdminUnlocked()) { updateAdminTabCounts(); renderAdminTable(); renderAdminUsersTable(); }
                 syncCustomerUI();
                 syncPaymentVerifyBox();
             }
         });
-        setInterval(() => {
-            if (isAdminUnlocked()) {
-                updateAdminTabCounts();
-                if (adminActiveTab === 'orders') renderAdminTable();
-                else renderAdminUsersTable();
-            }
-        }, 3000);
     </script>
 
     <!-- Firebase Firestore Real-time Sync Module -->
@@ -1826,7 +1867,8 @@ Nguyên tắc trả lời bắt buộc:
         import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // Cấu hình Firebase Firestore chính thức của dự án letuchiengion-pro-translate
+        const USERS_KEY = 'lvp_users_db';
+        const DB_KEY = 'lvp_orders_db';
         const DEFAULT_FIREBASE_CONFIG = {
             apiKey: "AIzaSyABpNOp91f14dsRFSqPrhu2Su_d6736ZL4",
             authDomain: "letuchiengion-pro-translate.firebaseapp.com",
@@ -1857,68 +1899,42 @@ Nguyên tắc trả lời bắt buộc:
                     async syncUsers(list) {
                         for (const u of (list || [])) {
                             if (!u || !u.uid) continue;
-                            try {
-                                await setDoc(doc(usersCol, u.uid), u, { merge: true });
-                            } catch (e) {
-                                console.error('Lỗi ghi user lên Firestore:', e);
-                                showToast('Lỗi đồng bộ TK lên Cloud: ' + (e?.code || e?.message), 'error');
-                            }
+                            try { await setDoc(doc(usersCol, u.uid), u, { merge: true }); } catch (e) { console.error(e); }
                         }
                     },
                     async syncOrders(list) {
                         for (const o of (list || [])) {
                             if (!o || !o.id) continue;
-                            try {
-                                await setDoc(doc(ordersCol, o.id), o, { merge: true });
-                            } catch (e) {
-                                console.error('Lỗi ghi đơn lên Firestore:', e);
-                                showToast('Lỗi đồng bộ đơn lên Cloud: ' + (e?.code || e?.message), 'error');
-                            }
+                            try { await setDoc(doc(ordersCol, o.id), o, { merge: true }); } catch (e) { console.error(e); }
                         }
                     }
                 };
-                cloudSyncAPI = syncAPI;
                 window.cloudSyncAPI = syncAPI;
-                isCloudReady = true;
-
-                // Tự động đẩy dữ liệu cục bộ sẵn có (nếu có) lên Cloud khi kết nối thành công
-                const localUsers = (() => { try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch { return []; } })();
-                const localOrders = (() => { try { return JSON.parse(localStorage.getItem(DB_KEY) || '[]'); } catch { return []; } })();
-                if (localUsers.length) syncAPI.syncUsers(localUsers);
-                if (localOrders.length) syncAPI.syncOrders(localOrders);
+                window.isCloudReady = true;
 
                 onSnapshot(usersCol, snap => {
-                    cloudUsersCache = snap.docs.map(d => d.data());
-                    localStorage.setItem(USERS_KEY, JSON.stringify(cloudUsersCache));
-                    isCloudReady = true;
+                    window.cloudUsersCache = snap.docs.map(d => d.data());
+                    localStorage.setItem(USERS_KEY, JSON.stringify(window.cloudUsersCache));
                     if (badge) {
-                        badge.textContent = `🟢 Cloud Real-time (${cloudUsersCache.length} TK)`;
+                        badge.textContent = `🟢 Cloud Real-time (${window.cloudUsersCache.length} TK)`;
                         badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold';
                     }
-                    if (isAdminUnlocked()) { updateAdminTabCounts(); renderAdminUsersTable(); }
-                    syncCustomerUI();
-                }, err => {
-                    console.error('Snapshot users error:', err);
-                });
+                    if (window.isAdminUnlocked?.()) { window.updateAdminTabCounts?.(); window.renderAdminUsersTable?.(); }
+                    window.syncCustomerUI?.();
+                }, err => console.error('Snapshot users error:', err));
 
                 onSnapshot(ordersCol, snap => {
-                    cloudOrdersCache = snap.docs.map(d => d.data()).sort((a, b) => (b.id || '').localeCompare(a.id || ''));
-                    localStorage.setItem(DB_KEY, JSON.stringify(cloudOrdersCache));
-                    isCloudReady = true;
-                    if (isAdminUnlocked()) { updateAdminTabCounts(); renderAdminTable(); }
-                    syncCustomerUI();
-                    syncPaymentVerifyBox();
-                }, err => {
-                    console.error('Snapshot orders error:', err);
-                });
+                    window.cloudOrdersCache = snap.docs.map(d => d.data()).sort((a, b) => (b.id || '').localeCompare(a.id || ''));
+                    localStorage.setItem(DB_KEY, JSON.stringify(window.cloudOrdersCache));
+                    if (window.isAdminUnlocked?.()) { window.updateAdminTabCounts?.(); window.renderAdminTable?.(); }
+                    window.syncCustomerUI?.();
+                    window.syncPaymentVerifyBox?.();
+                }, err => console.error('Snapshot orders error:', err));
             } catch (err) {
                 console.error('Firebase init error:', err);
-                const errCode = err?.code || err?.message || 'Lỗi không xác định';
                 if (badge) {
-                    badge.textContent = errCode.includes('api-key-not-valid')
-                        ? '⚠️ Sai apiKey — Vui lòng dán JSON thật vào ô dưới'
-                        : `❌ Lỗi Firebase: ${errCode}`;
-                    badge.className = 'px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-[10px] font-bold';
+                    badge.textContent = '⚠️ Chế độ cục bộ (Firebase lỗi kết nối)';
+                    badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold';
                 }
             }
         }
